@@ -302,6 +302,93 @@ code {
   background: var(--accent-primary);
 }
 
+/* Serial Checker */
+.serial-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-hairline);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.serial-card p {
+  margin: 0 0 12px;
+}
+
+.serial-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.serial-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.serial-field label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.serial-field input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-sm);
+}
+
+.serial-result {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--border-control);
+  background: var(--bg-subtle);
+}
+
+.serial-result.is-4layer {
+  border-left-color: var(--accent-ok);
+  background: #ecfdf3;
+}
+
+.serial-result.is-6layer {
+  border-left-color: #b91c1c;
+  background: #fef2f2;
+}
+
+.serial-result.is-warn {
+  border-left-color: var(--accent-warn);
+  background: var(--accent-warn-bg);
+}
+
+.serial-hint {
+  margin-top: 10px !important;
+  margin-bottom: 0 !important;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent-link);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 /* Callout */
 .callout {
   padding: 12px 16px;

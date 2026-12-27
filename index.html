@@ -18,6 +18,7 @@
         <span class="brand-sub">Przenośne Nintendo Wii po taniości (obudowa G-Wii Rev 1)</span>
       </div>
       <nav class="top-nav" aria-label="Nawigacja po sekcjach">
+        <a href="#sprawdz-wii">Sprawdź kod seryjny</a>
         <a href="#zakupy">Lista zakupów</a>
         <a href="#instrukcja">Instrukcja krok po kroku</a>
         <a href="#filmy">Filmy wideo</a>
@@ -50,6 +51,24 @@
       </div>
     </div>
     <p id="search-empty" class="empty-state" hidden>Brak wyników pasujących do wyszukiwania. Kliknij „Wyczyść”, aby zobaczyć całą listę i instrukcję.</p>
+
+    <section id="sprawdz-wii" class="section" aria-labelledby="serial-heading">
+      <div class="section-head">
+        <h2 id="serial-heading">0. Sprawdź numer seryjny Wii (4-warstwowa vs 6-warstwowa)</h2>
+      </div>
+      <div class="serial-card">
+        <p>Wpisz numer seryjny z białej naklejki pod konsolą (np. <code>LEF116868105</code> lub <code>LEH284000001</code>), żeby oszacować rewizję płyty przed zakupem lub rozkręceniem. Do cięcia na G-Wii szukaj płyt <strong>4-warstwowych</strong>.</p>
+        <div class="serial-form">
+          <div class="serial-field">
+            <label for="serial-input">Numer seryjny z naklejki:</label>
+            <input id="serial-input" type="text" placeholder="np. LEF116868105" autocomplete="off" spellcheck="false" maxlength="16">
+          </div>
+          <button id="serial-check-btn" type="button" class="btn btn-primary">Sprawdź płytę</button>
+        </div>
+        <div id="serial-result" class="serial-result" aria-live="polite" hidden></div>
+        <p class="serial-hint">Przykłady: <button type="button" class="link-btn" data-serial-sample="LEF116868105">LEF116868105</button> · <button type="button" class="link-btn" data-serial-sample="LEH284000001">LEH284000001</button> · <button type="button" class="link-btn" data-serial-sample="KEH100000001">KEH100000001 (RVL-101)</button></p>
+      </div>
+    </section>
 
     <section id="zakupy" class="section" aria-labelledby="zakupy-heading">
       <div class="section-head">
@@ -128,10 +147,17 @@
             </tr>
             <tr data-price="0">
               <td class="check-cell"><input type="checkbox" data-item-id="cells" data-default-owned checked aria-label="Mam 2 ogniwa 18650"></td>
-              <th>2× Ogniwa Li-Ion <code>18650</code> <span class="tag tag-ok">Masz</span></th>
+              <th scope="row">2× Ogniwa Li-Ion <code>18650</code> <span class="tag tag-ok">Masz</span></th>
               <td data-label="Cena"><span class="num">0,00 zł</span></td>
               <td data-label="Sklep">Własne zapasy</td>
-              <td data-label="Uwagi">Łączysz szeregowo (2S1P) do BMS-a (<span class="num">7,4 V</span> / <span class="num">8,4 V</span>).</td>
+              <td data-label="Uwagi">Pierwsza para do pakietu 4× ogniw (<code>2S2P</code>).</td>
+            </tr>
+            <tr data-price="32.00">
+              <td class="check-cell"><input type="checkbox" data-item-id="cells2" aria-label="Mam kolejne 2 ogniwa 18650"></td>
+              <th scope="row">2× Dodatkowe ogniwa <code>18650</code> (do układu 4× <code>2S2P</code>)</th>
+              <td data-label="Cena"><span class="num">~32,00 zł</span></td>
+              <td data-label="Sklep"><a href="https://pl.aliexpress.com/item/1005013371541873.html" target="_blank" rel="noopener noreferrer">AliExpress EU (4-pak LG MJ1: 63,99 zł)</a></td>
+              <td data-label="Uwagi">Do pełnych 4 ogniw w obudowie G-Wii (ok. <span class="num">3–4 h</span> gry). Najlepiej użyć 4 identycznych ogniw o tym samym napięciu!</td>
             </tr>
             <tr data-price="0">
               <td class="check-cell"><input type="checkbox" data-item-id="wires" data-default-owned checked aria-label="Mam przewody i switche"></td>
@@ -253,10 +279,10 @@
         <article class="step-card">
           <div class="step-header">
             <span class="step-num">04</span>
-            <h3>Lutowanie zasilania, baterii 2S i BMS</h3>
+            <h3>Lutowanie zasilania, pakietu 4× 18650 (2S2P) i BMS</h3>
           </div>
           <ol>
-            <li>Połącz <code>2× 18650</code> szeregowo (2S1P) do <strong>BMS 2S 20A</strong> (<code>B-</code>, <code>BM</code> środek między ogniwami, <code>B+</code>).</li>
+            <li>Połącz <code>4× 18650</code> w pakiet <strong>2S2P</strong>: najpierw złącz ogniwa parami <strong>równolegle</strong> (plus do plusa, minus do minusa = 2 pakiety po <span class="num">3,7 V</span>), a potem obie pary <strong>szeregowo</strong> do <strong>BMS 2S 20A</strong> (<code>B-</code>, <code>BM</code> środek między parami, <code>B+</code>). <em>Ważne:</em> przed połączeniem równoległym wyrównaj napięcie ogniw (różnica max <span class="num">0,05 V</span>).</li>
             <li>Wyjście z BMS (<code>P+</code> / <code>P-</code>) poprowadź przez główny wyłącznik zasilania do wejść wszystkich 5 przetwornic <code>MP1584EN</code> oraz do zasilania sterownika ekranu.</li>
             <li>Moduł ładowania <strong>2S USB-C</strong> podłącz równolegle do <code>P+</code> / <code>P-</code> BMS-a.</li>
             <li>Grubszym przewodem przylutuj wyjścia <code>1.00 V</code>, <code>1.15 V</code>, <code>1.80 V</code>, <code>3.30 V</code> i <code>GND</code> w punkty pokazane na schemacie BitBuilt.</li>
