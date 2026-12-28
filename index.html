@@ -74,8 +74,8 @@
       <div class="section-head">
         <h2 id="zakupy-heading">1. Lista zakupów i części z odzysku</h2>
         <div class="variant-switch" role="group" aria-label="Wybór wariantu ekranu">
-          <button type="button" class="variant-btn" data-screen-variant="av" aria-pressed="true">Ekran AV (81,20 zł)</button>
-          <button type="button" class="variant-btn" data-screen-variant="vga" aria-pressed="false">Ekran VGA (151,79 zł)</button>
+          <button type="button" class="variant-btn" data-screen-variant="vga" aria-pressed="true">Ekran VGA 4:3 (147,26 zł)</button>
+          <button type="button" class="variant-btn" data-screen-variant="av" aria-pressed="false">Ekran AV (81,20 zł)</button>
         </div>
       </div>
 
@@ -96,12 +96,19 @@
             </tr>
           </thead>
           <tbody>
-            <tr id="row-screen" data-price="81.20">
+            <tr id="row-screen" data-price="147.26">
               <td class="check-cell"><input type="checkbox" data-item-id="screen" aria-label="Mam ekran 5 cali"></td>
-              <th scope="row" id="screen-name">Ekran 5" 800×480 AV (najtańszy)</th>
-              <td data-label="Cena"><span id="screen-price" class="num">81,20 zł</span></td>
-              <td data-label="Sklep"><a id="screen-link" href="https://pl.aliexpress.com/item/1005011888636669.html" target="_blank" rel="noopener noreferrer">AliExpress (62,19 + 19,01 zł)</a></td>
-              <td data-label="Uwagi" id="screen-notes">Wejście AV/Composite — najtaniej, bez patcha VGA.</td>
+              <th scope="row" id="screen-name">Ekran 5" <code>AT050TN22</code> (640×480 VGA+AV)</th>
+              <td data-label="Cena"><span id="screen-price" class="num">147,26 zł</span></td>
+              <td data-label="Sklep"><a id="screen-link" href="https://pl.aliexpress.com/item/1005012208572075.html" target="_blank" rel="noopener noreferrer">AliExpress (z opłatami)</a></td>
+              <td data-label="Uwagi" id="screen-notes">Natywne 480p VGA 4:3 — pasuje 1:1 do G-Wii.</td>
+            </tr>
+            <tr data-price="0">
+              <td class="check-cell"><input type="checkbox" data-item-id="wii" data-default-owned checked aria-label="Mam konsolę Wii"></td>
+              <th scope="row">Konsola czarne Wii <code>RVL-001</code> (<code>LEH515597521</code>) <span class="tag tag-ok">Kupione</span></th>
+              <td data-label="Cena"><span class="num">69,37 zł</span></td>
+              <td data-label="Sklep"><a href="https://www.vinted.pl/items/10539696874-nintendo-wii-juoda-konsole-rvl-001-eur-nebandyta" target="_blank" rel="noopener noreferrer">Vinted</a></td>
+              <td data-label="Uwagi">4-warstwowa <code>RVL-CPU-50</code>.</td>
             </tr>
             <tr data-price="19.90">
               <td class="check-cell"><input type="checkbox" data-item-id="mp1584" data-default-owned checked aria-label="Mam przetwornice MP1584EN"></td>
@@ -110,19 +117,19 @@
               <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B07DJ5HZ7G" target="_blank" rel="noopener noreferrer">Amazon.pl (DollaTek 5 szt.)</a></td>
               <td data-label="Uwagi">4 szt. na Wii (<code>1.0V</code>, <code>1.15V</code>, <code>1.8V</code>, <code>3.3V</code>) + 5. na <code>5.0V</code>. Uważaj na <code>LM2596</code> — nie schodzi do 1.0V!</td>
             </tr>
-            <tr data-price="6.99">
+            <tr data-price="49.90">
               <td class="check-cell"><input type="checkbox" data-item-id="bms" aria-label="Mam BMS 2S 20A"></td>
-              <th scope="row">BMS 2S 20A (wersja z balanserem)</th>
-              <td data-label="Cena"><span class="num">6,99 zł</span></td>
-              <td data-label="Sklep"><a href="https://pl.aliexpress.com/item/1005008558346017.html" target="_blank" rel="noopener noreferrer">AliExpress Choice (Balance Version)</a></td>
-              <td data-label="Uwagi">Wybierz <code>Balance Version</code>. Darmowa dostawa przy koszyku Choice ≥ <span class="num">40 zł</span>.</td>
+              <th scope="row">5× <code>BMS 2S 20A</code> (wersja z balanserem)</th>
+              <td data-label="Cena"><span class="num">49,90 zł</span></td>
+              <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B0GJLGG7MM" target="_blank" rel="noopener noreferrer">Amazon.pl (Prime)</a></td>
+              <td data-label="Uwagi">Zero opłat importowych, zostają 4 zapasowe sztuki.</td>
             </tr>
-            <tr data-price="15.00">
-              <td class="check-cell"><input type="checkbox" data-item-id="choice-extras" aria-label="Mam wyłącznik, Kapton i czytnik microSD"></td>
-              <th scope="row">Wyłącznik ON/OFF + taśma Kapton + adapter microSD→USB</th>
-              <td data-label="Cena"><span class="num">~15,00 zł</span></td>
-              <td data-label="Sklep">AliExpress Choice (dorzutka do BMS)</td>
-              <td data-label="Uwagi">Drobiazgi potrzebne przy montażu i do koszyka Choice ≥ <span class="num">40 zł</span>.</td>
+            <tr data-price="32.77">
+              <td class="check-cell"><input type="checkbox" data-item-id="choice-extras" aria-label="Mam koszyki, wyłącznik i Kapton"></td>
+              <th scope="row">2× Koszyk <code>2×18650</code> + wyłącznik + Kapton</th>
+              <td data-label="Cena"><span class="num">32,77 zł</span></td>
+              <td data-label="Sklep"><a href="https://botland.com.pl/koszyki-na-baterie/5240-koszyk-na-2-akumulatory-typu-18650-polaczenie-szeregowe-5904422374341.html" target="_blank" rel="noopener noreferrer">Botland (z dostawą GLS)</a></td>
+              <td data-label="Uwagi">Koszyki <code>7,98 zł</code> + <a href="https://botland.com.pl/przelaczniki-kolyskowe-dwupozycyjne-3-pozycyjne/8382-przelacznik-on-off-rs-101-7c-t-120-250v6a-czarny-5904422311599.html" target="_blank" rel="noopener noreferrer">wyłącznik 2,90 zł</a> + <a href="https://botland.com.pl/tasmy-kaptonowe/5539-tasma-kaptonowa-10mm-5904422349523.html" target="_blank" rel="noopener noreferrer">Kapton 12,90 zł</a> + GLS <code>8,99 zł</code>.</td>
             </tr>
             <tr data-price="15.93">
               <td class="check-cell"><input type="checkbox" data-item-id="charger" data-default-owned checked aria-label="Mam ładowarkę 2S USB-C"></td>
@@ -159,12 +166,12 @@
               <td data-label="Sklep">Własne zapasy</td>
               <td data-label="Uwagi">Pierwsza para do pakietu 4× ogniw (<code>2S2P</code>).</td>
             </tr>
-            <tr data-price="32.00">
-              <td class="check-cell"><input type="checkbox" data-item-id="cells2" aria-label="Mam kolejne 2 ogniwa 18650"></td>
-              <th scope="row">2× Dodatkowe ogniwa <code>18650</code> (do układu 4× <code>2S2P</code>)</th>
-              <td data-label="Cena"><span class="num">~32,00 zł</span></td>
-              <td data-label="Sklep"><a href="https://pl.aliexpress.com/item/1005013371541873.html" target="_blank" rel="noopener noreferrer">AliExpress EU (4-pak LG MJ1: 63,99 zł)</a></td>
-              <td data-label="Uwagi">Do pełnych 4 ogniw w obudowie G-Wii (ok. <span class="num">3–4 h</span> gry). Najlepiej użyć 4 identycznych ogniw o tym samym napięciu!</td>
+            <tr data-price="28.00">
+              <td class="check-cell"><input type="checkbox" data-item-id="cells2" aria-label="Mam ogniwa LG 2900 mAh"></td>
+              <th scope="row">4–8× Ogniwa <code>18650</code> LG <code>2900 mAh</code> (10A)</th>
+              <td data-label="Cena"><span class="num">~28,00 zł</span></td>
+              <td data-label="Sklep"><a href="https://www.olx.pl/d/oferta/lg-2900-mah-18650-CID767-ID1alINd.html" target="_blank" rel="noopener noreferrer">OLX (3,50 zł/szt.)</a></td>
+              <td data-label="Uwagi">4 równe ogniwa do układu <code>2S2P</code> (14 zł za 4 szt. lub 28 zł za 8 szt. + wysyłka OLX).</td>
             </tr>
             <tr data-price="0">
               <td class="check-cell"><input type="checkbox" data-item-id="wires" data-default-owned checked aria-label="Mam przewody i switche"></td>

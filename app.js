@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = "gwii-budget-owned-v2";
+  const STORAGE_KEY = "gwii-budget-owned-v3";
   const VARIANT_KEY = "gwii-budget-screen-v1";
 
   const checkboxes = Array.from(document.querySelectorAll("[data-item-id]"));
@@ -27,12 +27,12 @@
       notes: "Wejście AV/Composite — najtaniej, bez patcha VGA."
     },
     vga: {
-      name: 'Ekran 5" 800×480 VGA + AV (ostrzejszy)',
-      price: 151.79,
-      priceText: "151,79 zł",
-      url: "https://pl.aliexpress.com/item/1005006173454033.html",
-      linkText: "AliExpress (darmowa dostawa)",
-      notes: "Natywne 480p VGA z RVLoadera — obraz ostry jak żyleta."
+      name: 'Ekran 5" AT050TN22 (640×480 VGA+AV)',
+      price: 147.26,
+      priceText: "147,26 zł",
+      url: "https://pl.aliexpress.com/item/1005012208572075.html",
+      linkText: "AliExpress (z opłatami)",
+      notes: "Natywne 480p VGA 4:3 — pasuje 1:1 do G-Wii."
     }
   };
 
@@ -109,9 +109,9 @@
   });
 
   // Initialize screen variant
-  let savedVariant = "av";
+  let savedVariant = "vga";
   try {
-    savedVariant = localStorage.getItem(VARIANT_KEY) || "av";
+    savedVariant = localStorage.getItem(VARIANT_KEY) || "vga";
   } catch {}
   applyScreenVariant(savedVariant);
 
