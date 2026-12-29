@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krok 6: Montaż mechaniczny w obudowie G-Wii Rev 2 — G-Wii Budget Guide</title>
+  <meta name="description" content="Modyfikacje wydruku PETG/ABS G-Wii Rev 2, montaż przodu i tyłu z wykorzystaniem wszystkich 11 plików STL, termopad 1.0–1.5 mm, osłona pinów lewego analoga nad ogniwem 18650 i skręcanie obudowy.">
+  <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap&subset=latin,latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button id="drawer-open" type="button" class="btn drawer-toggle" aria-controls="nav-drawer" aria-expanded="false">Spis treści</button>
+      <a class="brand" href="./index.html">
+        <span class="brand-title">G-Wii Budget Guide</span>
+        <span class="brand-sub">Przenośne Nintendo Wii po taniości (obudowa G-Wii Rev 2)</span>
+      </a>
+      <search class="header-search">
+        <div class="search-box">
+          <label for="guide-search" class="sr-only">Szukaj w całym poradniku</label>
+          <input id="guide-search" type="search" placeholder="Szukaj pinów, części, objawów..." autocomplete="off">
+          <button id="clear-search" type="button" class="btn">Wyczyść</button>
+        </div>
+        <div id="search-results" class="search-results" role="region" aria-live="polite" hidden></div>
+      </search>
+      <button id="theme-toggle" type="button" class="btn" data-theme-toggle aria-pressed="false">Motyw: Jasny</button>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="doc-sidebar" aria-label="Nawigacja po etapach budowy">
+      <div class="sidebar-progress">
+        <span class="sidebar-progress-label">Postęp budowy</span>
+        <span id="progress-summary" class="metric-value" data-progress-summary>0/9 ukończonych</span>
+      </div>
+      <nav aria-label="Etapy budowy">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly" aria-current="page">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" tabindex="-1" class="doc-main" data-page-step="assembly">
+      <header class="page-intro">
+        <p class="page-kicker">Etap 7 z 8</p>
+        <h1>7. Montaż mechaniczny obudowy G-Wii Rev 2</h1>
+        <p>Gdy cały zestaw przeszedł wszystkie trzy etapy testów na stole, przechodzimy do finalnej zabudowy w wydrukowanej z PETG lub ABS/ASA obudowie <code>G-Wii Rev 2</code>. Poniżej znajdziesz dokładną obróbkę otworów, wykaz wszystkich 11 plików z folderu <code>stl/DO_WYDRUKU/</code> oraz bezpieczną kolejność składania przodu i tyłu.</p>
+        <nav class="toc-inline" aria-label="Spis sekcji na tej stronie">
+          <a href="#modyfikacje-obudowy">Modyfikacje obudowy i STL</a>
+          <a href="#montaz-przodu">Montaż przodu (top)</a>
+          <a href="#montaz-tylu">Montaż tyłu (bottom)</a>
+          <a href="#zamykanie">Prowadzenie kabli i zamykanie</a>
+        </nav>
+      </header>
+
+      <section class="callout callout-tip" aria-labelledby="prereq-assembly">
+        <strong id="prereq-assembly">Czego potrzebujesz przed startem</strong>
+        <ul>
+          <li>Komplet 11 wydrukowanych części z folderu <code>stl/DO_WYDRUKU/</code> (PETG lub ABS/ASA — nigdy PLA, które mięknie od ciepła radiatora)</li>
+          <li>Wiertło <span class="num">1,5–2 mm</span> do oczyszczenia otworów głośnikowych, Dremel / pilnik do wycięcia gniazda pod <code>RS-101-7C</code> oraz opcjonalnie gniazda USB-A</li>
+          <li>Termopad o grubości <span class="num">1,0–1,5 mm</span>, pasta termoprzewodząca, taśma Kapton <span class="num">10 mm</span>, mini opaski kablowe <span class="num">80 × 2,5 mm</span>, obcinaczki boczne do pinów i wkręty <code>M2</code> z Wii</li>
+        </ul>
+      </section>
+
+      <section id="modyfikacje-obudowy" class="section" aria-labelledby="shellmods-heading">
+        <div class="section-head">
+          <h2 id="shellmods-heading">6.1 Przygotowanie i modyfikacje wydruku G-Wii Rev 2</h2>
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">01</span>
+              <h3>Obróbka otworów przed wkładaniem elektroniki</h3>
+            </div>
+            <p>Wszystkie cięcia i wiercenia w plastiku wykonaj <strong>zanim</strong> włożysz ekran <code>AT050TN22</code> lub baterię <code>18650</code>, żeby opiłki i wiertło nie uszkodziły matrycy ani koszulek ogniw.</p>
+            <ol>
+              <li><strong>Otwory głośnikowe w <code>top_G-Wii_rev2.STL</code>:</strong> otworki maskownic głośników (strefa <code>X=25..48</code> oraz symetrycznie po prawej stronie) są <strong>już wymodelowane w pliku STL</strong>. Jeśli drukarka PETG zostawiła w nich nitki, delikatnie udrożnij je ręcznie wiertłem <span class="num">1,5–2 mm</span>.</li>
+              <li><strong>Wycięcie pod wyłącznik <code>RS-101-7C</code> w <code>bottom_G-Wii_rev2.STL</code>:</strong> wytnij pilnikiem lub Dremelem prostokątny otwór <span class="num">19 × 13 mm</span>. <strong>KRYTYCZNA ZASADA POŁOŻENIA:</strong> otwór musi znaleźć się całkowicie poza środkową strefą ekranu (<code>X=49..167</code>), czyli np. na boku lub górnej krawędzi poza kieszenią LCD, żeby korpus przełącznika nie kolidował z matrycą.</li>
+              <li><strong>Otwór na potencjometr głośności <code>PAM8403</code>:</strong> na górnej ściance <code>bottom_G-Wii_rev2.STL</code> (współrzędne <code>X=116.20..123.78</code>) znajduje się gotowy okrągły otwór <span class="num">~7,24–7,5 mm</span>. Przymierz oś potencjometru <code>PAM8403</code> i w razie potrzeby lekko rozfrezuj otwór okrągłym pilnikiem.</li>
+              <li><strong>Opcjonalne poszerzenie gniazda USB-A / USB-C:</strong> górna ścianka tylnej połówki ma otwór portowy (m.in. <code>X=68.1..101.6</code>) — jeśli wklejasz pełnowymiarowe gniazdo USB-A lub gniazdo ładowarki <code>Hailege 2S USB-C</code>, dopasuj szczelinę na wymiar <span class="num">9,73 × 4 mm</span> (dla USB-A) lub kształt wtyczki USB-C.</li>
+            </ol>
+          </article>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="stl-list-title" class="table-wrapper">
+          <table>
+            <caption id="stl-list-title" class="sr-only">Wykaz wszystkich 11 plików STL z folderu stl/DO_WYDRUKU wraz z wymiarami i rolą montażową</caption>
+            <thead>
+              <tr>
+                <th scope="col">Ścieżka w <code>stl/DO_WYDRUKU/</code></th>
+                <th scope="col">Wymiary (<span class="num">X × Y × Z</span>)</th>
+                <th scope="col">Liczba sztuk i funkcja w montażu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>1_OBUDOWA_TRANSPARENT_PETG/top_G-Wii_rev2.STL</code></th>
+                <td data-label="Wymiary"><span class="num">216,15 × 94,00 × 36,00 mm</span></td>
+                <td data-label="Rola">1× połówka przednia; okno aktywne ekranu <span class="num">104,00 × 78,00 mm</span>, kieszeń LCD <code>X=45.85..171.98</code>, wymodelowane otwory głośników.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>1_OBUDOWA_TRANSPARENT_PETG/bottom_G-Wii_rev2.STL</code></th>
+                <td data-label="Wymiary"><span class="num">216,15 × 94,00 × 19,50 mm</span></td>
+                <td data-label="Rola">1× połówka tylna; boczne zatoki bateryjne (<code>~18,5 × 68 mm</code>), zatoka pozioma na 2 ogniwa, otwór <span class="num">~7,24–7,5 mm</span> na potencjometr audio.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/abxymount_G-Wii.STL</code></th>
+                <td data-label="Wymiary"><span class="num">42,00 × 36,87 × 9,50 mm</span></td>
+                <td data-label="Rola">1× koszyk wewnętrzny pod przyciski <code>A/B/X/Y/Start</code> i gumki.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/dpadmount_G-Wii.STL</code></th>
+                <td data-label="Wymiary"><span class="num">27,00 × 27,00 × 3,70 mm</span></td>
+                <td data-label="Rola">1× uchwyt pod krzyżak <code>D-Pad</code> i gumkę/switche.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/joystickmount_G-Wii.STL</code></th>
+                <td data-label="Wymiary"><span class="num">32,00 × 32,00 × 2,00 mm</span></td>
+                <td data-label="Rola">2× ramki pod moduły analogowe ALPS (lewy analog + C-Stick; lewy wymaga przycięcia pinów na płasko!).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/lcdholder_G-Wii.STL</code></th>
+                <td data-label="Wymiary"><span class="num">7,00 × 5,00 × 2,00 mm</span></td>
+                <td data-label="Rola">4× klipsy dociskowe utrzymujące panel <code>AT050TN22</code> w przedniej kieszeni.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/tactmount_G-Wii.STL</code></th>
+                <td data-label="Wymiary"><span class="num">85,00 × 8,00 × 2,25 mm</span></td>
+                <td data-label="Rola">1× listwa mocująca przełączniki <code>tact</code> dla górnych spustów <code>L/R/Z</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/usbmount_G-Wii.STL</code></th>
+                <td data-label="Wymiary"><span class="num">47,00 × 20,00 × 2,50 mm</span></td>
+                <td data-label="Rola">1× wewnętrzny uchwyt gniazda USB i płytki portów.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>3_AKCENTY_TRZECI_KOLOR/onoffbutton.STL</code></th>
+                <td data-label="Wymiary"><span class="num">6,27 × 7,00 × 2,35 mm</span></td>
+                <td data-label="Rola">1× nakładka przycisku pod mały mikroswitch (np. do BT Sync lub dodatkowego przycisku; <code>RS-101-7C</code> ma własny klawisz).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>3_AKCENTY_TRZECI_KOLOR/shoulderbutton.STL</code></th>
+                <td data-label="Wymiary"><span class="num">32,50 × 12,28 × 13,70 mm</span></td>
+                <td data-label="Rola">2× spusty boczne <code>L</code> oraz <code>R</code> (drugi odbity lustrzanie, jeśli wymagane dla strony).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>3_AKCENTY_TRZECI_KOLOR/zbutton_G-Wii.STL</code></th>
+                <td data-label="Wymiary"><span class="num">32,00 × 11,73 × 8,50 mm</span></td>
+                <td data-label="Rola">1× przycisk spustu <code>Z</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="montaz-przodu" class="section" aria-labelledby="front-heading">
+        <div class="section-head">
+          <h2 id="front-heading">6.2 Montaż połówki przedniej (top_G-Wii_rev2.STL)</h2>
+        </div>
+
+        <div class="callout callout-danger">
+          <strong>KRYTYCZNE: lewy analog (ALPS) nad lewym ogniwem 18650!</strong>
+          Pod lewą gałką analogową w bocznym uchwycie obudowy mieści się lewe ogniwo <code>18650</code>, a prześwit między nimi jest minimalny. Po przylutowaniu przewodów do lewego stickboxa w <code>joystickmount_G-Wii.STL</code> <strong>obetnij wszystkie wystające metalowe nóżki stickboxa idealnie na płasko</strong> obcinaczkami bocznymi i zaklej cały spód modułu kilkoma warstwami <strong>taśmy Kapton</strong>, aby piny nigdy nie przedziurawiły koszulki akumulatora!
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">02</span>
+              <h3>Przyciski, gałki ALPS oraz ekran AT050TN22</h3>
+            </div>
+            <ol>
+              <li>Włóż przyciski główne <code>A/B/X/Y/Start</code> wraz z gumkami i przykręć lub osadź na uchwycie <code>abxymount_G-Wii.STL</code>.</li>
+              <li>Osadź krzyżak <code>D-Pad</code> z gumką/switchami w ramce <code>dpadmount_G-Wii.STL</code>.</li>
+              <li>Zamontuj oba moduły analogowe ALPS w ramkach <code>joystickmount_G-Wii.STL</code>, wykonaj obowiązkowe cięcie pinów lewego analoga na płasko i oklejenie spodu taśmą Kapton.</li>
+              <li>Oczyść okno przednie (<span class="num">104,00 × 78,00 mm</span>) z kurzu i ułóż ekran 5" <code>AT050TN22</code> (<span class="num">118 × 89 mm</span>) w wewnętrznej kieszeni (<code>X=45.85..171.98</code>). Dociśnij matrycę czterema klipsami <code>lcdholder_G-Wii.STL</code>.</li>
+              <li>Zabezpiecz metalowe plecy ekranu oraz wyprowadzenia taśmy FFC kilkoma paskami taśmy Kapton, aby nic z tyłu nie zwarło się z płytką sterownika lub przewodami.</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section id="montaz-tylu" class="section" aria-labelledby="rear-heading">
+        <div class="section-head">
+          <h2 id="rear-heading">6.3 Montaż połówki tylnej (bottom_G-Wii_rev2.STL)</h2>
+        </div>
+
+        <div class="callout callout-danger">
+          <strong>OBOWIĄZKOWO termopad 1,0–1,5 mm na niższym układzie (CPU/GPU)!</strong>
+          Na płycie Wii układy <code>U1</code> (GPU Hollywood) oraz <code>U2</code> (CPU Broadway) mają różną wysokość obudów IHS. Jeśli przykręcisz sztywny radiator tylko na paście termoprzewodzącej, będzie dotykał jedynie wyższego układu, a niższy przegrzeje się w kilkadziesiąt sekund. Połóż na niższym IHS elastyczny <strong>termopad <span class="num">1,0–1,5 mm</span></strong>, a na wyższym cienką warstwę pasty termoprzewodzącej.
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">03</span>
+              <h3>Baterie, chłodzenie, płyta Wii, audio i spusty L/R/Z</h3>
+            </div>
+            <ol>
+              <li><strong>Zatoki bateryjne i sekcja ładowania:</strong> wklej metalowe blaszki ze sprężynkami z koszyków <code>AKC-05240</code> w dwie boczne rynienki uchwytów (<code>~18,5 × 68 mm</code>) i ułóż dwa pozostałe ogniwa <code>18650</code> poziomo w górnej zatoce środkowej. Zamocuj wyłącznik <code>RS-101-7C</code> w wyciętym otworze <span class="num">19 × 13 mm</span>, a moduł <code>BMS 2S 20A</code> oraz ładowarkę <code>Hailege 2S USB-C</code> przyklej taśmą dwustronną / Kaptonem przy górnej krawędzi.</li>
+              <li><strong>Chłodzenie i przycięta płyta Wii:</strong> zamontuj wentylator <span class="num">5 V</span> przy kratce wentylacyjnej i dociśnij fabryczny radiator do przyciętej płyty Wii (z termopadem <span class="num">1,0–1,5 mm</span> na niższym układzie).</li>
+              <li><strong>Przetwornice <code>MP1584EN</code> w strumieniu powietrza:</strong> ułóż wszystkie 5 przetwornic tak, aby na moduły <code>1.00 V</code> i <code>1.15 V</code> (z małymi radiatorkami) dmuchało powietrze z wentylatora <span class="num">5 V</span>.</li>
+              <li><strong>Głośniki, wzmacniacz i BT:</strong> osadź głośniki <span class="num">28 mm 8 Ω</span> naprzeciwko otworów w obudowie, zamocuj <code>PAM8403</code> pokrętłem w otworze <span class="num">~7,24–7,5 mm</span>, a moduł <code>WML-C43</code> przyklej taśmą dwustronną z dala od ekranu (z przyciskiem chwilowym Sync pod <code>onoffbutton.STL</code>).</li>
+              <li><strong>Spusty i gniazdo USB:</strong> zamontuj listwę <code>tactmount_G-Wii.STL</code> z przełącznikami, załóż dwa spusty <code>shoulderbutton.STL</code> i przycisk <code>zbutton_G-Wii.STL</code> oraz przykręć uchwyt portu <code>usbmount_G-Wii.STL</code>.</li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="diagram-grid">
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Układ podzespołów wewnątrz obudowy G-Wii Rev 2">
+              <img src="./assets/g-wii_internal.png" alt="Przekrój CAD obudowy G-Wii Rev 2 z bateriami w uchwytach i zatoce górnej, radiatorem, przyciskami i analogami" width="800" height="500" loading="lazy">
+            </button>
+            <figcaption>Przekrój montażowy G-Wii: zobacz relację między bateriami, radiatorem, płytą Wii i strefą przycisków.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="zamykanie" class="section" aria-labelledby="closing-heading">
+        <div class="section-head">
+          <h2 id="closing-heading">6.4 Prowadzenie przewodów i finalne zamknięcie obudowy</h2>
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">04</span>
+              <h3>Sprawdzenie kolizji ze słupkami M2 i skręcenie obudowy</h3>
+            </div>
+            <ol>
+              <li>Zepnij wiązki przewodów mini opaskami <span class="num">80 × 2,5 mm</span> i przyklej luźne druty sygnałowe taśmą Kapton w taki sposób, aby <strong>żaden przewód nie przechodził przez otwory ani wierzchołki słupków śrub <code>M2</code></strong> ani nie blokował łopatek wentylatora.</li>
+              <li>Przed wkręceniem śrub złóż połówki na sucho („na klik”), włącz <code>RS-101-7C</code> i sprawdź: czy kręci się wentylator, czy działa ekran VGA, regulacja głośności oraz wszystkie przyciski i spusty (klik <code>L/R/Z</code> bez blokowania).</li>
+              <li>Wyłącz zasilanie, dokręć wkręty <code>M2</code> z wyczuciem (nie przekręcaj gwintów w PETG/ABS), zamknij projekt i ciesz się przenośnym Wii!</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="step-complete-bar" aria-label="Oznaczenie postępu etapu">
+        <div>
+          <strong>Status tego etapu</strong>
+          <p>Oznacz etap jako ukończony po skręceniu obudowy G-Wii Rev 2 i potwierdzeniu działania wszystkich przycisków oraz chłodzenia.</p>
+        </div>
+        <button id="step-complete-btn" type="button" class="btn btn-primary" data-complete-step="assembly" aria-pressed="false">Oznacz etap jako ukończony</button>
+      </section>
+
+      <nav class="page-pager" aria-label="Poprzedni i następny etap">
+        <a class="pager-prev" href="./kontroler-i-testy.html">← 6. Kontroler GC i testy</a>
+        <a class="pager-next" href="./rozwiazywanie-problemow.html">8. Problemy, FAQ i filmy →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Schematy pochodzą z poradników społeczności <a href="https://bitbuilt.net/forums/index.php?threads/the-definitive-wii-trimming-guide.198/" target="_blank" rel="noopener noreferrer">BitBuilt</a>. Projekt prywatny.
+  </footer>
+
+  <dialog id="nav-drawer" class="nav-drawer" closedby="any" aria-label="Spis treści poradnika">
+    <div class="drawer-header">
+      <span class="drawer-title">Etapy budowy G-Wii</span>
+      <button id="drawer-close" type="button" class="btn" autofocus>Zamknij</button>
+    </div>
+    <div class="drawer-body">
+      <nav aria-label="Etapy budowy (menu mobilne)">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly" aria-current="page">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </div>
+  </dialog>
+
+  <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <span id="lightbox-title" class="lightbox-title">Podgląd schematu</span>
+      <form method="dialog">
+        <button type="submit" class="btn">Zamknij (Esc)</button>
+      </form>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+</body>
+</html>

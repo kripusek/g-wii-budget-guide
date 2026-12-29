@@ -1,13 +1,619 @@
 (() => {
-  const STORAGE_KEY = "gwii-budget-owned-v4";
-  const VARIANT_KEY = "gwii-budget-screen-v1";
+  "use strict";
 
+  const THEME_KEY = "gwii-theme-v1";
+  const PROGRESS_KEY = "gwii-progress-v1";
+  const BOM_OWNED_KEY = "gwii-budget-owned-v4";
+  const BOM_VARIANT_KEY = "gwii-budget-screen-v1";
+
+  const STEP_IDS = [
+    "overview",
+    "bom",
+    "softmod",
+    "trim",
+    "power",
+    "av-usb-bt",
+    "controls",
+    "assembly",
+    "troubleshooting"
+  ];
+
+  // Static offline search index covering all 9 pages, canonical #id anchors,
+  // pinouts, voltages, components, STL files, and troubleshooting keywords.
+  const GUIDE_INDEX = [
+    {
+      page: "0. Przegląd",
+      url: "./index.html#przeglad",
+      title: "0. Przegląd projektu budżetowego G-Wii Rev 2",
+      desc: "Założenia projektu, architektura sprzętowa i główne podzespoły przenośnego Wii.",
+      keywords: "przeglad wstep g-wii rev 2 budzetowy switch rvl-001 przenosne wii konsola"
+    },
+    {
+      page: "0. Przegląd",
+      url: "./index.html#mapa-budowy",
+      title: "0. Mapa etapów budowy (postęp 0–9)",
+      desc: "Interaktywna lista etapów od listy zakupów i softmoda po montaż obudowy.",
+      keywords: "mapa budowy etapy postep postepy checklist roadmap"
+    },
+    {
+      page: "0. Przegląd",
+      url: "./index.html#sprawdz-wii",
+      title: "0. Sprawdzarka numeru seryjnego Wii (4 vs 6 warstw)",
+      desc: "Weryfikacja rewizji płyty przed zakupem na podstawie naklejki (LEH, LEF, KEH, LU).",
+      keywords: "numer seryjny sprawdzarka leh515597521 lef116868105 keh 4-warstwowa 6-warstwowa rvl-cpu-40 rvl-cpu-50 rvl-cpu-60 rvl-101 rvk-cpu"
+    },
+    {
+      page: "0. Przegląd",
+      url: "./index.html#specyfikacja",
+      title: "0. Specyfikacja techniczna i przekrój wnętrza",
+      desc: "Podsumowanie parametrów ekranu, zasilania, audio, pamięci i obudowy CAD.",
+      keywords: "specyfikacja cad wnetrze g-wii_front g-wii_internal parametry obudowa"
+    },
+    {
+      page: "1. Lista zakupów",
+      url: "./bom.html#zakupy",
+      title: "1. Lista zakupów (BOM) i wariant ekranu VGA / AV",
+      desc: "Przełącznik ekranu AT050TN22 V.1 VGA (147,26 zł) vs AV (81,20 zł) i kalkulator kosztów.",
+      keywords: "bom lista zakupow ceny ekran wyswietlacz at050tn22 v.1 800x480 vga av przetwornica przetwornice przetwornic mp1584en lm2596 bms 2s 20a hailege pam8403 rs-101-7c kapton 18650 lg 2900 glosniki ogniwa"
+    },
+    {
+      page: "1. Lista zakupów",
+      url: "./bom.html#narzedzia",
+      title: "1. Wymagane narzędzia, przewody i materiały",
+      desc: "Dremel z tarczą diamentową, papier 400/800/1200, multimetr, lutownica, 30–34 AWG, termopad.",
+      keywords: "narzedzia dremel tarcza diamentowa papier scierny 400 800 1200 maska multimetr lutownica topnik 30 awg 34 awg termopad kapton przewody"
+    },
+    {
+      page: "1. Lista zakupów",
+      url: "./bom.html#druk-3d",
+      title: "1. Pliki STL i wymiary wydruku 3D (PETG / ABS / ASA)",
+      desc: "Wszystkie 11 części G-Wii Rev 2 z folderu stl/DO_WYDRUKU oraz wymagania materiału.",
+      keywords: "druk 3d stl obudowa obudowy petg abs asa pla top_g-wii_rev2 bottom_g-wii_rev2 abxymount dpadmount joystickmount lcdholder tactmount usbmount shoulderbutton zbutton onoffbutton"
+    },
+    {
+      page: "2. Softmod",
+      url: "./softmod.html#wymagania",
+      title: "2. Softmod — wymagania wstępne przed rozbiórką konsoli",
+      desc: "Test Wii na telewizorze, kontrola płyty pod baterią CR2032 i przygotowanie nośnika.",
+      keywords: "softmod wymagania telewizor cr2032 sd microsd pendrive usb przed rozbiorka konsola"
+    },
+    {
+      page: "2. Softmod",
+      url: "./softmod.html#hbc-priiloader",
+      title: "2. Homebrew Channel, BootMii (IOS) i Priiloader",
+      desc: "Instalacja HBC i obowiązkowy Priiloader jako ochrona i autoboot na płytach RVL-CPU-50.",
+      keywords: "homebrew channel hbc bootmii ios boot2 priiloader autoboot brick recovery"
+    },
+    {
+      page: "2. Softmod",
+      url: "./softmod.html#rvloader",
+      title: "2. Instalacja RVLoader — patche No Wi-Fi, BT i Enable VGA",
+      desc: "Krytyczna konfiguracja: zaznacz No Wi-Fi i Enable VGA, NIE zaznaczaj No BT!",
+      keywords: "rvloader no wi-fi no bt enable vga patch bluetooth wiimote kompozyt"
+    },
+    {
+      page: "2. Softmod",
+      url: "./softmod.html#test-przed-rozbiorka",
+      title: "2. Test rozruchu gier i autobootu na TV",
+      desc: "Weryfikacja działania gier z USB/microSD zanim przetniesz płytę główną.",
+      keywords: "test przed rozbiorka gry usb microsd weryfikacja tv"
+    },
+    {
+      page: "3. Cięcie płyty",
+      url: "./przygotowanie-i-ciecie.html#demontaz",
+      title: "3. Bezpieczny demontaż konsoli Wii",
+      desc: "Wyjęcie napędu DVD, ekranów, karty Wi-Fi oraz zachowanie modułu BT, radiatora i śrubek M2.",
+      keywords: "demontaz rozbiorka dvd wi-fi radiator wentylator srubki m2 bluetooth wml-c43"
+    },
+    {
+      page: "3. Cięcie płyty",
+      url: "./przygotowanie-i-ciecie.html#relokacja-u10",
+      title: "3. Relokacja U10 na miejsce U5 (przewodnik 9-krokowy)",
+      desc: "Usunięcie U5/C1/C2/C6, przecięcie ścieżki przy górnym prawym padzie U5 i przelotka do GPU.",
+      keywords: "u10 u5 relokacja c1 c2 c6 c130 fil6 c32 c204 c143 l4 u8 mx reset gpu via"
+    },
+    {
+      page: "3. Cięcie płyty",
+      url: "./przygotowanie-i-ciecie.html#ciecie-omgwtf",
+      title: "3. Cięcie płyty według obrysu OMGWTF i szlifowanie krawędzi",
+      desc: "Linie cięcia przód/tył (trim_OMG), osłona przeciwpyłowa i szlifowanie papierem 400→800→1200.",
+      keywords: "ciecie omgwtf trim_omg trim_omg_back u1 u2 u3 u4 u6 u14 nand szlifowanie 400 800 1200 pyl"
+    },
+    {
+      page: "3. Cięcie płyty",
+      url: "./przygotowanie-i-ciecie.html#pomiary-rezystancji",
+      title: "3. Obowiązkowe pomiary rezystancji do GND po cięciu",
+      desc: "Wartości normy 10–40 Ω dla szyn 1.00V/1.15V oraz wykrywanie twardych zwarć 0–1 Ω.",
+      keywords: "rezystancja zwarcie gnd multimetr 10-40 ohm 1.0v 1.15v 1.8v 3.3v pomiar po cieciu"
+    },
+    {
+      page: "4. Zasilanie",
+      url: "./zasilanie.html#kalibracja-mp1584",
+      title: "4. Kalibracja i zabezpieczenie 5 przetwornic MP1584EN",
+      desc: "Ustawienie 1.00V, 1.15V, 1.80V, 3.30V, 5.00V przed lutowaniem, mod ze stałym rezystorem i kondensatory.",
+      keywords: "przetwornice przetwornic przetwornica mp1584en kalibracja 1.00v 1.15v 1.80v 3.30v 5.00v potencjometr rezystor r1 r2 kondensator low-esr lm2596"
+    },
+    {
+      page: "4. Zasilanie",
+      url: "./zasilanie.html#pakiet-2s2p",
+      title: "4. Budowa pakietu 2S2P (4× 18650) w obudowie G-Wii",
+      desc: "Wyrównanie ogniw <= 0.05 V, blaszki z koszyków zamiast sprężynek i prowadzenie kabli między zatokami.",
+      keywords: "2s2p 18650 bateria akumulator ogniwa lg 2900 mah blaszki koszyk akc-05240 wyrownanie 0.05v bm b- b+"
+    },
+    {
+      page: "4. Zasilanie",
+      url: "./zasilanie.html#bms-ladowanie",
+      title: "4. Topologia BMS 2S 20A, ładowarka Hailege USB-C i wyłącznik RS-101-7C",
+      desc: "Kolejność lutowania B- → BM → B+, wybudzanie BMS, brak Power Path i miejsce wyłącznika przed MP1584EN.",
+      keywords: "bms 2s 20a hailege usb-c power path rs-101-7c p+ p- bat+ bat- wybudzenie ladowanie ladowarka"
+    },
+    {
+      page: "4. Zasilanie",
+      url: "./zasilanie.html#lutowanie-szyn",
+      title: "4. Punkty lutownicze szyn zasilania na płycie OMGWTF",
+      desc: "Pady C143 (1.00V), C17/C335 (1.15V), U4/C180 (1.80V), U4/C189 (3.30V) oraz linia 5.00V.",
+      keywords: "szyny zasilania voltage_rails voltage_5v c143 c17 c335 u4 c180 c189 f3 f4 c134 gnd"
+    },
+    {
+      page: "5. Obraz, Audio, USB, BT",
+      url: "./wideo-audio-usb-bt.html#obraz-vga",
+      title: "5. Obraz VGA i Composite (AT050TN22 V.1 + AVE-RVL U6)",
+      desc: "Piny 54 (R), 57 (G), 59 (B), 33 (H-Sync), 34 (V-Sync), Mode→3.3V, Composite pin 51 / C91.",
+      keywords: "vga obraz ekran wyswietlacz ave-rvl u6 54 57 59 33 34 mode 51 c91 c84 c64 c69 c90 fil15 at050tn22 osd"
+    },
+    {
+      page: "5. Obraz, Audio, USB, BT",
+      url: "./wideo-audio-usb-bt.html#audio-pam8403",
+      title: "5. Audio stereo PAM8403 i zasada BTL",
+      desc: "Pobór dźwięku z AVE-RVL (piny 43/39) vs port AV (wymaga 5V na U7); zakaz łączenia minusa głośnika z GND.",
+      keywords: "audio pam8403 btl glosniki glosnikow 28mm 8 ohm 43 39 c70 c71 c54 u7 ampam d1 fil27 potencjometr"
+    },
+    {
+      page: "5. Obraz, Audio, USB, BT",
+      url: "./wideo-audio-usb-bt.html#usb-dane",
+      title: "5. Relokacja USB — przelotki 2, 3, 6, 7 przy DA9 / DA7",
+      desc: "Dlaczego CM1/CM2 są na linii cięcia oraz jak prowadzić skrętkę D+/D- wewnątrz OMGWTF.",
+      keywords: "usb da9 da7 cm1 cm2 2 3 6 7 tp49 d+ d- skretka pendrive"
+    },
+    {
+      page: "5. Obraz, Audio, USB, BT",
+      url: "./wideo-audio-usb-bt.html#bluetooth-relokacja",
+      title: "5. Relokacja modułu Bluetooth WML-C43",
+      desc: "Mostek Sense 3.3V na pinach 6, 7 i 13, linie Data 1/2 (10/11) przy GPU oraz przycisk Sync (pin 12).",
+      keywords: "bluetooth wml-c43 sense 6 7 13 data 1 data 2 10 11 sync 12 r71 r191 c189 wiimote"
+    },
+    {
+      page: "6. Kontroler i testy",
+      url: "./kontroler-i-testy.html#pad-gamecube",
+      title: "6. Przygotowanie dawcy pada GameCube (PCB CNT-DOL)",
+      desc: "Rozkład pinów układu CNT-DOL (A/B/X/Y, D-Pad, analogi ALPS, L/R Pot vs tact) i ostrzeżenie przed klonami.",
+      keywords: "pad gamecube kontroler cnt-dol 1stpartygc alps l pot r pot d-pad analog c stick glop-top klon"
+    },
+    {
+      page: "6. Kontroler i testy",
+      url: "./kontroler-i-testy.html#lutowanie-ra1",
+      title: "6. Podłączenie 3 przewodów GC do rezystora RA1 (pin 1)",
+      desc: "Zasilanie 3.3V, GND przy TP18 i linia danych P1 na RA1 (zamiast odciętych TP27–TP30).",
+      keywords: "ra1 pin 1 tp17 tp18 tp23 tp27 gc_alt gc_main 3-wire dane kontrolera"
+    },
+    {
+      page: "6. Kontroler i testy",
+      url: "./kontroler-i-testy.html#test-na-stole",
+      title: "6. Obowiązkowy 3-etapowy test na stole przed montażem",
+      desc: "Etap A (AV + start RVLoader), Etap B (VGA + USB), Etap C (Audio + BT + pad GC i triggery L/R).",
+      keywords: "test na stole bench test etap a etap b etap c composite vga usb audio bt kontroler"
+    },
+    {
+      page: "7. Montaż obudowy",
+      url: "./montaz-obudowy.html#modyfikacje-obudowy",
+      title: "7. Obróbka wydruku G-Wii Rev 2 przed montażem",
+      desc: "Udrażnianie otworów głośników, wycięcie 19×13 mm pod RS-101-7C poza strefą LCD i gniazdo potka 7.24 mm.",
+      keywords: "modyfikacje obudowy obudowa otwory glosnikow 19x13 rs-101-7c x=49 x=167 7.24 mm potencjometr usb-a"
+    },
+    {
+      page: "7. Montaż obudowy",
+      url: "./montaz-obudowy.html#montaz-przodu",
+      title: "7. Montaż przedniej połówki (ekran, przyciski, analogi nad 18650)",
+      desc: "Mocowanie abxymount, dpadmount, joystickmount, przycięcie pinów lewego ALPS i 4× lcdholder.",
+      keywords: "montaz przodu obudowa top_g-wii_rev2 abxymount dpadmount joystickmount lcdholder alps piny 18650"
+    },
+    {
+      page: "7. Montaż obudowy",
+      url: "./montaz-obudowy.html#montaz-tylu",
+      title: "7. Montaż tylnej połówki (baterie, termopad, chłodzenie, triggery)",
+      desc: "Ogniwa w rękojeściach i górnej zatoce, termopad 1.0–1.5 mm na niższym układzie, wentylator i tactmount.",
+      keywords: "montaz tylu obudowa bottom_g-wii_rev2 termopad 1.0 1.5 mm radiator wentylator tactmount shoulderbutton zbutton"
+    },
+    {
+      page: "7. Montaż obudowy",
+      url: "./montaz-obudowy.html#zamykanie",
+      title: "7. Układanie przewodów Kaptonem i skręcanie obudowy",
+      desc: "Zabezpieczenie wiązek opaskami 80×2,5 mm z dala od słupków M2 i kontrola końcowa.",
+      keywords: "zamykanie obudowa kapton opaski m2 kontrola koncowa przewody"
+    },
+    {
+      page: "8. Problemy, FAQ i filmy",
+      url: "./rozwiazywanie-problemow.html#diagnostyka",
+      title: "8. Matryca diagnostyczna usterek (Objaw → Przyczyna → Naprawa)",
+      desc: "Brak obrazu, zwarcie po cięciu, blokada BMS 0 V, brak VGA, brak USB, problem z BT i przydźwięk PAM8403.",
+      keywords: "diagnostyka problemy usterki czarny ekran zwarcie bms 0v brak vga brak usb bluetooth nie paruje pam8403 buczenie przegrzewanie przetwornice"
+    },
+    {
+      page: "8. Problemy, FAQ i filmy",
+      url: "./rozwiazywanie-problemow.html#faq",
+      title: "8. Częste pytania (FAQ) — bateria, RVL-101, ładowanie",
+      desc: "Odpowiedzi na najczęstsze wątpliwości przy budowie pierwszego budżetowego G-Wii.",
+      keywords: "faq pytania rvl-101 czas pracy ladowanie mx rtc bateria cr2032 ekran at050tn22"
+    },
+    {
+      page: "8. Problemy, FAQ i filmy",
+      url: "./rozwiazywanie-problemow.html#filmy",
+      title: "8. Zweryfikowane filmy referencyjne na YouTube",
+      desc: "Materiały wideo GmanModz, Dubesinhower oraz Mañolo dotyczące obudowy G-Wii, cięcia i montażu.",
+      keywords: "filmy youtube gmanmodz dubesinhower manolo poradnik wideo referencje"
+    }
+  ];
+
+  // ---------------------------------------------------------------------------
+  // 1. Theme Switcher (gwii-theme-v1)
+  // ---------------------------------------------------------------------------
+  const themeButtons = Array.from(
+    document.querySelectorAll("#theme-toggle, [data-theme-toggle]")
+  ).filter((el, idx, arr) => arr.indexOf(el) === idx);
+
+  function readSavedTheme() {
+    try {
+      const val = localStorage.getItem(THEME_KEY);
+      if (val === "dark" || val === "light") return val;
+    } catch {
+      // Ignore storage access restrictions
+    }
+    return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  }
+
+  function applyTheme(theme, persist = false) {
+    const next = theme === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    themeButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
+      btn.textContent = next === "dark" ? "Motyw: Ciemny" : "Motyw: Jasny";
+    });
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {
+        // Ignore storage access restrictions
+      }
+    }
+  }
+
+  applyTheme(readSavedTheme(), false);
+
+  themeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      applyTheme(current === "dark" ? "light" : "dark", true);
+    });
+  });
+
+  // ---------------------------------------------------------------------------
+  // 2. Mobile Navigation Drawer (#nav-drawer)
+  // ---------------------------------------------------------------------------
+  const navDrawer = document.getElementById("nav-drawer");
+  const drawerOpenBtn = document.getElementById("drawer-open");
+  const drawerCloseBtn = document.getElementById("drawer-close");
+
+  if (navDrawer && drawerOpenBtn) {
+    drawerOpenBtn.addEventListener("click", () => {
+      if (typeof navDrawer.showModal === "function") {
+        navDrawer.showModal();
+        drawerOpenBtn.setAttribute("aria-expanded", "true");
+      }
+    });
+
+    if (drawerCloseBtn) {
+      drawerCloseBtn.addEventListener("click", () => {
+        navDrawer.close();
+      });
+    }
+
+    // Backdrop click fallback (handles browsers without closedby="any" and docked rect clicks)
+    navDrawer.addEventListener("click", (event) => {
+      if (event.target !== navDrawer) return;
+      const rect = navDrawer.getBoundingClientRect();
+      const inside =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!inside) {
+        navDrawer.close();
+      }
+    });
+
+    navDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navDrawer.close();
+      });
+    });
+
+    navDrawer.addEventListener("close", () => {
+      drawerOpenBtn.setAttribute("aria-expanded", "false");
+      if (drawerOpenBtn.offsetParent !== null) {
+        drawerOpenBtn.focus();
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3. Per-Page Progress Tracker (gwii-progress-v1)
+  // ---------------------------------------------------------------------------
+  function loadProgress() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
+      return raw && typeof raw === "object" ? raw : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveProgress(map) {
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(map));
+    } catch {
+      // Ignore storage access restrictions
+    }
+  }
+
+  function renderProgress() {
+    const progress = loadProgress();
+    const completedCount = STEP_IDS.filter((id) => Boolean(progress[id])).length;
+    const summaryText = `${completedCount}/${STEP_IDS.length} ukończonych`;
+
+    const summaryNodes = new Set([
+      ...document.querySelectorAll("[data-progress-summary]"),
+      ...document.querySelectorAll("#progress-summary")
+    ]);
+    summaryNodes.forEach((el) => {
+      el.textContent = summaryText;
+    });
+
+    document.querySelectorAll("[data-nav-step]").forEach((el) => {
+      const stepId = el.dataset.navStep;
+      const done = Boolean(progress[stepId]);
+      el.classList.toggle("is-completed", done);
+    });
+
+    document.querySelectorAll("[data-roadmap-step]").forEach((card) => {
+      const stepId = card.dataset.roadmapStep;
+      const done = Boolean(progress[stepId]);
+      card.classList.toggle("is-completed", done);
+      const statusEl = card.querySelector("[data-roadmap-status]");
+      if (statusEl) {
+        statusEl.textContent = done ? "Ukończono" : "Do zrobienia";
+      }
+    });
+
+    const completeBtns = new Set([
+      ...document.querySelectorAll("[data-complete-step]"),
+      ...document.querySelectorAll("#step-complete-btn")
+    ]);
+    completeBtns.forEach((btn) => {
+      const stepId = btn.dataset.completeStep;
+      if (!stepId) return;
+      const done = Boolean(progress[stepId]);
+      btn.setAttribute("aria-pressed", done ? "true" : "false");
+      btn.classList.toggle("is-completed", done);
+      btn.textContent = done ? "Etap ukończony ✓" : "Oznacz etap jako ukończony";
+    });
+  }
+
+  document.querySelectorAll("[data-complete-step]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const stepId = btn.dataset.completeStep;
+      if (!stepId) return;
+      const progress = loadProgress();
+      progress[stepId] = !Boolean(progress[stepId]);
+      saveProgress(progress);
+      renderProgress();
+    });
+  });
+
+  renderProgress();
+
+  // ---------------------------------------------------------------------------
+  // 4. Offline Cross-Page Static Search & Local Filter
+  // ---------------------------------------------------------------------------
+  const searchInput = document.getElementById("guide-search");
+  const clearSearchBtn = document.getElementById("clear-search");
+  const searchResultsEl = document.getElementById("search-results");
+  const searchEmptyEl = document.getElementById("search-empty");
+  const headerSearchWrap = searchInput ? searchInput.closest(".header-search, search") : null;
+
+  function normalizeSearch(str) {
+    return (str || "")
+      .toLowerCase()
+      .replace(/ł/g, "l")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function getLocalFilterTargets() {
+    const explicit = Array.from(document.querySelectorAll("[data-filterable]"));
+    if (explicit.length > 0) return explicit;
+    if (document.getElementById("total-to-buy") || document.getElementById("diagnostyka")) {
+      return Array.from(document.querySelectorAll("tbody tr, .step-card, .diag-row"));
+    }
+    return [];
+  }
+
+  function filterLocalRows(rawQuery) {
+    const targets = getLocalFilterTargets();
+    if (targets.length === 0) return;
+
+    const qNorm = normalizeSearch(rawQuery.trim());
+    let visibleCount = 0;
+
+    targets.forEach((el) => {
+      if (!qNorm) {
+        el.classList.remove("is-hidden");
+        visibleCount += 1;
+        return;
+      }
+      const match = normalizeSearch(el.textContent).includes(qNorm);
+      el.classList.toggle("is-hidden", !match);
+      if (match) visibleCount += 1;
+    });
+
+    if (searchEmptyEl) {
+      searchEmptyEl.hidden = !(qNorm && visibleCount === 0);
+    }
+  }
+
+  function renderCrossPageSearch(rawQuery) {
+    if (!searchResultsEl) return;
+    const trimmed = rawQuery.trim();
+    if (!trimmed) {
+      searchResultsEl.hidden = true;
+      searchResultsEl.innerHTML = "";
+      return;
+    }
+
+    const tokens = normalizeSearch(trimmed).split(/\s+/).filter(Boolean);
+    const matches = GUIDE_INDEX.map((entry) => {
+      const haystackTitle = normalizeSearch(`${entry.title} ${entry.page}`);
+      const haystackAll = normalizeSearch(
+        `${entry.page} ${entry.title} ${entry.desc} ${entry.keywords}`
+      );
+      const hitsAll = tokens.every((tok) => haystackAll.includes(tok));
+      if (!hitsAll) return null;
+      const titleScore = tokens.reduce(
+        (acc, tok) => acc + (haystackTitle.includes(tok) ? 2 : 1),
+        0
+      );
+      return { entry, score: titleScore };
+    })
+      .filter(Boolean)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 12);
+
+    searchResultsEl.innerHTML = "";
+
+    const header = document.createElement("div");
+    header.className = "search-results-header";
+    const countLabel = document.createElement("span");
+    countLabel.textContent = `Wyniki w poradniku (${matches.length})`;
+    const escHint = document.createElement("span");
+    escHint.textContent = "Esc aby zamknąć";
+    header.append(countLabel, escHint);
+    searchResultsEl.appendChild(header);
+
+    if (matches.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "search-results-empty";
+      empty.textContent = `Brak wyników dla „${trimmed}”. Spróbuj hasła: U10, VGA, MP1584EN, BMS, RA1, WML-C43 lub PAM8403.`;
+      searchResultsEl.appendChild(empty);
+      searchResultsEl.hidden = false;
+      return;
+    }
+
+    const list = document.createElement("ul");
+    list.className = "search-result-list";
+
+    matches.forEach(({ entry }) => {
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.className = "search-result-link";
+      link.href = entry.url;
+
+      const meta = document.createElement("span");
+      meta.className = "search-result-meta";
+      meta.textContent = entry.page;
+
+      const title = document.createElement("span");
+      title.className = "search-result-title";
+      title.textContent = entry.title;
+
+      const desc = document.createElement("span");
+      desc.className = "search-result-desc";
+      desc.textContent = entry.desc;
+
+      link.append(meta, title, desc);
+      link.addEventListener("click", () => {
+        searchResultsEl.hidden = true;
+      });
+
+      li.appendChild(link);
+      list.appendChild(li);
+    });
+
+    searchResultsEl.appendChild(list);
+    searchResultsEl.hidden = false;
+  }
+
+  function clearAllSearch(refocus = false) {
+    if (searchInput) searchInput.value = "";
+    if (searchResultsEl) {
+      searchResultsEl.hidden = true;
+      searchResultsEl.innerHTML = "";
+    }
+    filterLocalRows("");
+    if (refocus && searchInput) searchInput.focus();
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      const val = searchInput.value;
+      filterLocalRows(val);
+      renderCrossPageSearch(val);
+    });
+
+    searchInput.addEventListener("focus", () => {
+      if (searchInput.value.trim()) {
+        renderCrossPageSearch(searchInput.value);
+      }
+    });
+  }
+
+  if (headerSearchWrap) {
+    headerSearchWrap.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if ((navDrawer && navDrawer.open) || (lightbox && lightbox.open)) return;
+
+      if (searchResultsEl && !searchResultsEl.hidden) {
+        event.preventDefault();
+        if (searchResultsEl.contains(document.activeElement)) {
+          searchResultsEl.hidden = true;
+          if (searchInput) searchInput.focus();
+        } else {
+          clearAllSearch(false);
+        }
+      } else if (document.activeElement === searchInput && searchInput.value) {
+        clearAllSearch(false);
+      }
+    });
+  }
+
+  if (clearSearchBtn) {
+    clearSearchBtn.addEventListener("click", () => {
+      clearAllSearch(true);
+    });
+  }
+
+  if (headerSearchWrap && searchResultsEl) {
+    document.addEventListener("click", (event) => {
+      if (!headerSearchWrap.contains(event.target)) {
+        searchResultsEl.hidden = true;
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 5. BOM Checklist & Screen Variant Switcher (bom.html)
+  // ---------------------------------------------------------------------------
   const checkboxes = Array.from(document.querySelectorAll("[data-item-id]"));
   const totalBuyEl = document.getElementById("total-to-buy");
   const countDoneEl = document.getElementById("count-owned");
-  const searchInput = document.getElementById("guide-search");
-  const clearSearchBtn = document.getElementById("clear-search");
-  const searchEmptyEl = document.getElementById("search-empty");
   const resetBtn = document.getElementById("reset-checklist");
 
   const screenBtns = Array.from(document.querySelectorAll("[data-screen-variant]"));
@@ -20,6 +626,7 @@
   const SCREEN_OPTIONS = {
     av: {
       name: 'Ekran 5" 800×480 AV (najtańszy)',
+      badge: "",
       price: 81.20,
       priceText: "81,20 zł",
       url: "https://pl.aliexpress.com/item/1005011888636669.html",
@@ -27,18 +634,20 @@
       notes: "Wejście AV/Composite — najtaniej, bez patcha VGA."
     },
     vga: {
-      name: 'Ekran 5" AT050TN22 (640×480 VGA+AV)',
+      name: 'Ekran 5" AT050TN22 V.1 (640×480 VGA+AV)',
+      badge: "Kupione",
       price: 147.26,
       priceText: "147,26 zł",
       url: "https://pl.aliexpress.com/item/1005012208572075.html",
       linkText: "AliExpress (z opłatami)",
-      notes: "Natywne 480p VGA 4:3 — pasuje 1:1 do G-Wii."
+      notes: "Natywne 480p VGA 4:3 — pasuje 1:1 do G-Wii. Sprawdź zakres napięcia baterii (6,8–8,4 V) lub zasil z 5,00 V."
     }
   };
 
   function loadOwned() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      const parsed = JSON.parse(localStorage.getItem(BOM_OWNED_KEY) || "{}");
+      return parsed && typeof parsed === "object" ? parsed : {};
     } catch {
       return {};
     }
@@ -46,9 +655,9 @@
 
   function saveOwned(state) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(BOM_OWNED_KEY, JSON.stringify(state));
     } catch {
-      // Ignore storage errors in restricted contexts
+      // Ignore storage access restrictions
     }
   }
 
@@ -57,119 +666,115 @@
   }
 
   function updateTotals() {
+    if (checkboxes.length === 0) return;
     let toBuy = 0;
     let ownedCount = 0;
+
     checkboxes.forEach((cb) => {
       const row = cb.closest("tr");
-      const price = parseFloat(row.dataset.price || "0");
+      const price = row ? parseFloat(row.dataset.price || "0") : 0;
       if (cb.checked) {
-        row.classList.add("is-owned");
+        if (row) row.classList.add("is-owned");
         ownedCount += 1;
       } else {
-        row.classList.remove("is-owned");
-        toBuy += price;
+        if (row) row.classList.remove("is-owned");
+        toBuy += Number.isFinite(price) ? price : 0;
       }
     });
+
     if (totalBuyEl) totalBuyEl.textContent = formatPln(toBuy);
     if (countDoneEl) countDoneEl.textContent = `${ownedCount}/${checkboxes.length}`;
   }
 
   function applyScreenVariant(variant) {
-    const opt = SCREEN_OPTIONS[variant] || SCREEN_OPTIONS.av;
+    const opt = SCREEN_OPTIONS[variant] || SCREEN_OPTIONS.vga;
+    const normalized = variant === "av" ? "av" : "vga";
+
     screenBtns.forEach((btn) => {
-      btn.setAttribute("aria-pressed", btn.dataset.screenVariant === variant ? "true" : "false");
+      btn.setAttribute("aria-pressed", btn.dataset.screenVariant === normalized ? "true" : "false");
     });
+
     if (screenRow) screenRow.dataset.price = String(opt.price);
-    if (screenNameEl) screenNameEl.textContent = opt.name;
+    if (screenNameEl) {
+      screenNameEl.textContent = opt.name;
+      if (opt.badge) {
+        const tag = document.createElement("span");
+        tag.className = "tag tag-ok";
+        tag.textContent = opt.badge;
+        screenNameEl.append(" ", tag);
+      }
+    }
     if (screenPriceEl) screenPriceEl.textContent = opt.priceText;
     if (screenLinkEl) {
       screenLinkEl.href = opt.url;
       screenLinkEl.textContent = opt.linkText;
     }
     if (screenNotesEl) screenNotesEl.textContent = opt.notes;
+
     try {
-      localStorage.setItem(VARIANT_KEY, variant);
-    } catch {}
+      localStorage.setItem(BOM_VARIANT_KEY, normalized);
+    } catch {
+      // Ignore storage access restrictions
+    }
     updateTotals();
   }
 
-  // Initialize checklist state
-  const saved = loadOwned();
-  checkboxes.forEach((cb) => {
-    const id = cb.dataset.itemId;
-    if (id in saved) {
-      cb.checked = Boolean(saved[id]);
-    }
-    cb.addEventListener("change", () => {
-      const current = loadOwned();
-      current[id] = cb.checked;
-      saveOwned(current);
-      updateTotals();
-    });
-  });
-
-  // Initialize screen variant
-  let savedVariant = "vga";
-  try {
-    savedVariant = localStorage.getItem(VARIANT_KEY) || "vga";
-  } catch {}
-  applyScreenVariant(savedVariant);
-
-  screenBtns.forEach((btn) => {
-    btn.addEventListener("click", () => applyScreenVariant(btn.dataset.screenVariant));
-  });
-
-  if (resetBtn) {
-    resetBtn.addEventListener("click", () => {
-      checkboxes.forEach((cb) => {
-        cb.checked = cb.hasAttribute("data-default-owned");
-      });
-      saveOwned({});
-      updateTotals();
-    });
-  }
-
-  // Search filter across parts and steps
-  function filterContent() {
-    const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
-    let visibleCount = 0;
-    document.querySelectorAll("tbody tr, .step-card").forEach((el) => {
-      if (!q) {
-        el.classList.remove("is-hidden");
-        visibleCount += 1;
-        return;
+  if (checkboxes.length > 0 || screenBtns.length > 0) {
+    const savedOwned = loadOwned();
+    checkboxes.forEach((cb) => {
+      const id = cb.dataset.itemId;
+      if (id in savedOwned) {
+        cb.checked = Boolean(savedOwned[id]);
       }
-      const match = el.textContent.toLowerCase().includes(q);
-      el.classList.toggle("is-hidden", !match);
-      if (match) visibleCount += 1;
+      cb.addEventListener("change", () => {
+        const current = loadOwned();
+        current[id] = cb.checked;
+        saveOwned(current);
+        updateTotals();
+      });
     });
-    if (searchEmptyEl) {
-      searchEmptyEl.hidden = !(q && visibleCount === 0);
+
+    let savedVariant = "vga";
+    try {
+      savedVariant = localStorage.getItem(BOM_VARIANT_KEY) || "vga";
+    } catch {
+      savedVariant = "vga";
+    }
+    if (screenBtns.length > 0 || screenRow) {
+      applyScreenVariant(savedVariant);
+    } else {
+      updateTotals();
+    }
+
+    screenBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyScreenVariant(btn.dataset.screenVariant));
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        checkboxes.forEach((cb) => {
+          cb.checked = cb.hasAttribute("data-default-owned");
+        });
+        saveOwned({});
+        applyScreenVariant("vga");
+      });
     }
   }
 
-  if (searchInput) {
-    searchInput.addEventListener("input", filterContent);
-  }
-  if (clearSearchBtn && searchInput) {
-    clearSearchBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      filterContent();
-      searchInput.focus();
-    });
-  }
-
-  // Native <dialog> lightbox for BitBuilt diagrams
+  // ---------------------------------------------------------------------------
+  // 6. Diagram Lightbox (<dialog id="diagram-lightbox">)
+  // ---------------------------------------------------------------------------
   const lightbox = document.getElementById("diagram-lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxTitle = document.getElementById("lightbox-title");
+  const lightboxCloseBtn = document.getElementById("lightbox-close");
   const lightboxBody = lightbox ? lightbox.querySelector(".lightbox-body") : null;
   let lastTrigger = null;
 
   document.querySelectorAll(".diagram-trigger").forEach((btn) => {
     btn.addEventListener("click", () => {
       const img = btn.querySelector("img");
-      if (!img || !lightbox) return;
+      if (!img || !lightbox || !lightboxImg || !lightboxTitle) return;
       lastTrigger = btn;
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt;
@@ -180,15 +785,36 @@
   });
 
   if (lightbox) {
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) lightbox.close();
+    if (lightboxCloseBtn) {
+      lightboxCloseBtn.addEventListener("click", () => {
+        lightbox.close();
+      });
+    }
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target !== lightbox) return;
+      const rect = lightbox.getBoundingClientRect();
+      const inside =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!inside || !("closedBy" in HTMLDialogElement.prototype)) {
+        if (!inside) lightbox.close();
+      }
     });
+
     lightbox.addEventListener("close", () => {
-      if (lastTrigger) lastTrigger.focus();
+      if (lastTrigger && typeof lastTrigger.focus === "function") {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
     });
   }
 
-  // Wii Serial Number Revision Checker (based on BitBuilt Wii Revision Data)
+  // ---------------------------------------------------------------------------
+  // 7. Wii Serial Number Revision Checker (index.html)
+  // ---------------------------------------------------------------------------
   const serialInput = document.getElementById("serial-input");
   const serialBtn = document.getElementById("serial-check-btn");
   const serialResult = document.getElementById("serial-result");
@@ -200,7 +826,7 @@
       return {
         type: "warn",
         title: "Nieprawidłowy format numeru seryjnego",
-        detail: "Wpisz prefiks (2–3 litery) oraz co najmniej 8 cyfr z naklejki, np. LEF116868105 lub LEH284000001."
+        detail: "Wpisz prefiks (2–3 litery) oraz co najmniej 8 cyfr z naklejki, np. LEF116868105 lub LEH515597521."
       };
     }
 
@@ -215,7 +841,6 @@
     }
     const num = parseInt(digits.slice(0, 8), 10);
 
-    // Special hardcoded prefixes
     if (prefix === "KMH" || prefix === "KSH") {
       return {
         type: "4layer",
@@ -245,7 +870,6 @@
       };
     }
 
-    // Ranges returning [min, max, layers, rev]
     const RANGES = {
       LEF: [
         [0, 10488018, 4, "RVL-CPU-40 (uwaga: wpis z małą liczbą cyfr — przy typowych 9-cyfrowych LEF1... sprawdź też pod bateryjką)"],
@@ -371,17 +995,28 @@
     serialResult.hidden = false;
   }
 
-  if (serialBtn) serialBtn.addEventListener("click", runSerialCheck);
+  if (serialBtn) {
+    serialBtn.addEventListener("click", runSerialCheck);
+  }
   if (serialInput) {
-    serialInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") runSerialCheck();
+    serialInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") runSerialCheck();
     });
   }
   document.querySelectorAll("[data-serial-sample]").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (!serialInput) return;
-      serialInput.value = btn.dataset.serialSample;
+      serialInput.value = btn.dataset.serialSample || "";
       runSerialCheck();
     });
+  });
+
+  // Sync theme and progress across browser tabs
+  window.addEventListener("storage", (event) => {
+    if (event.key === THEME_KEY) {
+      applyTheme(readSavedTheme(), false);
+    } else if (event.key === PROGRESS_KEY) {
+      renderProgress();
+    }
   });
 })();

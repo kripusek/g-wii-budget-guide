@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Softmod i RVLoader przed rozbiórką | G-Wii Budget Guide</title>
+  <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap&subset=latin,latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Przejdź do treści</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button id="drawer-open" type="button" class="btn drawer-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Otwórz spis treści poradnika">Spis treści</button>
+      <a href="./index.html" class="brand">
+        <span class="brand-title">G-Wii Budget Guide</span>
+        <span class="brand-sub">Przenośne Wii po taniości (Rev 2)</span>
+      </a>
+      <search class="header-search">
+        <div class="search-box">
+          <label for="guide-search" class="sr-only">Szukaj w całym poradniku</label>
+          <input id="guide-search" type="search" placeholder="Szukaj części, pinu lub kroku...">
+          <button id="clear-search" type="button" class="btn">Wyczyść</button>
+        </div>
+        <div id="search-results" class="search-results" role="region" aria-live="polite" aria-label="Wyniki wyszukiwania" hidden></div>
+      </search>
+      <button id="theme-toggle" type="button" class="btn" data-theme-toggle aria-pressed="false">Motyw: Jasny</button>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <div class="sidebar-progress">
+        Postęp budowy: <span id="progress-summary" class="num" data-progress-summary>0/9 ukończonych</span>
+      </div>
+      <nav aria-label="Etapy budowy">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod" aria-current="page">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" tabindex="-1" class="doc-main" data-page-step="softmod">
+      <div class="page-intro">
+        <p class="page-kicker">Etap 2 z 8</p>
+        <h1>Softmod i instalacja RVLoader (przed rozbiórką konsoli)</h1>
+        <p>Całe oprogramowanie musisz wgrać i przetestować na oryginalnym, nierozkręconym Nintendo Wii podłączonym do telewizora. Po przycięciu płyty tracisz napęd DVD, slot SD oraz kartę Wi-Fi — konsola nie uruchomi się bez wcześniej spatchowanego systemu i RVLoadera.</p>
+      </div>
+
+      <section id="wymagania" class="section" aria-labelledby="wymagania-heading">
+        <div class="section-head">
+          <h2 id="wymagania-heading">Czego potrzebujesz na tym etapie</h2>
+        </div>
+
+        <article class="step-card">
+          <div class="step-header">
+            <span class="step-num">01</span>
+            <h3>Wymagania sprzętowe i kontrola konsoli na TV</h3>
+          </div>
+          <ul>
+            <li>Sprawne, kompletne Nintendo Wii (<code>RVL-001</code> lub <code>RVL-101</code>) z oryginalnym zasilaczem sieciowym i kablem AV (Composite).</li>
+            <li>Telewizor lub monitor z wejściem AV, oryginalny pilot Wiimote oraz pasek Sensor Bar (ewentualnie dwie świeczki na potrzeby jednorazowej konfiguracji).</li>
+            <li>Karta SD (najlepiej do <span class="num">32 GB</span>, sformatowana w <code>FAT32</code>) do uruchomienia instalatora HackMii, wykonania kopii NAND oraz instalacji Priiloadera.</li>
+            <li>Docelowy pendrive USB lub czytnik microSD-USB (<code>FAT32</code>, rozmiar klastra <span class="num">32 KB</span>), z którego po przycięciu płyty będzie startować RVLoader oraz gry.</li>
+          </ul>
+          <ol>
+            <li>Podłącz konsolę do telewizora, sparuj Wiimote’a i sprawdź w ustawieniach systemowych wersję oprogramowania (najlepiej <code>4.3E</code> dla regionu PAL) oraz poprawność działania dźwięku i portów USB.</li>
+            <li><em>Opcjonalnie (kontrola rewizji):</em> jeśli chcesz upewnić się na 100%, że płyta jest 4-warstwowa jeszcze przed wgraniem plików, wyłącz Wii z prądu, wykręć śrubkę tacki bateryjki <code>CR2032</code> z boku obudowy i odczytaj kod w okienku laminatu (szukaj <code>40</code>, <code>50</code> lub <code>60</code>).</li>
+          </ol>
+        </article>
+      </section>
+
+      <section id="hbc-priiloader" class="section" aria-labelledby="hbc-heading">
+        <div class="section-head">
+          <h2 id="hbc-heading">Instalacja Homebrew Channel, BootMii i Priiloadera</h2>
+        </div>
+
+        <article class="step-card">
+          <div class="step-header">
+            <span class="step-num">02</span>
+            <h3>HackMii Installer: Homebrew Channel + BootMii</h3>
+          </div>
+          <ol>
+            <li>Uruchom exploit dla swojej wersji systemu (np. <em>str2hax</em> przez DNS lub <em>LetterBomb</em> z karty SD dla <code>4.3E</code>), aby otworzyć <strong>HackMii Installer</strong>.</li>
+            <li>Zainstaluj <strong>The Homebrew Channel (HBC)</strong> oraz <strong>BootMii</strong>.</li>
+            <li>Po wyjściu do HBC naciśnij <code>HOME</code> → <code>Launch BootMii</code> i wykonaj pełną kopię zapasową pamięci NAND (<code>nand.bin</code> oraz <code>keys.bin</code>), a po zakończeniu skopiuj oba pliki z karty SD na komputer.</li>
+          </ol>
+
+          <div class="callout callout-warn">
+            <strong>Ważna uwaga dla późnych płyt 4-warstwowych (np. <code>RVL-CPU-50</code>):</strong>
+            W nowszych konsolach Wii fabryczny bootloader <code>boot1</code> blokuje zapis w <code>boot2</code>, więc HackMii pozwala zainstalować BootMii wyłącznie jako <strong>IOS</strong> (zamiast <code>boot2</code>). Oznacza to, że BootMii nie przejmie startu konsoli przed uszkodzonym menu — dlatego instalacja <strong>Priiloadera</strong> jest absolutnie obowiązkowa zarówno jako ochrona przed brickiem, jak i mechanizm automatycznego uruchamiania RVLoadera.
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-header">
+            <span class="step-num">03</span>
+            <h3>Priiloader — autostart i zabezpieczenie przed rozbiórką</h3>
+          </div>
+          <ol>
+            <li>Skopiuj aplikację <strong>Priiloader</strong> do folderu <code>apps/priiloader/</code> na karcie SD (lub nośniku USB) i uruchom ją z Homebrew Channel.</li>
+            <li>Naciśnij <code>+</code> (lub <code>A</code> na padzie GameCube), aby zainstalować Priiloadera w pamięci konsoli.</li>
+            <li>Po restarcie przytrzymaj przycisk <code>RESET</code> podczas włączania konsoli, aby wejść do menu Priiloadera.</li>
+            <li>W sekcji <code>System Menu Hacks</code> włącz podstawowe zabezpieczenia (<code>Block Disc Updates</code>, <code>Block Online Updates</code>).</li>
+            <li>Po zainstalowaniu RVLoadera (następna sekcja) wrócisz tutaj, aby w <code>Settings</code> ustawić <code>Autoboot: Installed File</code> oraz <code>Return to: Autoboot</code> — dzięki temu przenośne Wii po włączeniu odpali RVLoadera bez żadnego ekranu przejściowego.</li>
+          </ol>
+        </article>
+      </section>
+
+      <section id="rvloader" class="section" aria-labelledby="rvloader-heading">
+        <div class="section-head">
+          <h2 id="rvloader-heading">Instalacja RVLoadera i wybór patchy</h2>
+        </div>
+
+        <article class="step-card">
+          <div class="step-header">
+            <span class="step-num">04</span>
+            <h3>Prawidłowa konfiguracja instalatora RVLoader</h3>
+          </div>
+          <p>Pobierz aktualne wydanie <strong>RVLoader</strong>, rozpakuj zawartość bezpośrednio do katalogu głównego pendrive’a USB / microSD-USB (<code>FAT32</code>) i podepnij nośnik do dolnego portu USB konsoli (bliżej krawędzi obudowy). Uruchom <code>RVLoader Installer</code> z Homebrew Channel i ustaw opcje dokładnie według poniższej listy:</p>
+          <ul>
+            <li><strong>ZAZNACZ <code>No Wi-Fi</code> (obowiązkowo):</strong> po wycięciu płyty moduł Wi-Fi zostaje usunięty. Bez tego patcha system operacyjny Wii zawiesza się na czarnym ekranie tuż po starcie, czekając na odpowiedź karty sieciowej.</li>
+            <li><strong>NIE ZAZNACZAJ <code>No BT</code> (zostaw odznaczone):</strong> w tym projekcie zachowujesz i relokujesz oryginalny moduł Bluetooth <code>WML-C43</code>. Wyłączenie BT zablokowałoby obsługę prawdziwych pilotów Wiimote.</li>
+            <li><strong>ZAZNACZ <code>Enable VGA</code> (dla ekranu <code>AT050TN22 V.1</code>):</strong> włącza natywne wyjście progresywne VGA (<span class="num">480p RGBHV</span>) w RVLoaderze i grach. <em>Uwaga: jeśli budujesz wersję z tańszym ekranem AV (<span class="num">81,20 zł</span>), pozostaw <code>Enable VGA</code> odznaczone.</em></li>
+          </ul>
+
+          <div class="callout callout-danger">
+            <strong>Kluczowa zasada działania sygnału VGA:</strong>
+            Ani <strong>BootMii</strong>, ani <strong>Priiloader</strong>, ani oryginalne <strong>Wii Menu</strong> nie generują sygnału VGA — zawsze wysyłają standardowe wideo telewizyjne (Composite/Component). Dopiero sam <strong>RVLoader</strong> oraz gry uruchamiane przez RVLoadera z włączonym patchem przełączają układ <code>AVE-RVL</code> w tryb VGA. Właśnie dlatego w Etapie 6 (pierwszy rozruch na stole) najpierw podłączasz tymczasowo przewód Composite AV, a dopiero po potwierdzeniu startu przechodzisz na docelowe VGA.
+          </div>
+
+          <ol>
+            <li>Zainstaluj RVLoadera wraz z dołączonym forwarderem Priiloadera (<code>Install Priiloader forwarder</code> / plik <code>boot.dol</code> w Priiloaderze).</li>
+            <li>W ustawieniach Priiloadera ustaw automatyczny start na zainstalowany plik RVLoadera.</li>
+          </ol>
+        </article>
+      </section>
+
+      <section id="test-przed-rozbiorka" class="section" aria-labelledby="test-rozbiorka-heading">
+        <div class="section-head">
+          <h2 id="test-rozbiorka-heading">Weryfikacja przed rozbiórką konsoli</h2>
+        </div>
+
+        <article class="step-card">
+          <div class="step-header">
+            <span class="step-num">05</span>
+            <h3>Ostatni test przed śrubokrętem i Dremelem</h3>
+          </div>
+          <ol>
+            <li>Odłącz zasilanie całkowicie, po czym włącz konsolę przyciskiem <code>POWER</code> — bez trzymania żadnych klawiszy konsola powinna w ciągu kilku sekund wejść prosto do interfejsu <strong>RVLoader</strong>.</li>
+            <li>Sprawdź, czy na liście w RVLoaderze widać testową grę Wii oraz grę GameCube z pendrive’a / czytnika microSD-USB.</li>
+            <li>Uruchom jedną grę Wii oraz jedną grę GameCube (przez wbudowany Nintendont) i pograj minutę na telewizorze.</li>
+            <li>Jeśli używasz wariantu VGA, pamiętaj: po wgraniu patcha <code>Enable VGA</code> na telewizorze przez zwykły kabel Composite zobaczysz obraz dopiero po uruchomieniu RVLoadera lub przy powrocie do Priiloadera — nie przerywaj testu, jeśli ekran mignie podczas przełączania trybu.</li>
+          </ol>
+          <p>Dopiero kiedy cały łańcuch <strong>Power → Priiloader → RVLoader → gra z USB</strong> działa powtarzalnie, odłącz kable i przejdź do demontażu konsoli.</p>
+        </article>
+      </section>
+
+      <div class="step-complete-bar">
+        <button id="step-complete-btn" type="button" class="btn btn-primary" data-complete-step="softmod" aria-pressed="false">Oznacz ten etap jako ukończony</button>
+      </div>
+
+      <nav class="page-pager" aria-label="Poprzedni i następny etap">
+        <a href="./bom.html" class="pager-prev">← Poprzedni etap: Lista zakupów i druk 3D</a>
+        <a href="./przygotowanie-i-ciecie.html" class="pager-next">Następny etap: Relokacja U10 i cięcie OMGWTF →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Schematy cięcia i relokacji pochodzą z poradników społeczności <a href="https://bitbuilt.net/forums/index.php?threads/the-definitive-wii-trimming-guide.198/" target="_blank" rel="noopener noreferrer">BitBuilt</a>, a obudowa z projektu <a href="https://bitbuilt.net/forums/threads/g-wii-cad-files.2319/" target="_blank" rel="noopener noreferrer">G-Wii Rev 2</a>. Poradnik prywatny.
+  </footer>
+
+  <dialog id="nav-drawer" class="nav-drawer" closedby="any" aria-label="Spis treści poradnika">
+    <div class="drawer-header">
+      <span class="drawer-title">Etapy budowy G-Wii</span>
+      <button id="drawer-close" type="button" class="btn" autofocus>Zamknij</button>
+    </div>
+    <div class="drawer-body">
+      <nav aria-label="Spis treści poradnika (mobilne)">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod" aria-current="page">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </div>
+  </dialog>
+
+  <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <span id="lightbox-title" class="lightbox-title">Podgląd schematu</span>
+      <form method="dialog">
+        <button type="submit" class="btn">Zamknij (Esc)</button>
+      </form>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krok 3: Zasilanie, pakiet 2S2P 18650 i BMS — G-Wii Budget Guide</title>
+  <meta name="description" content="Kalibracja 5 przetwornic MP1584EN, budowa pakietu 4× 18650 2S2P w układzie dzielonym G-Wii Rev 2, podłączenie BMS 2S 20A, ładowarki Hailege USB-C i wyłącznika RS-101-7C.">
+  <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap&subset=latin,latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button id="drawer-open" type="button" class="btn drawer-toggle" aria-controls="nav-drawer" aria-expanded="false">Spis treści</button>
+      <a class="brand" href="./index.html">
+        <span class="brand-title">G-Wii Budget Guide</span>
+        <span class="brand-sub">Przenośne Nintendo Wii po taniości (obudowa G-Wii Rev 2)</span>
+      </a>
+      <search class="header-search">
+        <div class="search-box">
+          <label for="guide-search" class="sr-only">Szukaj w całym poradniku</label>
+          <input id="guide-search" type="search" placeholder="Szukaj pinów, części, objawów..." autocomplete="off">
+          <button id="clear-search" type="button" class="btn">Wyczyść</button>
+        </div>
+        <div id="search-results" class="search-results" role="region" aria-live="polite" hidden></div>
+      </search>
+      <button id="theme-toggle" type="button" class="btn" data-theme-toggle aria-pressed="false">Motyw: Jasny</button>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="doc-sidebar" aria-label="Nawigacja po etapach budowy">
+      <div class="sidebar-progress">
+        <span class="sidebar-progress-label">Postęp budowy</span>
+        <span id="progress-summary" class="metric-value" data-progress-summary>0/9 ukończonych</span>
+      </div>
+      <nav aria-label="Etapy budowy">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power" aria-current="page">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" tabindex="-1" class="doc-main" data-page-step="power">
+      <header class="page-intro">
+        <p class="page-kicker">Etap 4 z 8</p>
+        <h1>4. Zasilanie: MP1584EN, pakiet 2S2P i BMS</h1>
+        <p>Układ zasilania decyduje o życiu przyciętej płyty Wii. W tym rozdziale skalibrujesz 5 przetwornic <code>MP1584EN</code> przed podłączeniem do konsoli, złożysz dzielony pakiet <code>2S2P</code> dla obudowy <code>G-Wii Rev 2</code>, połączysz <code>BMS 2S 20A</code> z ładowarką <code>Hailege 2S USB-C</code> i przylutujesz główne szyny napięć.</p>
+        <nav class="toc-inline" aria-label="Spis sekcji na tej stronie">
+          <a href="#kalibracja-mp1584">Kalibracja MP1584EN</a>
+          <a href="#pakiet-2s2p">Pakiet 2S2P 18650</a>
+          <a href="#bms-ladowanie">BMS, USB-C i wyłącznik</a>
+          <a href="#lutowanie-szyn">Lutowanie szyn na Wii</a>
+        </nav>
+      </header>
+
+      <section class="callout callout-tip" aria-labelledby="prereq-power">
+        <strong id="prereq-power">Czego potrzebujesz przed startem</strong>
+        <ul>
+          <li>5× przetwornice step-down <code>MP1584EN</code> (<span class="num">3 A</span>) oraz opcjonalnie kondensatory low-ESR <span class="num">100–470 µF</span> i małe radiatorki</li>
+          <li>4× ogniwa <code>18650</code> LG <span class="num">2900 mAh</span> (<span class="num">10 A</span>) o wyrównanym napięciu (różnica maks. <span class="num">0,05 V</span>)</li>
+          <li>2× koszyk <code>AKC-05240</code> (do wyjęcia metalowych blaszek stykowych), <code>BMS 2S 20A</code> (Balance Version), ładowarka <code>Hailege 2S USB-C</code> oraz wyłącznik <code>RS-101-7C</code></li>
+          <li>Grubsze przewody miedziane do linii mocy, cienki przewód do sygnału balansującego <code>BM</code>, taśma Kapton <span class="num">10 mm</span>, multimetr i lutownica</li>
+        </ul>
+      </section>
+
+      <section id="kalibracja-mp1584" class="section" aria-labelledby="mp1584-heading">
+        <div class="section-head">
+          <h2 id="mp1584-heading">3.1 Kalibracja 5 przetwornic MP1584EN (przed przylutowaniem do Wii)</h2>
+        </div>
+
+        <div class="callout callout-danger">
+          <strong>Krytyczne ostrzeżenie przed spaleniem GPU/CPU i pułapką LM2596</strong>
+          <ul>
+            <li>Nigdy nie używaj modułów <code>LM2596</code> — nie schodzą stabilnie do <span class="num">1,00 V</span>, mają zbyt duży rozmiar i duże tętnienia.</li>
+            <li>Zawsze ustaw i zweryfikuj napięcie wyjściowe każdej przetwornicy <code>MP1584EN</code> multimetrem <strong>zanim</strong> przylutujesz ją do płyty Wii. Podanie powyżej <span class="num">1,20 V</span> na linię <code>1.00 V</code> lub <code>1.15 V</code> może natychmiast uszkodzić układy Hollywood lub Broadway.</li>
+          </ul>
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">01</span>
+              <h3>Docelowe napięcia i przeznaczenie 5 modułów MP1584EN</h3>
+            </div>
+            <p>Podłączaj po kolei każdy moduł <code>MP1584EN</code> do zasilacza warsztatowego lub naładowanego pakietu 2S (<span class="num">7,4–8,4 V</span>) bez podłączania płyty Wii i ustaw precyzyjnym wkrętakiem potencjometr montażowy według poniższej tabeli.</p>
+
+            <div tabindex="0" role="region" aria-labelledby="mp1584-table-title" class="table-wrapper">
+              <table>
+                <caption id="mp1584-table-title" class="sr-only">Zestawienie napięć wyjściowych dla pięciu przetwornic MP1584EN</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Moduł</th>
+                    <th scope="col">Napięcie wyjściowe</th>
+                    <th scope="col">Odbiornik w G-Wii</th>
+                    <th scope="col">Wymagania termiczne i filtracja</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>MP1584EN #1</code></th>
+                    <td data-label="Napięcie"><span class="num">1,00 V</span></td>
+                    <td data-label="Odbiornik">Rdzeń GPU Hollywood (<code>U1</code>)</td>
+                    <td data-label="Wymagania">Pobór ok. <span class="num">1,5–2,0 A</span> — zalecany mały radiatorek, nawiew wentylatora i kondensator low-ESR <span class="num">100–470 µF</span>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>MP1584EN #2</code></th>
+                    <td data-label="Napięcie"><span class="num">1,15 V</span></td>
+                    <td data-label="Odbiornik">Rdzeń CPU Broadway (<code>U2</code>) i RAM (<code>U3</code>)</td>
+                    <td data-label="Wymagania">Pobór ok. <span class="num">1,5–2,0 A</span> — zalecany mały radiatorek, nawiew wentylatora i kondensator low-ESR <span class="num">100–470 µF</span>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>MP1584EN #3</code></th>
+                    <td data-label="Napięcie"><span class="num">1,80 V</span></td>
+                    <td data-label="Odbiornik">Pamięć NAND i eDRAM</td>
+                    <td data-label="Wymagania">Mniejszy prąd roboczy; stabilna regulacja bez dużego nagrzewania.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>MP1584EN #4</code></th>
+                    <td data-label="Napięcie"><span class="num">3,30 V</span></td>
+                    <td data-label="Odbiornik">Logika płyty, <code>U10</code>, moduł BT <code>WML-C43</code>, kontroler GC</td>
+                    <td data-label="Wymagania">Dodatkowy kondensator low-ESR <span class="num">100–470 µF</span> poprawia stabilność przy starcie RVLoadera i dysku USB.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>MP1584EN #5</code></th>
+                    <td data-label="Napięcie"><span class="num">5,00 V</span></td>
+                    <td data-label="Odbiornik">Wentylator, szyna <code>5V</code> portu USB, wzmacniacz <code>PAM8403</code>, opcjonalnie ekran i <code>U7</code></td>
+                    <td data-label="Wymagania">Zastępuje odcięte w OMGWTF obwody <code>5 V</code> płyty Wii.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">02</span>
+              <h3>Zabezpieczenie przed rozregulowaniem i test pod obciążeniem</h3>
+            </div>
+            <ol>
+              <li><strong>Zablokowanie nastawy potencjometru:</strong> mikroskopijne potencjometry w tanich płytkach <code>MP1584EN</code> potrafią zmienić rezystancję od wstrząsu albo nawet podczas lutowania. Po ustawieniu napięcia zablokuj śrubkę kroplą lakieru lub kleju na gorąco.</li>
+              <li><strong>Wersja maksymalnie niezawodna (wymiana na stały rezystor):</strong> po skalibrowaniu wylutuj potencjometr, zmierz omomierzem ustawioną wartość i wlutuj w jego miejsce stały rezystor dobrany ze wzoru <code>Vout = 0.8V × (1 + R1/R2)</code>. Wtedy napięcie wyjściowe nie ma prawa odpłynąć po zamknięciu obudowy.</li>
+              <li><strong>Test pod obciążeniem i filtracja:</strong> podepnij na wyjście obciążenie testowe (np. wentylator <span class="num">5 V</span> albo rezystor mocy <span class="num">10 Ω</span>) i sprawdź, czy napięcie na wyjściu nie siada ani nie skacze. Na liniach <code>1.00 V</code>, <code>1.15 V</code> oraz <code>3.30 V</code> dolutuj bezpośrednio do wyjść kondensatory low-ESR <span class="num">100–470 µF</span> (z zachowaniem polaryzacji!).</li>
+              <li><strong>Chłodzenie sekcji mocy:</strong> przetwornice <code>1.00 V</code> i <code>1.15 V</code> pracują przy najwyższym natężeniu prądu — w docelowej obudowie ustaw je w strumieniu powietrza wentylatora i doklej na czipach małe radiatorki aluminiowe.</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section id="pakiet-2s2p" class="section" aria-labelledby="pack-heading">
+        <div class="section-head">
+          <h2 id="pack-heading">3.2 Pakiet 4× 18650 (2S2P) w układzie dzielonym G-Wii Rev 2</h2>
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">03</span>
+              <h3>Wyrównanie napięć i przygotowanie styków</h3>
+            </div>
+            <ol>
+              <li><strong>Parowanie napięciowe ogniw:</strong> przed połączeniem równoległym zmierz wszystkie 4 ogniwa LG <span class="num">2900 mAh</span>. Różnica napięcia między ogniwami nie może przekraczać <span class="num">0,05 V</span> — w przeciwnym razie po połączeniu równoległym popłynie między nimi bardzo duży prąd wyrównawczy.</li>
+              <li><strong>Rezygnacja z plastikowych koszyków jako całości:</strong> w obudowie <code>G-Wii Rev 2</code> brakuje miejsca na całe koszyki <code>AKC-05240</code>, a cienkie sprężynki przy prądzie <span class="num">2–3 A</span> powodują duży spadek napięcia i grzanie. Z koszyków wyjmij same metalowe blaszki ze stykami i przylutuj do nich bezpośrednio grube przewody zasilające.</li>
+              <li><strong>Uwaga montażowa:</strong> nie wkładaj ani nie wyjmuj ogniw pod napięciem po zlutowaniu wiązki z BMS-em — używaj koszykowych blaszek jako gniazd wklejonych w obudowę, ale po włożeniu ogniw traktuj pakiet jako zintegrowany blok.</li>
+            </ol>
+          </article>
+
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">04</span>
+              <h3>Dzielona geometria ogniw w G-Wii Rev 2 i pomiar przed BMS</h3>
+            </div>
+            <p>W odróżnieniu od zwartej cegiełki w innych konstrukcjach, w <code>G-Wii Rev 2</code> ogniwa są rozłożone na trzy strefy obudowy, co pokazuje przekrój CAD poniżej: <strong>dwa ogniwa</strong> leżą pionowo w lewym i prawym uchwycie (<code>~18,5 × 68 mm</code>), a <strong>dwa pozostałe ogniwa</strong> leżą poziomo w górnej/środkowej zatoce za ekranem.</p>
+            <ul>
+              <li>Połącz ogniwa w dwie pary równoległe (<code>P1</code> i <code>P2</code>, każda ok. <span class="num">3,7 V</span> nominalnie), a następnie połącz obie pary szeregowo, wyprowadzając trzy punkty: <code>B-</code>, punkt środkowy <code>BM</code> oraz <code>B+</code>.</li>
+              <li>Przewody łączące ogniwa w uchwytach z górną zatoką oraz przewód balansujący <code>BM</code> zabezpiecz dokładnie taśmą Kapton i prowadź z dala od słupków wkrętów <code>M2</code>, aby przy skręcaniu obudowy nie przebić izolacji.</li>
+              <li><strong>Obowiązkowy pomiar przed podłączeniem do BMS:</strong> zmierz napięcie względem <code>B-</code>: na <code>BM</code> musisz odczytać ok. <span class="num">3,7 V</span> (napięcie jednej pary), a na <code>B+</code> ok. <span class="num">7,4 V</span> (zakres roboczy pełnego pakietu to <span class="num">6,0–8,4 V</span>). Jeśli napięcia na obu sekcjach się zgadzają, możesz przejść do lutowania BMS.</li>
+            </ul>
+
+            <div class="diagram-grid">
+              <figure class="diagram">
+                <button type="button" class="diagram-trigger" data-title="Dzielone rozmieszczenie 4 ogniw 18650 wewnątrz G-Wii Rev 2">
+                  <img src="./assets/g-wii_internal.png" alt="Przekrój CAD G-Wii pokazujący 2 ogniwa 18650 w uchwytach bocznych i 2 ogniwa w zatoce środkowej" width="800" height="500" loading="lazy">
+                </button>
+                <figcaption>Rozłożenie <code>2S2P</code> w G-Wii: dwa ogniwa w uchwytach oraz dwa poziomo w górnej zatoce.</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="bms-ladowanie" class="section" aria-labelledby="bms-heading">
+        <div class="section-head">
+          <h2 id="bms-heading">3.3 BMS 2S 20A, ładowarka Hailege USB-C i wyłącznik RS-101-7C</h2>
+        </div>
+
+        <div class="callout callout-danger">
+          <strong>Brak funkcji Power Path — ładowanie wyłącznie przy wyłączonej konsoli!</strong>
+          Moduł <code>Hailege 2S USB-C</code> ładuje pakiet do <span class="num">8,4 V</span>, ale nie ma układu <em>Power Path</em> przełączającego obciążenie bezpośrednio na zasilacz USB. Zawsze przełączaj wyłącznik <code>RS-101-7C</code> w pozycję <strong>OFF</strong> przed podpięciem ładowarki USB-C — granie podczas ładowania rozstraja cykl ładowania i przeciąża moduł.
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">05</span>
+              <h3>Kolejność lutowania BMS i dokładna topologia rozgałęzienia</h3>
+            </div>
+            <ol>
+              <li><strong>Kolejność lutowania do <code>BMS 2S 20A</code> (wersja z balanserem):</strong> zawsze lutuj przewody od najniższego potencjału: najpierw <code>B-</code>, następnie środkowy punkt balansu <code>BM</code>, a na końcu <code>B+</code>.</li>
+              <li><strong>Gałąź ładowania (przed wyłącznikiem!):</strong> wyjścia <code>BAT+</code> i <code>BAT-</code> modułu ładowarki <code>Hailege 2S USB-C</code> podłącz <strong>bezpośrednio do wyjść <code>BMS P+</code> i <code>BMS P-</code> PRZED wyłącznikiem głównym <code>RS-101-7C</code></strong>. Dzięki temu ładowarka może ładować pakiet przez zabezpieczenia BMS nawet wtedy, gdy konsola jest wyłączona.</li>
+              <li><strong>Gałąź zasilania przetwornic (za wyłącznikiem):</strong> główny przełącznik kołyskowy <code>RS-101-7C</code> (<span class="num">6 A</span>) wpinasz w szereg <strong>wyłącznie na linii dodatniej <code>BMS P+</code> → wejście <code>IN+</code> wszystkich 5 przetwornic <code>MP1584EN</code></strong>. Przewód ujemny <code>BMS P-</code> (<code>GND</code>) idzie bezpośrednio do wspólnej masy przetwornic.</li>
+              <li><strong>Wybudzenie BMS po pierwszym złożeniu:</strong> płytki <code>BMS 2S 20A</code> mają blokadę transportową i po pierwszym przylutowaniu często pokazują <span class="num">0 V</span> na padach <code>P+</code> / <code>P-</code>. Aby wybudzić BMS, podłącz na <span class="num">1–2 s</span> ładowarkę USB-C do modułu <code>Hailege 2S</code> — napięcie na <code>P+</code> / <code>P-</code> natychmiast się pojawi.</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section id="lutowanie-szyn" class="section" aria-labelledby="rails-heading">
+        <div class="section-head">
+          <h2 id="rails-heading">3.4 Lutowanie szyn zasilania na przyciętej płycie Wii</h2>
+        </div>
+
+        <p>Wszystkie szyny zasilające prowadź możliwie krótkimi, grubszymi przewodami (szczególnie <code>1.00 V</code>, <code>1.15 V</code>, <code>3.30 V</code> i <code>GND</code>), żeby ograniczyć spadki napięcia pod obciążeniem gier.</p>
+
+        <div tabindex="0" role="region" aria-labelledby="rails-table-title" class="table-wrapper">
+          <table>
+            <caption id="rails-table-title" class="sr-only">Zestawienie punktów lutowniczych zasilania na 4-warstwowej płycie Wii po cięciu OMGWTF</caption>
+            <thead>
+              <tr>
+                <th scope="col">Szyna</th>
+                <th scope="col">Punkt lutowniczy na płycie Wii (OMGWTF)</th>
+                <th scope="col">Uwagi praktyczne</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="num">1,00 V</span></th>
+                <td data-label="Punkt na Wii">Górny lewy pad kondensatora <code>C143</code> (tuż przy lewej krawędzi GPU <code>U1</code>)</td>
+                <td data-label="Uwagi">Zasilanie rdzenia GPU — nie pomyl z masą po drugiej stronie elementu.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="num">1,15 V</span></th>
+                <td data-label="Punkt na Wii">Lewy / górny-lewy pad kondensatora <code>C17</code> lub <code>C335</code> (poniżej CPU <code>U2</code>)</td>
+                <td data-label="Uwagi">Zasilanie CPU i pamięci RAM — przed włączeniem sprawdź omomierzem brak zwarcia do <code>GND</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="num">1,80 V</span></th>
+                <td data-label="Punkt na Wii">Górna szeroka zakładka układu <code>U4</code> / górny pad <code>C4</code>/<code>C5</code> lub górny pad <code>C180</code> (na prawo od <code>U1</code>)</td>
+                <td data-label="Uwagi"><strong>Uwaga na równoległe zasilanie <code>U4</code>!</strong> Jeśli podłączasz <code>MP1584EN #3</code> do szyny <code>1.80 V</code>, musisz wylutować fabryczny stabilizator liniowy <code>U4</code> (albo odłączyć jego wejście <code>3.3 V</code>), aby oba regulatory nie walczyły ze sobą na tej samej szynie. Alternatywnie pozostaw sprawny <code>U4</code> bez używania <code>MP1584EN #3</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="num">3,30 V</span></th>
+                <td data-label="Punkt na Wii">Dolny-lewy pin <code>U4</code> / pady <code>C3</code> albo lewy pad pomarańczowego kondensatora <code>C189</code> (nad <code>U1</code>)</td>
+                <td data-label="Uwagi">Ta sama szyna zasila także <code>WML-C43</code> (piny <code>6, 7, 13</code>) oraz płytkę pada GC (<code>CNT-DOL</code>).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>GND</code></th>
+                <td data-label="Punkt na Wii">Duże miedziane pola masy i pierścienie otworów po śrubach na płycie</td>
+                <td data-label="Uwagi">Połącz wspólną masę gwiazdowo z wyjściami wszystkich przetwornic <code>MP1584EN</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="num">5,00 V</span></th>
+                <td data-label="Punkt na Wii">Bezpośrednio z wyjścia <code>MP1584EN #5</code> (punkty <code>F3</code>/<code>F4</code>/<code>C134</code>/<code>FIL11</code> z <code>voltage_5v.png</code> są odcięte w OMGWTF)</td>
+                <td data-label="Uwagi">Zasila wentylator, port USB, <code>PAM8403</code> oraz opcjonalnie ekran <code>AT050TN22</code> i linię <code>5V</code> przy <code>D1</code>/<code>FIL27</code>, jeśli używasz pre-ampu <code>U7</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="diagram-grid">
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Punkty lutownicze 1.0V, 1.15V, 1.8V, 3.3V i GND na przyciętej płycie">
+              <img src="./assets/voltage_rails.png" alt="Schemat punktów lutowniczych 1.0V na C143, 1.15V na C17/C335, 1.8V na U4/C180, 3.3V na U4/C189 oraz GND" width="800" height="500" loading="lazy">
+            </button>
+            <figcaption>Główne punkty zasilania na płycie 4-warstwowej (<code>C143</code>, <code>C17/C335</code>, <code>U4/C180</code>, <code>C189</code>, <code>GND</code>).</figcaption>
+          </figure>
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Referencyjny układ linii 5V oraz 3.3V przy tylnej krawędzi płyty">
+              <img src="./assets/voltage_5v.png" alt="Schemat linii 5V na F3/F4/C134/FIL11/C77/C51 i 3.3V na FIL8/C68/C47 przed obcięciem tylnej krawędzi" width="800" height="500" loading="lazy">
+            </button>
+            <figcaption>Referencja linii <code>5 V</code> (<code>F3/F4/C134/FIL11</code>) — po cięciu OMGWTF te punkty odpadają, więc <code>5,00 V</code> prowadzisz wprost z <code>MP1584EN #5</code>.</figcaption>
+          </figure>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>Kontrola przed podaniem napięcia</strong>
+          Po przylutowaniu szyn zasilających zmierz ponownie opór każdej szyny względem <code>GND</code>. Wiesz już, że <code>1,00 V</code> i <code>1,15 V</code> wykazują naturalnie niską rezystancję (ok. <span class="num">10–40 Ω</span>), ale wartość <span class="num">0–1 Ω</span> oznacza twarde zwarcie, które trzeba usunąć przed włączeniem przełącznika <code>RS-101-7C</code>.
+        </div>
+      </section>
+
+      <section class="step-complete-bar" aria-label="Oznaczenie postępu etapu">
+        <div>
+          <strong>Status tego etapu</strong>
+          <p>Oznacz etap jako ukończony po skalibrowaniu 5 przetwornic, sprawdzeniu napięć pakietu 2S2P i przylutowaniu szyn zasilania.</p>
+        </div>
+        <button id="step-complete-btn" type="button" class="btn btn-primary" data-complete-step="power" aria-pressed="false">Oznacz etap jako ukończony</button>
+      </section>
+
+      <nav class="page-pager" aria-label="Poprzedni i następny etap">
+        <a class="pager-prev" href="./przygotowanie-i-ciecie.html">← 3. Relokacja U10 i cięcie</a>
+        <a class="pager-next" href="./wideo-audio-usb-bt.html">5. Obraz VGA, Audio, USB i BT →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Schematy pochodzą z poradników społeczności <a href="https://bitbuilt.net/forums/index.php?threads/the-definitive-wii-trimming-guide.198/" target="_blank" rel="noopener noreferrer">BitBuilt</a>. Projekt prywatny.
+  </footer>
+
+  <dialog id="nav-drawer" class="nav-drawer" closedby="any" aria-label="Spis treści poradnika">
+    <div class="drawer-header">
+      <span class="drawer-title">Etapy budowy G-Wii</span>
+      <button id="drawer-close" type="button" class="btn" autofocus>Zamknij</button>
+    </div>
+    <div class="drawer-body">
+      <nav aria-label="Etapy budowy (menu mobilne)">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power" aria-current="page">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </div>
+  </dialog>
+
+  <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <span id="lightbox-title" class="lightbox-title">Podgląd schematu</span>
+      <form method="dialog">
+        <button type="submit" class="btn">Zamknij (Esc)</button>
+      </form>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+</body>
+</html>

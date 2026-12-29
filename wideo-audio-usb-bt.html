@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krok 4: Obraz VGA/AV, Audio PAM8403, USB i Bluetooth — G-Wii Budget Guide</title>
+  <meta name="description" content="Lutowanie wyjścia VGA i AV z układu AVE-RVL dla ekranu AT050TN22, podłączenie wzmacniacza PAM8403, danych USB (DA9/DA7) oraz relokacja modułu Bluetooth WML-C43.">
+  <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap&subset=latin,latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button id="drawer-open" type="button" class="btn drawer-toggle" aria-controls="nav-drawer" aria-expanded="false">Spis treści</button>
+      <a class="brand" href="./index.html">
+        <span class="brand-title">G-Wii Budget Guide</span>
+        <span class="brand-sub">Przenośne Nintendo Wii po taniości (obudowa G-Wii Rev 2)</span>
+      </a>
+      <search class="header-search">
+        <div class="search-box">
+          <label for="guide-search" class="sr-only">Szukaj w całym poradniku</label>
+          <input id="guide-search" type="search" placeholder="Szukaj pinów, części, objawów..." autocomplete="off">
+          <button id="clear-search" type="button" class="btn">Wyczyść</button>
+        </div>
+        <div id="search-results" class="search-results" role="region" aria-live="polite" hidden></div>
+      </search>
+      <button id="theme-toggle" type="button" class="btn" data-theme-toggle aria-pressed="false">Motyw: Jasny</button>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="doc-sidebar" aria-label="Nawigacja po etapach budowy">
+      <div class="sidebar-progress">
+        <span class="sidebar-progress-label">Postęp budowy</span>
+        <span id="progress-summary" class="metric-value" data-progress-summary>0/9 ukończonych</span>
+      </div>
+      <nav aria-label="Etapy budowy">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt" aria-current="page">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" tabindex="-1" class="doc-main" data-page-step="av-usb-bt">
+      <header class="page-intro">
+        <p class="page-kicker">Etap 5 z 8</p>
+        <h1>5. Obraz VGA/AV, Audio PAM8403, USB i Bluetooth</h1>
+        <p>Po podłączeniu zasilania wyprowadzamy wszystkie linie sygnałowe: natywne VGA (lub awaryjne AV) z układu <code>AVE-RVL</code> do 5-calowego ekranu, stereofoniczne audio do wzmacniacza <code>PAM8403</code>, skręconą parę danych USB do gier oraz zrelokowany moduł Bluetooth <code>WML-C43</code> do parowania Wiimotów.</p>
+        <nav class="toc-inline" aria-label="Spis sekcji na tej stronie">
+          <a href="#obraz-vga">Obraz VGA / AV</a>
+          <a href="#audio-pam8403">Audio PAM8403</a>
+          <a href="#usb-dane">Linie danych USB</a>
+          <a href="#bluetooth-relokacja">Bluetooth WML-C43</a>
+        </nav>
+      </header>
+
+      <section class="callout callout-tip" aria-labelledby="prereq-av">
+        <strong id="prereq-av">Czego potrzebujesz przed startem</strong>
+        <ul>
+          <li>Ekran <code>AT050TN22 V.1</code> (<span class="num">640×480</span>, 4:3, VGA + AV) wraz z płytką sterownika i panelem przycisków OSD (lub wariant <code>800×480</code> AV-only)</li>
+          <li>Wzmacniacz <code>PAM8403</code> z potencjometrem, 2× głośniki <span class="num">28 mm</span> <span class="num">8 Ω</span> <span class="num">1 W</span>, przewód ekranowany do sygnału audio</li>
+          <li>Cienki drut kynarowy lub emaliowany <code>30–34 AWG</code>, cienki drucik pod parę różnicową <code>USB D+ / D-</code> oraz gniazdo USB / czytnik microSD-USB</li>
+          <li>Odłożony przy demontażu oryginalny moduł Bluetooth Wii <code>WML-C43</code>, mały przycisk chwilowy (Sync), cienka taśma dwustronna i taśma Kapton</li>
+        </ul>
+      </section>
+
+      <section id="obraz-vga" class="section" aria-labelledby="vga-heading">
+        <div class="section-head">
+          <h2 id="vga-heading">4.1 Obraz VGA / Composite AV (ekran AT050TN22 V.1)</h2>
+        </div>
+
+        <p>Ekran 5" <code>AT050TN22 V.1</code> ma natywną rozdzielczość <span class="num">640×480</span> (4:3) i przyjmuje sygnał RGBHV (VGA) bezpośrednio z enkodera <code>AVE-RVL</code> (<code>U6</code>) na spodzie przyciętej płyty Wii. Aby uzyskać prawdziwe VGA 480p, musisz zarówno połączyć sprzętowo pin <code>Mode</code> z linią <code>3.3V</code>, jak i mieć wgrany patch <strong>Enable VGA</strong> w RVLoaderze.</p>
+
+        <div tabindex="0" role="region" aria-labelledby="vga-pinout-title" class="table-wrapper">
+          <table>
+            <caption id="vga-pinout-title" class="sr-only">Mapowanie pinów układu AVE-RVL i kondensatorów do podłączenia VGA oraz Composite AV</caption>
+            <thead>
+              <tr>
+                <th scope="col">Sygnał</th>
+                <th scope="col">Pin na <code>AVE-RVL</code> (<code>U6</code>)</th>
+                <th scope="col">Alias portu AV / alternatywny punkt</th>
+                <th scope="col">Rola</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>R</code> (<code>Y / Luma</code>)</th>
+                <td data-label="Pin AVE-RVL">Pin <code>54</code></td>
+                <td data-label="Alternatywa">Port <code>7</code> / przód <code>C84</code> (<code>FIL16</code>)</td>
+                <td data-label="Rola">Składowa czerwona RGB w trybie VGA (lub Y dla Component).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>G</code> (<code>Pb / Chroma</code>)</th>
+                <td data-label="Pin AVE-RVL">Pin <code>57</code></td>
+                <td data-label="Alternatywa">Port <code>9</code> / przód <code>C64</code> (<code>FIL17</code>)</td>
+                <td data-label="Rola">Składowa zielona RGB w trybie VGA.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>B</code> (<code>Pr</code>)</th>
+                <td data-label="Pin AVE-RVL">Pin <code>59</code></td>
+                <td data-label="Alternatywa">Port <code>11</code> / przód <code>C69</code> (<code>FIL20</code>)</td>
+                <td data-label="Rola">Składowa niebieska RGB w trybie VGA.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>H-Sync</code></th>
+                <td data-label="Pin AVE-RVL">Pin <code>33</code></td>
+                <td data-label="Alternatywa">Bezpośrednio nóżka <code>33</code> układu <code>AVE-RVL</code></td>
+                <td data-label="Rola">Synchronizacja pozioma VGA (lutuj cienkim drutem <code>30–34 AWG</code> z topnikiem).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>V-Sync</code></th>
+                <td data-label="Pin AVE-RVL">Pin <code>34</code></td>
+                <td data-label="Alternatywa">Bezpośrednio nóżka <code>34</code> układu <code>AVE-RVL</code></td>
+                <td data-label="Rola">Synchronizacja pionowa VGA.</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>Mode</code> → <code>3.3V</code></th>
+                <td data-label="Pin AVE-RVL">Przelotka <code>8</code> → przelotka <code>10</code> (<code>3.3V</code>)</td>
+                <td data-label="Alternatywa">Zworka na lewo od <code>AVE-RVL</code> nad <code>R70</code>/<code>C297</code></td>
+                <td data-label="Rola">Przełącza wyjście enkodera w tryb Component / VGA (zamiast Composite).</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>Composite</code> (AV)</th>
+                <td data-label="Pin AVE-RVL">Pin <code>51</code></td>
+                <td data-label="Alternatywa">Port <code>3</code> / <code>C57</code> / <code>R44</code> / przód <code>C91</code> (<code>FIL15</code>)</td>
+                <td data-label="Rola">Obowiązkowe do Etapu A testu na stole (BootMii/Priiloader) lub główne wideo dla ekranu AV <code>81,20 zł</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">01</span>
+              <h3>Zasilanie ekranu AT050TN22 V.1, OSD i wariant budżetowy AV</h3>
+            </div>
+            <ol>
+              <li><strong>Test zakresu napięcia ekranu:</strong> płytka sterownika <code>AT050TN22 V.1</code> ma zwykle na wejściu zasilania stabilizator impulsowy lub liniowy opisany jako <span class="num">12 V</span>. Przed wklejeniem ekranu do obudowy przetestuj go na samym pakiecie <code>2S</code> — zarówno przy pełnym naładowaniu (<span class="num">8,4 V</span>), jak i przy rozładowaniu (<span class="num">~6,8 V</span>). Jeśli ekran gaśnie przy spadku napięcia poniżej <span class="num">7 V</span>, omiń jego wejściowy regulator i podaj stabilizowane <span class="num">5,00 V</span> prosto z przetwornicy <code>MP1584EN #5</code>.</li>
+              <li><strong>Dostęp do przycisków OSD:</strong> zachowaj dołączoną taśmę z przyciskami OSD ekranu aż do zakończenia regulacji. W menu OSD ustaw proporcje <code>4:3</code>, wycentruj obraz VGA i dopasuj jasność — najlepiej wyprowadź płytkę przycisków tak, aby po zamknięciu obudowy nadal można było skorygować jasność.</li>
+              <li><strong>Jeśli budujesz wariant z ekranem <code>800×480</code> AV (<span class="num">81,20 zł</span>):</strong> lutujesz tylko <code>Composite</code> (pin <code>51</code> / <code>C57</code> / <code>C91</code>) oraz <code>GND</code>. Nie zwieraj wtedy pinu <code>Mode</code> (<code>8</code>) do <code>3.3V</code> i nie włączaj patcha VGA w RVLoaderze.</li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="diagram-grid">
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Pinout AVE-RVL (U6): R/G/B, H-Sync, V-Sync, Mode i Audio L/R">
+              <img src="./assets/av_encoder.png" alt="Pinout układu AVE-RVL (U6) z zaznaczonymi pinami 33 H-Sync, 34 V-Sync, 39/43 Audio, 51 Composite, 54/57/59 RGB oraz zworką Mode 8 do 3.3V 10" width="800" height="500" loading="lazy">
+            </button>
+            <figcaption>Wyprowadzenia bezpośrednio przy układzie <code>AVE-RVL</code> (<code>U6</code>) — najczystsza metoda pod VGA i bezpośrednie audio liniowe.</figcaption>
+          </figure>
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Alternatywne pady wideo na froncie płyty przy C91, C84, C64, C69">
+              <img src="./assets/av_caps.png" alt="Punkty lutownicze sygnałów Composite, Y/R, Pb/G, Pr/B po przedniej stronie płyty przy kondensatorach C91, C84, C64, C69 i filtrach FIL15-FIL20" width="800" height="500" loading="lazy">
+            </button>
+            <figcaption>Alternatywne punkty od przodu płyty (kondensatory <code>C91/C84/C64/C69</code>) — przydatne także do szybkiego podpięcia kabla Composite na testy.</figcaption>
+          </figure>
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Mapa oryginalnego złącza AV (piny 1–18) i układu U7">
+              <img src="./assets/av_port.png" alt="Pełny opis 18 pinów złącza AV Wii oraz układ U7 (932 AMPAM) wraz z linią 5V przy FIL27" width="800" height="500" loading="lazy">
+            </button>
+            <figcaption>Referencja złącza AV (odciętego w OMGWTF) — pokazuje zależność między pinami audio <code>1/2</code>, układem <code>U7</code> i zasilaniem <code>5 V</code> na pinie <code>4</code>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="audio-pam8403" class="section" aria-labelledby="audio-heading">
+        <div class="section-head">
+          <h2 id="audio-heading">4.2 Audio: wzmacniacz PAM8403 i dwa głośniki 28 mm (8 Ω, 1 W)</h2>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>Dwa różne punkty poboru Audio L/R — nie pomyl ich!</strong>
+          <ul>
+            <li><strong>Pobór po fabrycznym pre-ampie <code>U7</code> (<code>932 AMPAM</code>, pady odpowiadające portowi AV <code>1/2</code> przy <code>C95</code>/<code>C63</code> na <code>av_port.png</code>):</strong> wymaga podania <span class="num">5,00 V</span> na linię pinu <code>4</code> Wii (<code>FIL27</code> / <code>D1</code>). Bez <span class="num">5 V</span> układ <code>U7</code> nie pracuje i głośniki będą całkowicie ciche.</li>
+            <li><strong>Pobór bezpośrednio z <code>AVE-RVL</code> (piny <code>43</code> Audio Left i <code>39</code> Audio Right lub kondensatory <code>C70</code> / <code>C71</code> / <code>C54</code> na <code>av_encoder.png</code>):</strong> daje czysty sygnał liniowy wprost na wejście <code>L / G / R</code> wzmacniacza <code>PAM8403</code> i <strong>nie wymaga zasilania układu <code>U7</code> z <span class="num">5 V</span></strong>.</li>
+          </ul>
+        </div>
+
+        <div class="callout callout-danger">
+          <strong>Zasada wyjść mostkowych BTL w PAM8403 — NIGDY nie łącz „-” do GND!</strong>
+          Wzmacniacz klasy D <code>PAM8403</code> pracuje w konfiguracji mostkowej (BTL). Żaden z czterech przewodów głośnikowych (<code>L+</code>, <code>L-</code>, <code>R+</code>, <code>R-</code>) nie może mieć styku z masą <code>GND</code> ani z minusem drugiego kanału. Zwarcie <code>L-</code> lub <code>R-</code> do masy powoduje przegrzanie i natychmiastowe wyłączenie zabezpieczenia (albo uszkodzenie układu).
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">02</span>
+              <h3>Eliminacja zakłóceń i podłączenie głośników</h3>
+            </div>
+            <ol>
+              <li>Zasil moduł <code>PAM8403</code> ze stabilnej szyny <span class="num">5,00 V</span> z przetwornicy <code>MP1584EN #5</code> (oraz wspólnej masy <code>GND</code>).</li>
+              <li>Sygnał <code>Audio L</code>, <code>Audio R</code> oraz masę sygnałową poprowadź do wejścia <code>PAM8403</code> <strong>przewodem ekranowanym</strong>, omijając szerokim łukiem cewki przetwornic <code>MP1584EN</code>. Oplot ekranu przylutuj do <code>GND</code> tylko po jednej stronie (od strony Wii lub wzmacniacza), żeby uniknąć pętli masy i brumienia.</li>
+              <li>Wyjścia <code>L+/L-</code> oraz <code>R+/R-</code> przylutuj bezpośrednio do dwóch głośników <span class="num">28 mm</span> <span class="num">8 Ω</span> <span class="num">1 W</span> osobnymi parami przewodów.</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section id="usb-dane" class="section" aria-labelledby="usb-heading">
+        <div class="section-head">
+          <h2 id="usb-heading">4.3 Port USB do gier (DA9 / DA7 i przelotki wewnątrz OMGWTF)</h2>
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">03</span>
+              <h3>Prowadzenie pary różnicowej D+ / D- z wnętrza cięcia OMGWTF</h3>
+            </div>
+            <p>Porównując schemat <code>usb_all.png</code> z granicą cięcia <code>trim_OMG_back.png</code>, zobaczysz, że fabryczne filtry <code>CM1</code> i <code>CM2</code> leżą na samej linii cięcia albo poza nią. Na szczęście układy zabezpieczające <code>DA9</code> i <code>DA7</code> oraz przelotki (via) <code>2, 3</code> (na lewo od <code>DA9</code>) i <code>6, 7</code> (nad <code>DA9</code>, obok <code>TP49</code>) mieszczą się bezpiecznie <strong>wewnątrz</strong> cięcia OMGWTF.</p>
+            <ol>
+              <li>Wybierz jeden z kanałów danych: parę <code>2</code> (<code>D-</code>) / <code>3</code> (<code>D+</code>) dla portu <code>CM2</code> albo parę <code>6</code> (<code>D-</code>) / <code>7</code> (<code>D+</code>) dla portu <code>CM1</code>.</li>
+              <li>Użyj dwóch możliwie najkrótszych drucików tej samej długości i <strong>ciasno skręć je w parę</strong> na całej trasie aż do gniazda USB / czytnika microSD-USB.</li>
+              <li>Zasilanie gniazda USB (<code>5.00 V</code> + <code>GND</code>) pobierz bezpośrednio z przetwornicy <code>MP1584EN #5</code> (nie z odciętych ścieżek przy starych portach).</li>
+              <li>Jeśli podczas testów RVLoader nie wykrywa pendrive'a lub czytnika, w pierwszej kolejności zamień miejscami przewody <code>D+</code> i <code>D-</code> na złączu USB.</li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="diagram-grid">
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Ścieżki USB: przelotki 2, 3, 6, 7 oraz układy DA9 / DA7">
+              <img src="./assets/usb_all.png" alt="Schemat linii danych USB na spodzie płyty Wii pokazujący przelotki 2, 3 oraz 6, 7 przy układach DA9 i DA7" width="800" height="500" loading="lazy">
+            </button>
+            <figcaption>Przelotki <code>2, 3</code> oraz <code>6, 7</code> przy układach <code>DA9 / DA7</code> — wewnętrzne punkty USB na płycie.</figcaption>
+          </figure>
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Potwierdzenie położenia DA9/DA7 wewnątrz granicy OMGWTF">
+              <img src="./assets/trim_OMG_back.png" alt="Czerwona linia cięcia OMGWTF na spodzie płyty pokazująca, że DA9 i DA7 pozostają wewnątrz wyciętego obszaru" width="800" height="500" loading="lazy">
+            </button>
+            <figcaption>Spód cięcia OMGWTF: widać w lewym górnym rogu, że <code>CM1/CM2</code> odpadają, a <code>DA9/DA7</code> zostają na płycie.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="bluetooth-relokacja" class="section" aria-labelledby="bt-heading">
+        <div class="section-head">
+          <h2 id="bt-heading">4.4 Relokacja modułu Bluetooth (WML-C43)</h2>
+        </div>
+
+        <div class="callout callout-danger">
+          <strong>Wszystkie trzy piny zasilania i detekcji (6, 7 oraz 13) muszą trafić do 3.3V!</strong>
+          Piny <code>6</code> i <code>13</code> na module <code>WML-C43</code> to linie <em>Sense</em>. Jeśli zasilisz tylko pin <code>7</code>, a pominiesz pin <code>6</code> lub <code>13</code>, moduł Bluetooth nie wystartuje i konsola zawiesi się lub nie sparuje żadnego Wiimota.
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">04</span>
+              <h3>Pinout WML-C43 i punkty Data 1 / Data 2 przy GPU (U1)</h3>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="bt-pinout-title" class="table-wrapper">
+              <table>
+                <caption id="bt-pinout-title" class="sr-only">Połączenia modułu Bluetooth WML-C43 z przyciętą płytą Wii</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Piny na module <code>WML-C43</code></th>
+                    <th scope="col">Funkcja</th>
+                    <th scope="col">Podłączenie docelowe</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><code>1, 8, 9, 16</code></th>
+                    <td data-label="Funkcja"><code>GND</code></td>
+                    <td data-label="Podłączenie">Do najbliższego pola masy <code>GND</code>.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>6, 7, 13</code></th>
+                    <td data-label="Funkcja"><code>3.3V</code> + <code>Sense (3.3V)</code></td>
+                    <td data-label="Podłączenie">Wszystkie 3 piny połączyć do linii <span class="num">3,30 V</span> (np. lewy pad <code>C189</code> lub górne pady <code>R71</code>/<code>R191</code>).</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>10</code></th>
+                    <td data-label="Funkcja"><code>Data 1</code> (magenta)</td>
+                    <td data-label="Podłączenie">Prawa równoległa ścieżka nad lewym górnym rogiem GPU <code>U1</code> (zdrapać delikatnie soldermaskę).</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>11</code></th>
+                    <td data-label="Funkcja"><code>Data 2</code> (zielony)</td>
+                    <td data-label="Podłączenie">Lewa równoległa ścieżka nad lewym górnym rogiem GPU <code>U1</code> — skręcić z <code>Data 1</code> w parę.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><code>12</code></th>
+                    <td data-label="Funkcja"><code>Sync</code> (niebieski)</td>
+                    <td data-label="Podłączenie">Przez mały przycisk chwilowy do <span class="num">3,30 V</span> (chwilowe podanie <code>3.3V</code> uruchamia parowanie Wiimote).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <ol>
+              <li>Delikatnie zeskrob zieloną soldermaskę nad obiema równoległymi ścieżkami <code>10</code> i <code>11</code> wchodzącymi do GPU (<code>U1</code>) obok rezystorów <code>R71</code> i <code>R191</code>, nałóż odrobinę topnika i pobiel cyną.</li>
+              <li>Przylutuj skręconą parę cienkiego drutu <code>30–34 AWG</code> do ścieżek <code>10</code> i <code>11</code> oraz natychmiast przyklej przewody taśmą Kapton do laminatu, żeby ruch drutu nie wyrwał miedzianych ścieżek.</li>
+              <li>Moduł <code>WML-C43</code> zamocuj w obudowie cienką taśmą dwustronną z dala od tylnej blachy ekranu <code>AT050TN22</code>, żeby nie tłumić zasięgu anteny.</li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="diagram-grid">
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Pinout modułu Bluetooth WML-C43 (1–16)">
+              <img src="./assets/bluetooth_module.png" alt="Pinout modułu Bluetooth WML-C43: 1/8/9/16 GND, 6/7/13 3.3V, 10 Data 1, 11 Data 2, 12 Sync" width="800" height="500" loading="lazy">
+            </button>
+            <figcaption>Rozkład wyprowadzeń na złączu i padach modułu <code>WML-C43</code>.</figcaption>
+          </figure>
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Ścieżki Bluetooth Data 1 (10) i Data 2 (11) nad GPU U1">
+              <img src="./assets/bluetooth_GPU.png" alt="Lokalizacja równoległych ścieżek 10 i 11 Bluetooth nad lewym górnym rogiem GPU U1 obok R71, R191 i C189" width="800" height="500" loading="lazy">
+            </button>
+            <figcaption>Ścieżki <code>10</code> i <code>11</code> nad rogiem GPU <code>U1</code> oraz punkty <code>3.3V</code> na <code>C189</code> i <code>R71/R191</code>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="step-complete-bar" aria-label="Oznaczenie postępu etapu">
+        <div>
+          <strong>Status tego etapu</strong>
+          <p>Oznacz etap jako ukończony po przylutowaniu linii VGA/AV, wzmacniacza PAM8403, pary USB oraz modułu Bluetooth WML-C43.</p>
+        </div>
+        <button id="step-complete-btn" type="button" class="btn btn-primary" data-complete-step="av-usb-bt" aria-pressed="false">Oznacz etap jako ukończony</button>
+      </section>
+
+      <nav class="page-pager" aria-label="Poprzedni i następny etap">
+        <a class="pager-prev" href="./zasilanie.html">← 4. Zasilanie: MP1584EN i 2S2P</a>
+        <a class="pager-next" href="./kontroler-i-testy.html">6. Kontroler GC i testy →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Schematy pochodzą z poradników społeczności <a href="https://bitbuilt.net/forums/index.php?threads/the-definitive-wii-trimming-guide.198/" target="_blank" rel="noopener noreferrer">BitBuilt</a>. Projekt prywatny.
+  </footer>
+
+  <dialog id="nav-drawer" class="nav-drawer" closedby="any" aria-label="Spis treści poradnika">
+    <div class="drawer-header">
+      <span class="drawer-title">Etapy budowy G-Wii</span>
+      <button id="drawer-close" type="button" class="btn" autofocus>Zamknij</button>
+    </div>
+    <div class="drawer-body">
+      <nav aria-label="Etapy budowy (menu mobilne)">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt" aria-current="page">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </div>
+  </dialog>
+
+  <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <span id="lightbox-title" class="lightbox-title">Podgląd schematu</span>
+      <form method="dialog">
+        <button type="submit" class="btn">Zamknij (Esc)</button>
+      </form>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+</body>
+</html>

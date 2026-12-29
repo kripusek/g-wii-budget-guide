@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista zakupów (BOM), narzędzia i druk 3D | G-Wii Budget Guide</title>
+  <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap&subset=latin,latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Przejdź do treści</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button id="drawer-open" type="button" class="btn drawer-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Otwórz spis treści poradnika">Spis treści</button>
+      <a href="./index.html" class="brand">
+        <span class="brand-title">G-Wii Budget Guide</span>
+        <span class="brand-sub">Przenośne Wii po taniości (Rev 2)</span>
+      </a>
+      <search class="header-search">
+        <div class="search-box">
+          <label for="guide-search" class="sr-only">Szukaj w liście części lub poradniku</label>
+          <input id="guide-search" type="search" placeholder="Szukaj części, pinu lub kroku...">
+          <button id="clear-search" type="button" class="btn">Wyczyść</button>
+        </div>
+        <div id="search-results" class="search-results" role="region" aria-live="polite" aria-label="Wyniki wyszukiwania" hidden></div>
+      </search>
+      <button id="theme-toggle" type="button" class="btn" data-theme-toggle aria-pressed="false">Motyw: Jasny</button>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <div class="sidebar-progress">
+        Postęp budowy: <span id="progress-summary" class="num" data-progress-summary>0/9 ukończonych</span>
+      </div>
+      <nav aria-label="Etapy budowy">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom" aria-current="page">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" tabindex="-1" class="doc-main" data-page-step="bom">
+      <div class="page-intro">
+        <p class="page-kicker">Etap 1 z 8</p>
+        <h1>Lista zakupów (BOM), narzędzia i wykaz druku 3D</h1>
+        <p>Zanim rozbierzesz konsolę, skompletuj wszystkie podzespoły elektroniczne, narzędzia oraz wydrukuj obudowę <code>G-Wii Rev 2</code>. Zaznaczenie pozycji w tabeli automatycznie przelicza pozostały budżet i zapisuje stan w przeglądarce.</p>
+      </div>
+
+      <section id="zakupy" class="section" aria-labelledby="zakupy-heading">
+        <div class="section-head">
+          <h2 id="zakupy-heading">Lista zakupów (BOM) i części z odzysku</h2>
+          <div class="variant-switch" role="group" aria-label="Wybór wariantu ekranu">
+            <button type="button" class="variant-btn" data-screen-variant="vga" aria-pressed="true">Ekran VGA 4:3 (147,26 zł)</button>
+            <button type="button" class="variant-btn" data-screen-variant="av" aria-pressed="false">Ekran AV (81,20 zł)</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="budget-strip">
+            <div class="budget-stat" aria-live="polite">
+              <span>Do dokupienia:</span>
+              <strong id="total-to-buy" class="price num">0,00 zł</strong>
+            </div>
+            <div class="budget-stat" aria-live="polite">
+              <span>Odhaczone:</span>
+              <span id="count-owned" class="num">0/0</span>
+            </div>
+          </div>
+          <button id="reset-checklist" type="button" class="btn">Resetuj domyślne</button>
+        </div>
+
+        <div class="callout callout-tip">
+          <strong>Oznaczenie „Mam w domu”:</strong>
+          Wstępnie zaznaczono pozycje już kupione, zamówione lub będące w Twoich zapasach (konsola, ekran, przetwornice, ładowarka, audio, opaski, pierwsze 2 ogniwa i obudowa w druku). Możesz filtrować tabelę wyszukiwarką u góry strony.
+        </div>
+
+        <p id="search-empty" class="empty-state" hidden>Brak pozycji BOM pasujących do wpisanej frazy. Kliknij „Wyczyść”, aby przywrócić pełną tabelę.</p>
+
+        <div tabindex="0" role="region" aria-labelledby="zakupy-heading" class="table-wrapper">
+          <table>
+            <caption class="sr-only">Wykaz podzespołów elektronicznych i części do budowy G-Wii Rev 2</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="check-cell">Mam</th>
+                <th scope="col">Część</th>
+                <th scope="col">Cena</th>
+                <th scope="col">Sklep / Link</th>
+                <th scope="col">Uwagi montażowe</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-screen" data-price="147.26" data-filterable>
+                <td class="check-cell"><input type="checkbox" data-item-id="screen" data-default-owned checked aria-label="Mam ekran 5 cali"></td>
+                <th scope="row" id="screen-name">Ekran 5" <code>AT050TN22 V.1</code> (640×480 VGA+AV) <span class="tag tag-ok">Kupione</span></th>
+                <td data-label="Cena"><span id="screen-price" class="price num">147,26 zł</span></td>
+                <td data-label="Sklep"><a id="screen-link" href="https://pl.aliexpress.com/item/1005012208572075.html" target="_blank" rel="noopener noreferrer">AliExpress (z opłatami)</a></td>
+                <td data-label="Uwagi" id="screen-notes">Natywne 480p VGA 4:3 — pasuje 1:1 do G-Wii. Sprawdź zakres napięcia baterii (<span class="num">6,8–8,4 V</span>) lub zasil z <span class="num">5,00 V</span>.</td>
+              </tr>
+              <tr data-price="69.37" data-filterable>
+                <td class="check-cell"><input type="checkbox" data-item-id="wii" data-default-owned checked aria-label="Mam konsolę Wii"></td>
+                <th scope="row">Czarne Nintendo Wii <code>RVL-001</code> (<code>LEH515597521</code>) <span class="tag tag-ok">Kupione</span></th>
+                <td data-label="Cena"><span class="price num">69,37 zł</span></td>
+                <td data-label="Sklep"><a href="https://www.vinted.pl/items/10539696874-nintendo-wii-juoda-konsole-rvl-001-eur-nebandyta" target="_blank" rel="noopener noreferrer">Vinted</a></td>
+                <td data-label="Uwagi">4-warstwowa <code>RVL-CPU-50</code>; zachowaj moduł BT (w RVLoaderze zaznaczasz tylko <code>No Wi-Fi</code>).</td>
+              </tr>
+              <tr data-price="19.90" data-filterable>
+                <td class="check-cell"><input type="checkbox" data-item-id="mp1584" data-default-owned checked aria-label="Mam przetwornice MP1584EN"></td>
+                <th scope="row">5× Przetwornice <code>MP1584EN</code> <span class="num">3 A</span> (5-pak DollaTek) <span class="tag tag-ok">Zamówione</span></th>
+                <td data-label="Cena"><span class="price num">19,90 zł</span></td>
+                <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B07DJ5HZ7G" target="_blank" rel="noopener noreferrer">Amazon.pl (DollaTek 5 szt.)</a></td>
+                <td data-label="Uwagi">Szyny: <span class="num">1,00 V</span>, <span class="num">1,15 V</span>, <span class="num">1,80 V</span>, <span class="num">3,30 V</span>, <span class="num">5,00 V</span>. Nie używaj <code>LM2596</code> (nie schodzi do <span class="num">1,00 V</span>).</td>
+              </tr>
+              <tr data-price="49.90" data-filterable>
+                <td class="check-cell"><input type="checkbox" data-item-id="bms" aria-label="Mam BMS 2S 20A"></td>
+                <th scope="row">5× <code>BMS 2S 20A</code> (wersja z balanserem)</th>
+                <td data-label="Cena"><span class="price num">49,90 zł</span></td>
+                <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B0GJLGG7MM" target="_blank" rel="noopener noreferrer">Amazon.pl (Prime)</a></td>
+                <td data-label="Uwagi">Lutowanie w kolejności <code>B-</code> → <code>BM</code> → <code>B+</code>; po złożeniu wymaga impulsu <span class="num">1–2 s</span> z ładowarki do wybudzenia.</td>
+              </tr>
+              <tr data-price="32.77" data-filterable>
+                <td class="check-cell"><input type="checkbox" data-item-id="choice-extras" aria-label="Mam koszyki, wyłącznik i Kapton"></td>
+                <th scope="row">2× Koszyk <code>2×18650</code> (<code>AKC-05240</code>) + wyłącznik <code>RS-101-7C</code> + Kapton <span class="num">10 mm</span></th>
+                <td data-label="Cena"><span class="price num">32,77 zł</span></td>
+                <td data-label="Sklep"><a href="https://botland.com.pl/koszyki-na-baterie/5240-koszyk-na-2-akumulatory-typu-18650-polaczenie-szeregowe-5904422374341.html" target="_blank" rel="noopener noreferrer">Botland (z dostawą GLS)</a></td>
+                <td data-label="Uwagi">Koszyki <span class="num">7,98 zł</span> + <a href="https://botland.com.pl/przelaczniki-kolyskowe-dwupozycyjne-3-pozycyjne/8382-przelacznik-on-off-rs-101-7c-t-120-250v6a-czarny-5904422311599.html" target="_blank" rel="noopener noreferrer">wyłącznik 2,90 zł</a> (<span class="num">19×13 mm</span>) + <a href="https://botland.com.pl/tasmy-kaptonowe/5539-tasma-kaptonowa-10mm-5904422349523.html" target="_blank" rel="noopener noreferrer">Kapton 12,90 zł</a> + GLS <span class="num">8,99 zł</span>.</td>
+              </tr>
+              <tr data-price="15.93" data-filterable>
+                <td class="check-cell"><input type="checkbox" data-item-id="charger" data-default-owned checked aria-label="Mam ładowarkę 2S USB-C"></td>
+                <th scope="row">2× Ładowarka <code>Hailege 2S USB-C</code> <span class="tag tag-ok">Zamówione</span></th>
+                <td data-label="Cena"><span class="price num">15,93 zł</span></td>
+                <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B0CJY3ZMNH" target="_blank" rel="noopener noreferrer">Amazon.pl (Hailege 2S USB-C)</a></td>
+                <td data-label="Uwagi">Ładowanie pakietu 2S do <span class="num">8,4 V</span>; brak <em>Power Path</em> — ładuj wyłącznie przy wyłączonym przełączniku głównym.</td>
+              </tr>
+              <tr data-price="9.90" data-filterable>
+                <td class="check-cell"><input type="checkbox" data-item-id="pam8403" data-default-owned checked aria-label="Mam wzmacniacz PAM8403"></td>
+                <th scope="row">Wzmacniacz audio <code>PAM8403</code> z potencjometrem (DollaTek) <span class="tag tag-ok">Zamówione</span></th>
+                <td data-label="Cena"><span class="price num">9,90 zł</span></td>
+                <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B07DJWGQVY" target="_blank" rel="noopener noreferrer">Amazon.pl (DollaTek PAM8403)</a></td>
+                <td data-label="Uwagi">Zasilanie <span class="num">5,00 V</span>, wyjścia mostkowe BTL (nigdy nie łącz minusa głośnika z <code>GND</code>).</td>
+              </tr>
+              <tr data-price="11.39" data-filterable>
+                <td class="check-cell"><input type="checkbox" data-item-id="speakers" data-default-owned checked aria-label="Mam głośniki 28mm 8 ohm"></td>
+                <th scope="row">2× Głośniki <span class="num">28 mm</span> <span class="num">8 Ω</span> <span class="num">1 W</span> <span class="tag tag-ok">Zamówione</span></th>
+                <td data-label="Cena"><span class="price num">11,39 zł</span></td>
+                <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B07Y66J2CF" target="_blank" rel="noopener noreferrer">Amazon.pl (10,25 zł z kart)</a></td>
+                <td data-label="Uwagi">Alternatywnie bezkosztowy odzysk małych przetworników ze starego laptopa (<span class="num">0 zł</span>).</td>
+              </tr>
+              <tr data-price="25.00" data-filterable>
+                <td class="check-cell"><input type="checkbox" data-item-id="gcpad" aria-label="Mam pad GameCube na części"></td>
+                <th scope="row">Pad GameCube (używany/uszkodzony dawca)</th>
+                <td data-label="Cena"><span class="price num">25,00 zł</span></td>
+                <td data-label="Sklep"><a href="https://pl.aliexpress.com/item/1005013648337193.html" target="_blank" rel="noopener noreferrer">OLX / Vinted (~25 zł) lub Ali (56,99 zł)</a></td>
+                <td data-label="Uwagi">Daje przyciski, gumki, stickboxy ALPS i PCB <code>CNT-DOL</code> (uwaga: tanie klony z „czarną kroplą” różnią się od schematu).</td>
+              </tr>
+              <tr data-price="0" data-filterable>
+                <td class="check-cell"><input type="checkbox" data-item-id="cells" data-default-owned checked aria-label="Mam 2 ogniwa 18650"></td>
+                <th scope="row">2× Ogniwa Li-Ion <code>18650</code> (zapas) <span class="tag tag-ok">Masz</span></th>
+                <td data-label="Cena"><span class="price num">0,00 zł</span></td>
+                <td data-label="Sklep">Własne zapasy</td>
+                <td data-label="Uwagi">Zapasowe ogniwa — do pakietu roboczego <code>2S2P</code> użyj 4 jednakowych ogniw o tej samej pojemności i napięciu.</td>
+              </tr>
+              <tr data-price="28.00" data-filterable>
+                <td class="check-cell"><input type="checkbox" data-item-id="cells2" aria-label="Mam ogniwa LG 2900 mAh"></td>
+                <th scope="row">4–8× Ogniwa <code>18650</code> LG <span class="num">2900 mAh</span> (<span class="num">10 A</span>)</th>
+                <td data-label="Cena"><span class="price num">28,00 zł</span></td>
+                <td data-label="Sklep"><a href="https://www.olx.pl/d/oferta/lg-2900-mah-18650-CID767-ID1alINd.html" target="_blank" rel="noopener noreferrer">OLX (14–28 zł + wysyłka)</a></td>
+                <td data-label="Uwagi">4 równe ogniwa do <code>2S2P</code>; przed łączeniem wyrównaj napięcie wszystkich sztuk w granicy <span class="num">≤ 0,05 V</span>.</td>
+              </tr>
+              <tr data-price="0" data-filterable>
+                <td class="check-cell"><input type="checkbox" data-item-id="ties" data-default-owned checked aria-label="Mam opaski kablowe"></td>
+                <th scope="row">100× Mini opaski kablowe <span class="num">80×2,5 mm</span> <span class="tag tag-ok">Zamówione</span></th>
+                <td data-label="Cena"><span class="price num">0,00 zł</span></td>
+                <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B08SNN7MFZ" target="_blank" rel="noopener noreferrer">Amazon.pl (2,13 zł z kart)</a></td>
+                <td data-label="Uwagi">Porządkowanie wiązek z dala od słupków <code>M2</code> i wentylatora.</td>
+              </tr>
+              <tr data-price="0" data-filterable>
+                <td class="check-cell"><input type="checkbox" data-item-id="wires" data-default-owned checked aria-label="Mam przewody, switche i chłodzenie"></td>
+                <th scope="row">Przewody, switche + radiator, wentylator i śrubki z Wii <span class="tag tag-ok">Masz</span></th>
+                <td data-label="Cena"><span class="price num">0,00 zł</span></td>
+                <td data-label="Sklep">Własne + odzysk z Wii</td>
+                <td data-label="Uwagi">Grubsze przewody na zasilanie, <code>30–34 AWG</code> na sygnały; dokup lub przygotuj termopad <span class="num">1,0–1,5 mm</span>.</td>
+              </tr>
+              <tr data-price="0" data-filterable>
+                <td class="check-cell"><input type="checkbox" data-item-id="shell" data-default-owned checked aria-label="Mam obudowę G-Wii Rev 2"></td>
+                <th scope="row">Obudowa 3D <code>G-Wii Rev 2</code> (<code>stl/DO_WYDRUKU/</code>) <span class="tag tag-ok">W druku</span></th>
+                <td data-label="Cena"><span class="price num">0,00 zł</span></td>
+                <td data-label="Sklep"><a href="https://bitbuilt.net/forums/threads/g-wii-cad-files.2319/" target="_blank" rel="noopener noreferrer">BitBuilt — G-Wii CAD files</a></td>
+                <td data-label="Uwagi">Drukuj z <strong>PETG</strong> lub <strong>ABS/ASA</strong> (PLA mięknie od ciepła płyty Wii).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="narzedzia" class="section" aria-labelledby="narzedzia-heading">
+        <div class="section-head">
+          <h2 id="narzedzia-heading">Niezbędne narzędzia i materiały warsztatowe</h2>
+        </div>
+        <p>Poniższe wyposażenie nie wchodzi w skład listy części elektronicznych, ale jest konieczne do bezpiecznego przycięcia 4-warstwowej płyty, przelutowania mikroskopijnych wyprowadzeń <code>U10</code>/<code>AVE-RVL</code> oraz weryfikacji zwarć.</p>
+
+        <div tabindex="0" role="region" aria-labelledby="narzedzia-heading" class="table-wrapper">
+          <table>
+            <caption class="sr-only">Lista wymaganych narzędzi i materiałów eksploatacyjnych</caption>
+            <thead>
+              <tr>
+                <th scope="col">Narzędzie / materiał</th>
+                <th scope="col">Zastosowanie w budowie</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-filterable>
+                <th scope="row">Dremel + tarcza diamentowa</th>
+                <td>Precyzyjne wycięcie płyty Wii wzdłuż obrysu OMGWTF oraz wycięcie otworu <span class="num">19×13 mm</span> pod wyłącznik <code>RS-101-7C</code>.</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row">Papier ścierny <span class="num">400 / 800 / 1200</span></th>
+                <td>Wygładzenie krawędzi laminatu po cięciu, aby usunąć mikroskopijne zadziory miedzi mogące zwierać warstwy zasilania do <code>GND</code>.</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row">Maseczka przeciwpyłowa (FFP2/FFP3) + okulary</th>
+                <td>Ochrona dróg oddechowych i oczu przed pyłem z włókna szklanego FR-4 podczas cięcia i szlifowania płyty.</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row">Multimetr cyfrowy</th>
+                <td>Kalibracja przetwornic <code>MP1584EN</code>, pomiar rezystancji szyn do <code>GND</code> po cięciu oraz kontrola napięć ogniw <code>18650</code>.</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row">Lutownica z cienkim grotem + topnik + cyna</th>
+                <td>Relokacja <code>U10</code>, lutowanie nóżek <code>AVE-RVL</code>, drobnych przelotek <code>DA9/DA7</code> i padów BT; topnik w żelu i cyna ołowiowa <span class="num">63/37</span> bardzo ułatwiają pracę.</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row">Przewody <code>30–34 AWG</code> + grubsze zasilające</th>
+                <td>Cienki drut (Kynar lub emaliowany) do <code>U10</code>, VGA, BT, USB i pada; grubszy przewód (<span class="num">20–24 AWG</span>) do pakietu <code>2S2P</code> i szyn <code>1.00–5.00 V</code>.</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row">Taśma Kapton <span class="num">10 mm</span> + termopad <span class="num">1,0–1,5 mm</span></th>
+                <td>Izolacja elektryczna (szczególnie nad ogniwem <code>18650</code> pod lewym analogiem i na plecach LCD) oraz wyrównanie różnicy wysokości CPU/GPU pod radiatorem.</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row">Wkrętaki Tri-Wing Y00 + PH0, wiertło <span class="num">1,5–2 mm</span>, nożyk</th>
+                <td>Rozbiórka konsoli Wii, oczyszczenie otworów głośnikowych w obudowie STL oraz przecięcie ścieżki przy padzie <code>U5</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="druk-3d" class="section" aria-labelledby="druk-heading">
+        <div class="section-head">
+          <h2 id="druk-heading">Wykaz plików do druku 3D (<code>stl/DO_WYDRUKU/</code>)</h2>
+        </div>
+        <div class="callout callout-warn">
+          <strong>Wymóg materiału — PETG lub ABS/ASA (nigdy PLA):</strong>
+          Wnętrze przenośnego Wii nagrzewa się podczas pracy powyżej temperatury mięknięcia PLA (<span class="num">~55–60 °C</span>). Wszystkie 11 części obudowy i uchwytów drukuj z <strong>PETG</strong> (najprostszy w druku) albo <strong>ABS/ASA</strong>.
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="druk-heading" class="table-wrapper">
+          <table>
+            <caption class="sr-only">Pełny manifest plików STL z folderu stl/DO_WYDRUKU/ wraz ze zmierzonymi wymiarami</caption>
+            <thead>
+              <tr>
+                <th scope="col">Folder i plik STL</th>
+                <th scope="col">Wymiary (<span class="num">X × Y × Z mm</span>)</th>
+                <th scope="col">Ilość</th>
+                <th scope="col">Rola i zweryfikowane dopasowanie</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-filterable>
+                <th scope="row"><code>1_OBUDOWA_TRANSPARENT_PETG/top_G-Wii_rev2.STL</code></th>
+                <td data-label="Wymiary"><span class="num">216,15 × 94,00 × 36,00</span></td>
+                <td data-label="Ilość"><span class="num">1×</span></td>
+                <td data-label="Uwagi">Przednia połówka; okno ekranu <span class="num">104,00 × 78,00 mm</span>, wnęka LCD mieści <code>AT050TN22</code> (<span class="num">118 × 89 mm</span>), otworki głośników wymodelowane w bryle (<span class="num">22 998</span> trójkątów).</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row"><code>1_OBUDOWA_TRANSPARENT_PETG/bottom_G-Wii_rev2.STL</code></th>
+                <td data-label="Wymiary"><span class="num">216,15 × 94,00 × 19,50</span></td>
+                <td data-label="Ilość"><span class="num">1×</span></td>
+                <td data-label="Uwagi">Tylna połówka; zatoki baterii w uchwytach (<span class="num">~18,5 × 68 mm</span>) + górna zatoka pozioma, otwór <span class="num">~7,24–7,5 mm</span> na potencjometr <code>PAM8403</code>, gniazda portów na górze.</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/abxymount_G-Wii.STL</code></th>
+                <td data-label="Wymiary"><span class="num">42,00 × 36,87 × 9,50</span></td>
+                <td data-label="Ilość"><span class="num">1×</span></td>
+                <td data-label="Uwagi">Koszyczek mocujący przyciski <code>A/B/X/Y/Start</code> wraz z membranami z dawcy GC.</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/dpadmount_G-Wii.STL</code></th>
+                <td data-label="Wymiary"><span class="num">27,00 × 27,00 × 3,70</span></td>
+                <td data-label="Ilość"><span class="num">1×</span></td>
+                <td data-label="Uwagi">Mocowanie krzyżaka D-Pad oraz gumki lub mikroprzełączników dotykowych.</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/joystickmount_G-Wii.STL</code></th>
+                <td data-label="Wymiary"><span class="num">32,00 × 32,00 × 2,00</span></td>
+                <td data-label="Ilość"><span class="num">2×</span></td>
+                <td data-label="Uwagi">Płytki mocujące pod mechanizmy analogowe ALPS; nad lewym ogniwem <code>18650</code> przytnij nóżki na płasko i zaklej Kaptonem.</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/lcdholder_G-Wii.STL</code></th>
+                <td data-label="Wymiary"><span class="num">7,00 × 5,00 × 2,00</span></td>
+                <td data-label="Ilość"><span class="num">4×</span></td>
+                <td data-label="Uwagi">Małe klipsy dociskające matrycę <code>AT050TN22</code> w gnieździe przedniej połówki.</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/tactmount_G-Wii.STL</code></th>
+                <td data-label="Wymiary"><span class="num">85,00 × 8,00 × 2,25</span></td>
+                <td data-label="Ilość"><span class="num">1×</span></td>
+                <td data-label="Uwagi">Górna listwa utrzymująca przełączniki taktowe dla spustów <code>L/R/Z</code>.</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/usbmount_G-Wii.STL</code></th>
+                <td data-label="Wymiary"><span class="num">47,00 × 20,00 × 2,50</span></td>
+                <td data-label="Ilość"><span class="num">1×</span></td>
+                <td data-label="Uwagi">Wewnętrzny wspornik pod gniazdo USB lub moduł ładowania.</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row"><code>3_AKCENTY_TRZECI_KOLOR/onoffbutton.STL</code></th>
+                <td data-label="Wymiary"><span class="num">6,27 × 7,00 × 2,35</span></td>
+                <td data-label="Ilość"><span class="num">1×</span></td>
+                <td data-label="Uwagi">Nakładka przycisku (do użycia np. pod takt Sync Bluetooth; kołyskowy <code>RS-101-7C</code> ma własny klawisz).</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row"><code>3_AKCENTY_TRZECI_KOLOR/shoulderbutton.STL</code></th>
+                <td data-label="Wymiary"><span class="num">32,50 × 12,28 × 13,70</span></td>
+                <td data-label="Ilość"><span class="num">2×</span></td>
+                <td data-label="Uwagi">Przyciski naramienne <code>L</code> oraz <code>R</code> (drugi egzemplarz odbij lustrzanie w slicerze, jeśli kształt jest asymetryczny).</td>
+              </tr>
+              <tr data-filterable>
+                <th scope="row"><code>3_AKCENTY_TRZECI_KOLOR/zbutton_G-Wii.STL</code></th>
+                <td data-label="Wymiary"><span class="num">32,00 × 11,73 × 8,50</span></td>
+                <td data-label="Ilość"><span class="num">1×</span></td>
+                <td data-label="Uwagi">Przycisk <code>Z</code> nad prawym spustem <code>R</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="step-complete-bar">
+        <button id="step-complete-btn" type="button" class="btn btn-primary" data-complete-step="bom" aria-pressed="false">Oznacz ten etap jako ukończony</button>
+      </div>
+
+      <nav class="page-pager" aria-label="Poprzedni i następny etap">
+        <a href="./index.html" class="pager-prev">← Poprzedni etap: Przegląd i sprawdzarka</a>
+        <a href="./softmod.html" class="pager-next">Następny etap: Softmod i RVLoader →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Schematy cięcia i relokacji pochodzą z poradników społeczności <a href="https://bitbuilt.net/forums/index.php?threads/the-definitive-wii-trimming-guide.198/" target="_blank" rel="noopener noreferrer">BitBuilt</a>, a obudowa z projektu <a href="https://bitbuilt.net/forums/threads/g-wii-cad-files.2319/" target="_blank" rel="noopener noreferrer">G-Wii Rev 2</a>. Poradnik prywatny.
+  </footer>
+
+  <dialog id="nav-drawer" class="nav-drawer" closedby="any" aria-label="Spis treści poradnika">
+    <div class="drawer-header">
+      <span class="drawer-title">Etapy budowy G-Wii</span>
+      <button id="drawer-close" type="button" class="btn" autofocus>Zamknij</button>
+    </div>
+    <div class="drawer-body">
+      <nav aria-label="Spis treści poradnika (mobilne)">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom" aria-current="page">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </div>
+  </dialog>
+
+  <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <span id="lightbox-title" class="lightbox-title">Podgląd schematu</span>
+      <form method="dialog">
+        <button type="submit" class="btn">Zamknij (Esc)</button>
+      </form>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+</body>
+</html>

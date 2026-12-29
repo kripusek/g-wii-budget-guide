@@ -1,454 +1,285 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Budżetowy G-Wii — Lista zakupów i poradnik krok po kroku</title>
+  <title>Przegląd projektu i Sprawdzarka Wii | G-Wii Budget Guide</title>
+  <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap&subset=latin,latin-ext" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Przejdź do treści</a>
+
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand">
+      <button id="drawer-open" type="button" class="btn drawer-toggle" aria-controls="nav-drawer" aria-expanded="false" aria-label="Otwórz spis treści poradnika">Spis treści</button>
+      <a href="./index.html" class="brand">
         <span class="brand-title">G-Wii Budget Guide</span>
-        <span class="brand-sub">Przenośne Nintendo Wii po taniości (obudowa G-Wii Rev 2)</span>
-      </div>
-      <nav class="top-nav" aria-label="Nawigacja po sekcjach">
-        <a href="#sprawdz-wii">Sprawdź kod seryjny</a>
-        <a href="#zakupy">Lista zakupów</a>
-        <a href="#instrukcja">Instrukcja krok po kroku</a>
-        <a href="#filmy">Filmy wideo</a>
-      </nav>
+        <span class="brand-sub">Przenośne Wii po taniości (Rev 2)</span>
+      </a>
+      <search class="header-search">
+        <div class="search-box">
+          <label for="guide-search" class="sr-only">Szukaj w całym poradniku</label>
+          <input id="guide-search" type="search" placeholder="Szukaj części, pinu lub kroku...">
+          <button id="clear-search" type="button" class="btn">Wyczyść</button>
+        </div>
+        <div id="search-results" class="search-results" role="region" aria-live="polite" aria-label="Wyniki wyszukiwania" hidden></div>
+      </search>
+      <button id="theme-toggle" type="button" class="btn" data-theme-toggle aria-pressed="false">Motyw: Jasny</button>
     </div>
   </header>
 
-  <main class="container">
-    <div class="page-intro">
-      <h1>Budżetowy G-Wii (styl Switch) — poradnik i lista zakupów</h1>
-      <p>Kompletny plan budowy przenośnego Nintendo Wii na tanich częściach (<code>MP1584EN</code>, <code>PAM8403</code>, BMS 2S, pad GameCube) zamiast drogich płytek z USA. Kliknij dowolny schemat z BitBuilt, żeby otworzyć go w pełnym powiększeniu.</p>
-    </div>
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <div class="sidebar-progress">
+        Postęp budowy: <span id="progress-summary" class="num" data-progress-summary>0/9 ukończonych</span>
+      </div>
+      <nav aria-label="Etapy budowy">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview" aria-current="page">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </aside>
 
-    <div class="toolbar">
-      <search class="search-box">
-        <label for="guide-search" class="sr-only">Szukaj części lub kroku instrukcji</label>
-        <input id="guide-search" type="search" placeholder="Szukaj części lub kroku...">
-        <button id="clear-search" type="button" class="btn">Wyczyść</button>
-      </search>
-      <div class="budget-strip">
-        <div class="budget-stat" aria-live="polite">
-          <span>Do dokupienia:</span>
-          <strong id="total-to-buy" class="num">0,00 zł</strong>
+    <main id="main-content" tabindex="-1" class="doc-main" data-page-step="overview">
+      <div class="page-intro">
+        <p class="page-kicker">Poradnik sprzętowy krok po kroku</p>
+        <h1>Budżetowy G-Wii Rev 2 — przenośne Nintendo Wii bez drogich płytek z USA</h1>
+        <p>Kompletny przewodnik budowy przenośnej konsoli Wii w obudowie <code>G-Wii Rev 2</code> z użyciem tanich, łatwo dostępnych modułów z Polski i AliExpress zamiast kosztownych płytek <code>RVL-PMS</code>, <code>GC+ 2.0</code> i <code>U-Amp</code>.</p>
+      </div>
+
+      <section id="przeglad" class="section" aria-labelledby="przeglad-heading">
+        <div class="section-head">
+          <h2 id="przeglad-heading">Przegląd projektu i idea budżetowa</h2>
         </div>
-        <div class="budget-stat" aria-live="polite">
-          <span>Odhaczone:</span>
-          <span id="count-owned" class="num">0/0</span>
+        <p>Zamiast zamawiać dedykowane płytki PCB ze Stanów Zjednoczonych, ten projekt zastępuje cały tor zasilania pięcioma przetwornicami step-down <code>MP1584EN</code>, układ ładowania i ochrony opiera o <code>BMS 2S 20A</code> oraz ładowarkę <code>Hailege 2S USB-C</code>, dźwięk powierza wzmacniaczowi <code>PAM8403</code>, a sterowanie czerpie z oryginalnej płytki dawcy GameCube (<code>CNT-DOL</code>).</p>
+        <p>Docelowa konfiguracja wykorzystuje czarne Nintendo Wii <code>RVL-001</code> (numer seryjny <code>LEH515597521</code>, 4-warstwowa płyta <code>RVL-CPU-50</code>), matrycę <span class="num">5"</span> <code>AT050TN22 V.1</code> (<span class="num">640×480</span>, proporcje 4:3, sygnał VGA + AV), pakiet <span class="num">4× 18650</span> w układzie <code>2S2P</code> oraz wydruk 3D <code>G-Wii Rev 2</code> z PETG.</p>
+
+        <div class="callout callout-tip">
+          <strong>Jak korzystać z poradnika:</strong>
+          Poradnik działa w pełni offline i zapamiętuje Twój postęp w przeglądarce. Na końcu każdej strony możesz kliknąć przycisk ukończenia etapu, a kliknięcie dowolnego schematu otwiera powiększenie z opisem punktów lutowniczych.
         </div>
-        <button id="reset-checklist" type="button" class="btn">Resetuj</button>
-      </div>
-    </div>
-    <p id="search-empty" class="empty-state" hidden>Brak wyników pasujących do wyszukiwania. Kliknij „Wyczyść”, aby zobaczyć całą listę i instrukcję.</p>
 
-    <section id="sprawdz-wii" class="section" aria-labelledby="serial-heading">
-      <div class="section-head">
-        <h2 id="serial-heading">0. Sprawdź numer seryjny Wii (4-warstwowa vs 6-warstwowa)</h2>
-      </div>
-      <div class="serial-card">
-        <p>Wpisz numer seryjny z białej naklejki pod konsolą (np. <code>LEF116868105</code> lub <code>LEH284000001</code>; ostatnia, 9. cyfra jest kontrolna — wystarczy pierwszych 8 cyfr), żeby oszacować rewizję płyty przed zakupem. Do cięcia na G-Wii szukaj płyt <strong>4-warstwowych</strong> — w praktyce czarne, czerwone i niebieskie <code>RVL-001</code> z fabryczną obudową niemal zawsze są 4-warstwowe.</p>
-        <div class="serial-form">
-          <div class="serial-field">
-            <label for="serial-input">Numer seryjny z naklejki:</label>
-            <input id="serial-input" type="text" placeholder="np. LEF116868105" autocomplete="off" spellcheck="false" maxlength="16">
-          </div>
-          <button id="serial-check-btn" type="button" class="btn btn-primary">Sprawdź płytę</button>
+        <p><a href="./bom.html" class="btn btn-primary">Rozpocznij budowę → Lista zakupów (BOM)</a></p>
+
+        <div class="diagram-grid">
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Render obudowy G-Wii Rev 2 — widok z przodu">
+              <img src="./assets/g-wii_front.png" alt="Render 3D przedniej części obudowy G-Wii Rev 2 z ekranem 4:3 i układem przycisków GameCube" width="800" height="500" fetchpriority="high">
+            </button>
+            <figcaption>Obudowa <code>G-Wii Rev 2</code> (<span class="num">216,15 × 94,00 mm</span>) z natywnym oknem 4:3 pod ekran 5".</figcaption>
+          </figure>
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Rozmieszczenie podzespołów wewnątrz G-Wii Rev 2">
+              <img src="./assets/g-wii_internal.png" alt="Przekrój CAD wnętrza obudowy G-Wii pokazujący położenie przyciętej płyty Wii, ogniw 18650, radiatora i przycisków" width="800" height="500" loading="lazy">
+            </button>
+            <figcaption>Wnętrze obudowy: dwie pary ogniw <code>18650</code> (uchwyty + górna zatoka) i przycięta płyta Wii z radiatorem.</figcaption>
+          </figure>
         </div>
-        <div id="serial-result" class="serial-result" aria-live="polite" hidden></div>
-        <p class="serial-hint">Przykłady: <button type="button" class="link-btn" data-serial-sample="LEF116868105">LEF116868105 (6-warstwowa)</button> · <button type="button" class="link-btn" data-serial-sample="LEH284000001">LEH284000001 (4-warstwowa)</button> · <button type="button" class="link-btn" data-serial-sample="KEH100000001">KEH100000001 (RVL-101)</button></p>
-      </div>
-    </section>
+      </section>
 
-    <section id="zakupy" class="section" aria-labelledby="zakupy-heading">
-      <div class="section-head">
-        <h2 id="zakupy-heading">1. Lista zakupów i części z odzysku</h2>
-        <div class="variant-switch" role="group" aria-label="Wybór wariantu ekranu">
-          <button type="button" class="variant-btn" data-screen-variant="vga" aria-pressed="true">Ekran VGA 4:3 (147,26 zł)</button>
-          <button type="button" class="variant-btn" data-screen-variant="av" aria-pressed="false">Ekran AV (81,20 zł)</button>
+      <section id="mapa-budowy" class="section" aria-labelledby="mapa-heading">
+        <div class="section-head">
+          <h2 id="mapa-heading">Mapa etapów budowy</h2>
         </div>
+        <p>Kolejność prac jest nieprzypadkowa: najpierw sprawdzasz i softmodujesz konsolę na telewizorze, dopiero potem ją rozbierasz, kalibrujesz zasilanie i testujesz układ w trzech etapach na stole przed zamknięciem obudowy.</p>
+
+        <div class="roadmap-grid">
+          <a href="./bom.html" class="roadmap-card" data-roadmap-step="bom">
+            <div class="roadmap-card-head">
+              <span class="stage-tag">Etap 1</span>
+              <span class="roadmap-status stage-tag" data-roadmap-status>Do zrobienia</span>
+            </div>
+            <h3>1. Lista zakupów i druk 3D</h3>
+            <p>Kompletny wykaz części z cenami w PLN, narzędzia warsztatowe oraz lista 11 plików STL do wydruku w PETG.</p>
+          </a>
+          <a href="./softmod.html" class="roadmap-card" data-roadmap-step="softmod">
+            <div class="roadmap-card-head">
+              <span class="stage-tag">Etap 2</span>
+              <span class="roadmap-status stage-tag" data-roadmap-status>Do zrobienia</span>
+            </div>
+            <h3>2. Softmod i RVLoader</h3>
+            <p>Test konsoli na TV, instalacja HBC, BootMii IOS, Priiloadera oraz RVLoadera (<code>No Wi-Fi</code>, bez <code>No BT</code>, <code>Enable VGA</code>).</p>
+          </a>
+          <a href="./przygotowanie-i-ciecie.html" class="roadmap-card" data-roadmap-step="trim">
+            <div class="roadmap-card-head">
+              <span class="stage-tag">Etap 3</span>
+              <span class="roadmap-status stage-tag" data-roadmap-status>Do zrobienia</span>
+            </div>
+            <h3>3. Relokacja U10 i cięcie</h3>
+            <p>Przeniesienie <code>U10</code> na footprint <code>U5</code>, wycięcie płyty według szablonu 4-warstwowego, szlifowanie i pomiar rezystancji.</p>
+          </a>
+          <a href="./zasilanie.html" class="roadmap-card" data-roadmap-step="power">
+            <div class="roadmap-card-head">
+              <span class="stage-tag">Etap 4</span>
+              <span class="roadmap-status stage-tag" data-roadmap-status>Do zrobienia</span>
+            </div>
+            <h3>4. Zasilanie: MP1584EN i 2S2P</h3>
+            <p>Kalibracja 5 przetwornic przed lutowaniem, budowa pakietu <code>2S2P</code>, podłączenie <code>BMS 2S 20A</code>, ładowarki USB-C i wyłącznika.</p>
+          </a>
+          <a href="./wideo-audio-usb-bt.html" class="roadmap-card" data-roadmap-step="av-usb-bt">
+            <div class="roadmap-card-head">
+              <span class="stage-tag">Etap 5</span>
+              <span class="roadmap-status stage-tag" data-roadmap-status>Do zrobienia</span>
+            </div>
+            <h3>5. Obraz VGA, Audio, USB i BT</h3>
+            <p>Lutowanie sygnałów <code>AVE-RVL</code> do <code>AT050TN22</code>, wzmacniacza BTL, pary różnicowej USB oraz modułu <code>WML-C43</code>.</p>
+          </a>
+          <a href="./kontroler-i-testy.html" class="roadmap-card" data-roadmap-step="controls">
+            <div class="roadmap-card-head">
+              <span class="stage-tag">Etap 6</span>
+              <span class="roadmap-status stage-tag" data-roadmap-status>Do zrobienia</span>
+            </div>
+            <h3>6. Kontroler GC i testy</h3>
+            <p>Przygotowanie płytki <code>CNT-DOL</code>, podpięcie do <code>RA1</code> (Port 1) oraz obowiązkowe testy Etap A, B i C przed montażem.</p>
+          </a>
+          <a href="./montaz-obudowy.html" class="roadmap-card" data-roadmap-step="assembly">
+            <div class="roadmap-card-head">
+              <span class="stage-tag">Etap 7</span>
+              <span class="roadmap-status stage-tag" data-roadmap-status>Do zrobienia</span>
+            </div>
+            <h3>7. Montaż obudowy G-Wii</h3>
+            <p>Wycięcia dremelem, izolacja lewego analoga nad ogniwem <code>18650</code>, termopad <span class="num">1,0–1,5 mm</span> i zamknięcie połówki tylnej.</p>
+          </a>
+          <a href="./rozwiazywanie-problemow.html" class="roadmap-card" data-roadmap-step="troubleshooting">
+            <div class="roadmap-card-head">
+              <span class="stage-tag">Etap 8</span>
+              <span class="roadmap-status stage-tag" data-roadmap-status>Do zrobienia</span>
+            </div>
+            <h3>8. Problemy, FAQ i filmy</h3>
+            <p>Matryca objaw → przyczyna → naprawa dla najczęstszych usterek oraz sprawdzone materiały wideo z YouTube.</p>
+          </a>
+        </div>
+      </section>
+
+      <section id="sprawdz-wii" class="section" aria-labelledby="serial-heading">
+        <div class="section-head">
+          <h2 id="serial-heading">Sprawdzarka numeru seryjnego Wii (4-warstwowa vs 6-warstwowa)</h2>
+        </div>
+        <div class="serial-card">
+          <p>Do cięcia OMGWTF potrzebujesz płyty <strong>4-warstwowej</strong> (<code>RVL-CPU-40</code>, <code>RVL-CPU-50</code>, <code>RVL-CPU-60</code> albo <code>RVK-CPU-01/02</code> z konsol <code>RVL-101</code>). Starsze płyty 6-warstwowe pobierają blisko dwukrotnie więcej prądu, mocniej się grzeją i słabiej znoszą tak głębokie przycięcie.</p>
+          <p>Wpisz numer seryjny z białej naklejki pod konsolą (wystarczy prefiks i pierwsze 8 z 9 cyfr — ostatnia cyfra jest kontrolna):</p>
+          <div class="serial-form">
+            <div class="serial-field">
+              <label for="serial-input">Numer seryjny z naklejki:</label>
+              <input id="serial-input" type="text" placeholder="np. LEH515597521" autocomplete="off" spellcheck="false" maxlength="16">
+            </div>
+            <button id="serial-check-btn" type="button" class="btn btn-primary">Sprawdź płytę</button>
+          </div>
+          <div id="serial-result" class="serial-result" aria-live="polite" hidden></div>
+          <p class="serial-hint">Przykłady do sprawdzenia: <button type="button" class="link-btn" data-serial-sample="LEH515597521">LEH515597521 (docelowe czarne Wii)</button> · <button type="button" class="link-btn" data-serial-sample="LEF116868105">LEF116868105 (6-warstwowa)</button> · <button type="button" class="link-btn" data-serial-sample="LEH284000001">LEH284000001 (4-warstwowa)</button> · <button type="button" class="link-btn" data-serial-sample="KEH100000001">KEH100000001 (RVL-101)</button></p>
+          <p class="serial-hint">Aby mieć 100% pewności po zakupie, wyjmij bateryjkę <code>CR2032</code> z boku konsoli i odczytaj nadruk na laminacie w wycięciu gniazda (szukaj kodu kończącego się na <code>40</code>, <code>50</code> lub <code>60</code>).</p>
+        </div>
+      </section>
+
+      <section id="specyfikacja" class="section" aria-labelledby="specyfikacja-heading">
+        <div class="section-head">
+          <h2 id="specyfikacja-heading">Docelowa specyfikacja sprzętowa projektu</h2>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="specyfikacja-heading" class="table-wrapper">
+          <table>
+            <caption class="sr-only">Podsumowanie specyfikacji sprzętowej budżetowego G-Wii Rev 2</caption>
+            <thead>
+              <tr>
+                <th scope="col">Podzespół</th>
+                <th scope="col">Wybrany model / parametry</th>
+                <th scope="col">Kluczowa uwaga techniczna</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Konsola bazowa</th>
+                <td>Czarne Nintendo Wii <code>RVL-001</code> (<code>LEH515597521</code>, <code>RVL-CPU-50</code>)</td>
+                <td>Płyta 4-warstwowa; moduł BT pozostaje aktywny (w RVLoaderze zaznaczasz tylko <code>No Wi-Fi</code>).</td>
+              </tr>
+              <tr>
+                <th scope="row">Ekran główny</th>
+                <td><span class="num">5"</span> <code>AT050TN22 V.1</code> (<span class="num">640×480</span>, 4:3, VGA + AV)</td>
+                <td>Natywne 480p 4:3 pasujące do okna <span class="num">104,00 × 78,00 mm</span>; sprawdź zakres napięcia baterii lub zasil z <span class="num">5,00 V</span>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Przetwornice DC-DC</th>
+                <td><span class="num">5× MP1584EN</span> <span class="num">3 A</span></td>
+                <td>Szyny: <span class="num">1,00 V</span>, <span class="num">1,15 V</span>, <span class="num">1,80 V</span>, <span class="num">3,30 V</span>, <span class="num">5,00 V</span> (nie używaj <code>LM2596</code> — nie schodzi do <span class="num">1,00 V</span>).</td>
+              </tr>
+              <tr>
+                <th scope="row">Pakiet ogniw</th>
+                <td><span class="num">4× 18650</span> LG <span class="num">2900 mAh</span> (<span class="num">10 A</span>) w <code>2S2P</code></td>
+                <td>Wyrównanie ogniw <span class="num">≤ 0,05 V</span> przed złożeniem; wyjęte blaszki z koszyka zamiast sprężynek.</td>
+              </tr>
+              <tr>
+                <th scope="row">Ochrona i ładowanie</th>
+                <td><code>BMS 2S 20A</code> (Balance) + <code>Hailege 2S USB-C</code> + <code>RS-101-7C</code></td>
+                <td>Ładowarka nie ma <em>Power Path</em> — ładuj wyłącznie przy wyłączniku <code>RS-101-7C</code> ustawionym na OFF.</td>
+              </tr>
+              <tr>
+                <th scope="row">Audio</th>
+                <td><code>PAM8403</code> z potencjometrem + <span class="num">2× 28 mm</span> <span class="num">8 Ω</span> <span class="num">1 W</span></td>
+                <td>Wyjścia mostkowe BTL — nigdy nie łącz minusa (<code>-</code>) głośnika z masą <code>GND</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Kontroler</th>
+                <td>Oryginalna płytka dawcy GameCube (<code>CNT-DOL</code>)</td>
+                <td>Połączenie 3 przewodami (<code>3.3V</code>, <code>GND</code>, <code>Data</code> do <code>RA1</code> pin 1); klony z „czarną kroplą” wymagają innego podejścia.</td>
+              </tr>
+              <tr>
+                <th scope="row">Obudowa 3D</th>
+                <td><code>G-Wii Rev 2</code> (<span class="num">216,15 × 94,00 mm</span>), wydruk PETG</td>
+                <td>Nie drukuj z PLA (mięknie od ciepła); na niższym układzie CPU/GPU użyj termopadu <span class="num">1,0–1,5 mm</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="step-complete-bar">
+        <button id="step-complete-btn" type="button" class="btn btn-primary" data-complete-step="overview" aria-pressed="false">Oznacz ten etap jako ukończony</button>
       </div>
 
-      <div class="callout">
-        <strong>Oznaczenie „Mam w domu”:</strong>
-        Zaznacz rzeczy, które już posiadasz — suma „Do dokupienia” przelicza się automatycznie i zapisuje w przeglądarce. Wstępnie zaznaczono rzeczy, o których wspominałeś (<code>2× 18650</code>, kable, switche, elementy z rozebranego Wii).
-      </div>
-
-      <div tabindex="0" role="region" aria-labelledby="zakupy-heading" class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col" class="check-cell">Mam</th>
-              <th scope="col">Część</th>
-              <th scope="col">Cena</th>
-              <th scope="col">Sklep / Link</th>
-              <th scope="col">Uwagi montażowe</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr id="row-screen" data-price="147.26">
-              <td class="check-cell"><input type="checkbox" data-item-id="screen" data-default-owned checked aria-label="Mam ekran 5 cali"></td>
-              <th scope="row" id="screen-name">Ekran 5" <code>AT050TN22</code> (640×480 VGA+AV) <span class="tag tag-ok">Kupione</span></th>
-              <td data-label="Cena"><span id="screen-price" class="num">147,26 zł</span></td>
-              <td data-label="Sklep"><a id="screen-link" href="https://pl.aliexpress.com/item/1005012208572075.html" target="_blank" rel="noopener noreferrer">AliExpress (z opłatami)</a></td>
-              <td data-label="Uwagi" id="screen-notes">Natywne 480p VGA 4:3 — pasuje 1:1 do G-Wii.</td>
-            </tr>
-            <tr data-price="0">
-              <td class="check-cell"><input type="checkbox" data-item-id="wii" data-default-owned checked aria-label="Mam konsolę Wii"></td>
-              <th scope="row">Konsola czarne Wii <code>RVL-001</code> (<code>LEH515597521</code>) <span class="tag tag-ok">Kupione</span></th>
-              <td data-label="Cena"><span class="num">69,37 zł</span></td>
-              <td data-label="Sklep"><a href="https://www.vinted.pl/items/10539696874-nintendo-wii-juoda-konsole-rvl-001-eur-nebandyta" target="_blank" rel="noopener noreferrer">Vinted</a></td>
-              <td data-label="Uwagi">4-warstwowa <code>RVL-CPU-50</code>.</td>
-            </tr>
-            <tr data-price="19.90">
-              <td class="check-cell"><input type="checkbox" data-item-id="mp1584" data-default-owned checked aria-label="Mam przetwornice MP1584EN"></td>
-              <th scope="row">5× Przetwornice <code>MP1584EN</code> 3A (5-pak) <span class="tag tag-ok">Zamówione</span></th>
-              <td data-label="Cena"><span class="num">19,90 zł</span></td>
-              <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B07DJ5HZ7G" target="_blank" rel="noopener noreferrer">Amazon.pl (DollaTek 5 szt.)</a></td>
-              <td data-label="Uwagi">4 szt. na Wii (<code>1.0V</code>, <code>1.15V</code>, <code>1.8V</code>, <code>3.3V</code>) + 5. na <code>5.0V</code>. Uważaj na <code>LM2596</code> — nie schodzi do 1.0V!</td>
-            </tr>
-            <tr data-price="49.90">
-              <td class="check-cell"><input type="checkbox" data-item-id="bms" aria-label="Mam BMS 2S 20A"></td>
-              <th scope="row">5× <code>BMS 2S 20A</code> (wersja z balanserem)</th>
-              <td data-label="Cena"><span class="num">49,90 zł</span></td>
-              <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B0GJLGG7MM" target="_blank" rel="noopener noreferrer">Amazon.pl (Prime)</a></td>
-              <td data-label="Uwagi">Zero opłat importowych, zostają 4 zapasowe sztuki.</td>
-            </tr>
-            <tr data-price="32.77">
-              <td class="check-cell"><input type="checkbox" data-item-id="choice-extras" aria-label="Mam koszyki, wyłącznik i Kapton"></td>
-              <th scope="row">2× Koszyk <code>2×18650</code> + wyłącznik + Kapton</th>
-              <td data-label="Cena"><span class="num">32,77 zł</span></td>
-              <td data-label="Sklep"><a href="https://botland.com.pl/koszyki-na-baterie/5240-koszyk-na-2-akumulatory-typu-18650-polaczenie-szeregowe-5904422374341.html" target="_blank" rel="noopener noreferrer">Botland (z dostawą GLS)</a></td>
-              <td data-label="Uwagi">Koszyki <code>7,98 zł</code> + <a href="https://botland.com.pl/przelaczniki-kolyskowe-dwupozycyjne-3-pozycyjne/8382-przelacznik-on-off-rs-101-7c-t-120-250v6a-czarny-5904422311599.html" target="_blank" rel="noopener noreferrer">wyłącznik 2,90 zł</a> + <a href="https://botland.com.pl/tasmy-kaptonowe/5539-tasma-kaptonowa-10mm-5904422349523.html" target="_blank" rel="noopener noreferrer">Kapton 12,90 zł</a> + GLS <code>8,99 zł</code>.</td>
-            </tr>
-            <tr data-price="15.93">
-              <td class="check-cell"><input type="checkbox" data-item-id="charger" data-default-owned checked aria-label="Mam ładowarkę 2S USB-C"></td>
-              <th scope="row">Ładowarka 2S USB-C (2 szt.) <span class="tag tag-ok">Zamówione</span></th>
-              <td data-label="Cena"><span class="num">15,93 zł</span></td>
-              <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B0CJY3ZMNH" target="_blank" rel="noopener noreferrer">Amazon.pl (Hailege 2S USB-C)</a></td>
-              <td data-label="Uwagi">Ładowanie pakietu 2S (<span class="num">8,4 V</span>) ze zwykłej ładowarki USB-C.</td>
-            </tr>
-            <tr data-price="9.90">
-              <td class="check-cell"><input type="checkbox" data-item-id="pam8403" data-default-owned checked aria-label="Mam wzmacniacz PAM8403"></td>
-              <th scope="row">Wzmacniacz audio <code>PAM8403</code> z potencjometrem <span class="tag tag-ok">Zamówione</span></th>
-              <td data-label="Cena"><span class="num">9,90 zł</span></td>
-              <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B07DJWGQVY" target="_blank" rel="noopener noreferrer">Amazon.pl (DollaTek PAM8403)</a></td>
-              <td data-label="Uwagi">Zasilany z <span class="num">5 V</span>, wbudowane pokrętło głośności.</td>
-            </tr>
-            <tr data-price="11.39">
-              <td class="check-cell"><input type="checkbox" data-item-id="speakers" data-default-owned checked aria-label="Mam głośniki 28mm 8 ohm"></td>
-              <th scope="row">2× Głośniki <span class="num">28 mm</span> <span class="num">8 Ω</span> <span class="num">1 W</span> <span class="tag tag-ok">Zamówione</span></th>
-              <td data-label="Cena"><span class="num">11,39 zł</span></td>
-              <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B07Y66J2CF" target="_blank" rel="noopener noreferrer">Amazon.pl (2 szt.)</a></td>
-              <td data-label="Uwagi">Opcjonalnie możesz odzyskać małe głośniczki ze starego laptopa za <span class="num">0 zł</span>.</td>
-            </tr>
-            <tr data-price="25.00">
-              <td class="check-cell"><input type="checkbox" data-item-id="gcpad" aria-label="Mam pad GameCube na części"></td>
-              <th>Pad GameCube (używany/uszkodzony na części)</th>
-              <td data-label="Cena"><span class="num">~25,00 zł</span></td>
-              <td data-label="Sklep"><a href="https://pl.aliexpress.com/item/1005013648337193.html" target="_blank" rel="noopener noreferrer">OLX / Vinted (~25 zł) lub Ali (56,99 zł)</a></td>
-              <td data-label="Uwagi">Daje płytkę kontrolera, analogi, przyciski i gumki. Kabel może być ucięty.</td>
-            </tr>
-            <tr data-price="0">
-              <td class="check-cell"><input type="checkbox" data-item-id="cells" data-default-owned checked aria-label="Mam 2 ogniwa 18650"></td>
-              <th scope="row">2× Ogniwa Li-Ion <code>18650</code> <span class="tag tag-ok">Masz</span></th>
-              <td data-label="Cena"><span class="num">0,00 zł</span></td>
-              <td data-label="Sklep">Własne zapasy</td>
-              <td data-label="Uwagi">Pierwsza para do pakietu 4× ogniw (<code>2S2P</code>).</td>
-            </tr>
-            <tr data-price="28.00">
-              <td class="check-cell"><input type="checkbox" data-item-id="cells2" aria-label="Mam ogniwa LG 2900 mAh"></td>
-              <th scope="row">4–8× Ogniwa <code>18650</code> LG <code>2900 mAh</code> (10A)</th>
-              <td data-label="Cena"><span class="num">~28,00 zł</span></td>
-              <td data-label="Sklep"><a href="https://www.olx.pl/d/oferta/lg-2900-mah-18650-CID767-ID1alINd.html" target="_blank" rel="noopener noreferrer">OLX (3,50 zł/szt.)</a></td>
-              <td data-label="Uwagi">4 równe ogniwa do układu <code>2S2P</code> (14 zł za 4 szt. lub 28 zł za 8 szt. + wysyłka OLX).</td>
-            </tr>
-            <tr data-price="0">
-              <td class="check-cell"><input type="checkbox" data-item-id="ties" data-default-owned checked aria-label="Mam trytytki"></td>
-              <th scope="row">100× Mini opaski kablowe <span class="num">80×2,5 mm</span> <span class="tag tag-ok">Zamówione</span></th>
-              <td data-label="Cena"><span class="num">0,00 zł</span></td>
-              <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B08SNN7MFZ" target="_blank" rel="noopener noreferrer">Amazon.pl (2,13 zł z kart)</a></td>
-              <td data-label="Uwagi">Do spięcia przewodów w środku obudowy.</td>
-            </tr>
-            <tr data-price="0">
-              <td class="check-cell"><input type="checkbox" data-item-id="wires" data-default-owned checked aria-label="Mam przewody i switche"></td>
-              <th>Kable i switche + śrubki/chłodzenie z Wii <span class="tag tag-ok">Masz</span></th>
-              <td data-label="Cena"><span class="num">0,00 zł</span></td>
-              <td data-label="Sklep">Własne + odzysk z konsoli</td>
-              <td data-label="Uwagi">Grubsze żyły na zasilanie, cienkie na dane/wideo; śrubki M2, radiator i wentylator wyjmujesz z Wii.</td>
-            </tr>
-            <tr data-price="0">
-              <td class="check-cell"><input type="checkbox" data-item-id="shell" data-default-owned checked aria-label="Mam pliki obudowy G-Wii"></td>
-              <th scope="row">Obudowa 3D <code>G-Wii Rev 2</code> <span class="tag tag-ok">W druku</span></th>
-              <td data-label="Cena"><span class="num">0,00 zł</span></td>
-              <td data-label="Sklep"><a href="https://bitbuilt.net/forums/threads/g-wii-cad-files.2319/" target="_blank" rel="noopener noreferrer">BitBuilt — G-Wii CAD files</a></td>
-              <td data-label="Uwagi">Drukuj w <strong>PETG</strong> lub <strong>ABS/ASA</strong> (PLA mięknie od ciepła Wii).</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="instrukcja" class="section" aria-labelledby="instrukcja-heading">
-      <div class="section-head">
-        <h2 id="instrukcja-heading">2. Instrukcja budowy krok po kroku</h2>
-      </div>
-
-      <div class="step-list">
-        <article class="step-card">
-          <div class="step-header">
-            <span class="step-num">00</span>
-            <h3>Rozpoznanie płyty (4-warstwowa) i wydruk G-Wii</h3>
-          </div>
-          <p>Do cięcia szukaj płyty <strong>4-warstwowej</strong>: <code>RVL-CPU-40</code>, <code>RVL-CPU-50</code>, <code>RVL-CPU-60</code> (późne białe/czarne/czerwone RVL-001) albo dowolnego <code>RVL-101</code> (mimo braku gniazd w obudowie, pady lutownicze kontrolera GC nadal są na płycie). Pobierz pliki <code>Rev 2</code> z wątku BitBuilt i wydrukuj obudowę z PETG/ABS.</p>
-          <div class="diagram-grid">
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Render obudowy G-Wii (przód)">
-                <img src="assets/g-wii_front.png" alt="Render 3D przedniej części obudowy G-Wii" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Wygląd obudowy G-Wii (styl poziomy). Kliknij, żeby powiększyć.</figcaption>
-            </figure>
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Układ wnętrza G-Wii CAD">
-                <img src="assets/g-wii_internal.png" alt="Przekrój wnętrza G-Wii pokazujący rozmieszczenie płyty Wii, baterii i ekranu" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Rozmieszczenie części w środku obudowy G-Wii.</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="step-card">
-          <div class="step-header">
-            <span class="step-num">01</span>
-            <h3>Softmod i RVLoader (PRZED rozebraniem konsoli!)</h3>
-          </div>
-          <ol>
-            <li>Podłącz sprawne Wii do telewizora, zanim cokolwiek rozkręcisz.</li>
-            <li>Wgraj <strong>Homebrew Channel</strong>, <strong>Priiloader</strong> oraz <strong>RVLoader</strong> (zaznacz tylko patch <strong>No Wi-Fi</strong> — <strong>NIE zaznaczaj No BT</strong>, żeby po relokacji modułu Bluetooth nadal działały oryginalne Wiimoty).</li>
-            <li>Jeśli używasz ekranu <strong>VGA</strong>, zaznacz w instalatorze RVLoadera również <strong>patch VGA</strong>. Jeśli używasz ekranu <strong>AV</strong>, zostaw standardowe wyjście Composite.</li>
-            <li>Upewnij się, że gry z pendrive/microSD odpalają się poprawnie od razu po starcie konsoli.</li>
-          </ol>
-        </article>
-
-        <article class="step-card">
-          <div class="step-header">
-            <span class="step-num">02</span>
-            <h3>Kalibracja 5 przetwornic MP1584EN (krytyczny etap)</h3>
-          </div>
-          <div class="callout">
-            <strong>Uwaga bezpieczeństwa:</strong>
-            Zawsze ustaw napięcie multimetrem <strong>PRZED</strong> przylutowaniem przetwornicy do płyty Wii! Podanie powyżej <span class="num">1,2 V</span> na linię <span class="num">1,00 V</span> lub <span class="num">1,15 V</span> może natychmiast spalić GPU/CPU. Linie <code>1.0V</code> i <code>1.15V</code> pobierają ok. <span class="num">1,5–2,0 A</span> — bezpieczniejszą alternatywą są <code>PTH08080WAH</code> lub <code>RVL-PMS</code>; jeśli zostajesz przy <code>MP1584EN</code>, po kalibracji najlepiej wylutować potencjometr i wlutować stały rezystor o zmierzonej wartości (zamiast polegać tylko na kleju).
-          </div>
-          <ol>
-            <li>Podłącz każdą z 5 przetwornic <code>MP1584EN</code> do pakietu 2S (<span class="num">7,4–8,4 V</span>) i ustaw potencjometrem na wyjściu:
-              <ul>
-                <li>Przetwornica #1: <code>1.00 V</code> (GPU)</li>
-                <li>Przetwornica #2: <code>1.15 V</code> (CPU / RAM)</li>
-                <li>Przetwornica #3: <code>1.80 V</code> (NAND / eDRAM)</li>
-                <li>Przetwornica #4: <code>3.30 V</code> (logika, USB, kontroler GC)</li>
-                <li>Przetwornica #5: <code>5.00 V</code> (wentylator, USB, wzmacniacz <code>PAM8403</code>)</li>
-              </ul>
-            </li>
-            <li>Zablokuj potencjometry kropelką kleju na gorąco lub lakieru do paznokci (a najbezpieczniej: zmierz ustawioną rezystancję potencjometru, wylutuj go i wlutuj stały rezystor według wzoru <code>Vout = 0.8V × (1 + R1/R2)</code>).</li>
-            <li>Przetestuj każdą przetwornicę pod małym obciążeniem (np. wentylator / rezystor <span class="num">10 Ω</span>), żeby upewnić się, że napięcie nie pływa. Dołożenie kondensatora low-ESR <span class="num">100–470 µF</span> na wyjściu <code>1.0V</code>/<code>1.15V</code>/<code>3.3V</code> dodatkowo stabilizuje RVLoadera.</li>
-            <li>Ustaw przetwornice <code>1.00 V</code> i <code>1.15 V</code> w obudowie tak, by owiewał je wentylator (najlepiej z małymi radiatorkami z odzysku).</li>
-          </ol>
-        </article>
-
-        <article class="step-card">
-          <div class="step-header">
-            <span class="step-num">03</span>
-            <h3>Relokacja U10 i cięcie płyty (OMGWTF Trim)</h3>
-          </div>
-          <ol>
-            <li>Zdejmij napęd DVD, blachy ekranujące i moduł Wi-Fi, a mały <strong>moduł Bluetooth (BT)</strong> odłóż na bok do późniejszego przylutowania.</li>
-            <li>Przenieś mały 5-nóżkowy układ <strong>U10</strong> na miejsce <code>U5</code> cienkim drucikiem (<code>30–34 AWG</code>) i usuń elementy wokół <code>U5</code> (<code>C1/C2/C6</code>) zgodnie ze schematem poniżej, żeby nie było konfliktu z linią opóźnionego <code>3.3V</code>. <em>(Opcjonalnie: układ zegara <strong>MX</strong> jest odcinany przy OMGWTF — większość gier działa bez niego, wymagają go tylko nieliczne tytuły, np. Animal Crossing).</em></li>
-            <li>Wytnij płytę Dremelem z tarczą diamentową wzdłuż linii <strong>OMGWTF trim</strong> (załóż maseczkę przeciwpyłową — pył z laminatu jest szkodliwy).</li>
-            <li>Przeszlifuj krawędzie papierem ściernym (400 → 800 → 1200) i <strong>zmierz multimetrem rezystancję do masy (GND)</strong> na każdej linii zasilania — żadna nie może mieć pełnego zwarcia (<span class="num">0–1 Ω</span>). <em>Wskazówka:</em> linie <code>1.0V</code> i <code>1.15V</code> naturalnie mają niską rezystancję (ok. <span class="num">10–40 Ω</span>), więc nie panikuj — szukasz tylko twardego zwarcia blisko <span class="num">0 Ω</span>.</li>
-          </ol>
-          <div class="diagram-grid">
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Linie cięcia OMGWTF — Przód płyty (4-layer)">
-                <img src="assets/trim_OMG.png" alt="Schemat cięcia OMGWTF przód 4-warstwowej płyty Wii" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Linia cięcia OMGWTF (przód płyty 4-warstwowej).</figcaption>
-            </figure>
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Linie cięcia OMGWTF — Tył płyty (4-layer)">
-                <img src="assets/trim_OMG_back.png" alt="Schemat cięcia OMGWTF tył 4-warstwowej płyty Wii" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Linia cięcia OMGWTF (tył płyty 4-warstwowej).</figcaption>
-            </figure>
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Relokacja układu U10">
-                <img src="assets/u10_u5.png" alt="Schemat relokacji układu U10 na miejsce U5 oraz usunięcie C1/C2/C6" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Relokacja U10 na footprint U5 + połączenie opóźnionego 3.3V.</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="step-card">
-          <div class="step-header">
-            <span class="step-num">04</span>
-            <h3>Lutowanie zasilania, pakietu 4× 18650 (2S2P) i BMS</h3>
-          </div>
-          <ol>
-            <li>Połącz <code>4× 18650</code> w pakiet <strong>2S2P</strong>: najpierw złącz ogniwa parami <strong>równolegle</strong> (plus do plusa, minus do minusa = 2 pakiety po <span class="num">3,7 V</span>), a potem obie pary <strong>szeregowo</strong> do <strong>BMS 2S 20A</strong> w kolejności <code>B-</code> → <code>BM</code> → <code>B+</code>. <em>Ważne:</em> przed złożeniem wyrównaj napięcie wszystkich ogniw (różnica max <span class="num">0,05 V</span>). W tanich koszykach sprężynki mają spory opór przy <span class="num">2–3 A</span>, więc lepiej użyć wyjętych blaszek z przylutowanymi grubymi przewodami i nie wyjmować ogniw pod napięciem.</li>
-            <li>Wyjście z BMS (<code>P+</code> / <code>P-</code>) poprowadź przez główny wyłącznik zasilania do wejść wszystkich 5 przetwornic <code>MP1584EN</code>. <strong>Wybudzenie BMS:</strong> wiele płytek <code>BMS 2S 20A</code> daje <span class="num">0 V</span> na wyjściu po złożeniu, dopóki nie podepniesz ładowarki <code>2S USB-C</code> na 1–2 sekundy. <strong>Ekran 5" AT050TN22:</strong> przetestuj sam ekran na baterii (<span class="num">8,4 V</span> i po rozładowaniu ok. <span class="num">6,8 V</span>) — jeśli gaśnie przy niższym napięciu, zasil go z <code>5V</code> (z pominięciem jego stabilizatora wejściowego).</li>
-            <li>Moduł ładowania <strong>2S USB-C</strong> podłącz równolegle do <code>P+</code> / <code>P-</code> BMS-a. <strong>Uwaga:</strong> tanie ładowarki 2S nie mają funkcji <em>Power Path</em> — ładuj konsolę wyłącznie przy wyłączonym głównym przełączniku.</li>
-            <li>Grubszym przewodem przylutuj wyjścia <code>1.00 V</code>, <code>1.15 V</code>, <code>1.80 V</code>, <code>3.30 V</code> i <code>GND</code> w punkty pokazane na schemacie BitBuilt.</li>
-          </ol>
-          <div class="diagram-grid">
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Punkty zasilania na przyciętej płycie Wii">
-                <img src="assets/voltage_rails.png" alt="Schemat punktów lutowniczych 1.0V, 1.15V, 1.8V, 3.3V oraz GND na płycie Wii" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Punkty zasilania <code>1.0V</code>, <code>1.15V</code>, <code>1.8V</code>, <code>3.3V</code> i <code>GND</code>.</figcaption>
-            </figure>
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Punkt 5V na płycie Wii">
-                <img src="assets/voltage_5v.png" alt="Schemat punktu 5V na płycie Wii" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Referencyjny punkt <code>5V</code> (do USB/akcesoriów).</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="step-card">
-          <div class="step-header">
-            <span class="step-num">05</span>
-            <h3>Obraz (AV lub VGA), audio PAM8403 i port USB</h3>
-          </div>
-          <ul>
-            <li><strong>Obraz AV (ekran <span class="num">81,20 zł</span>):</strong> lutujesz tylko sygnał Composite (żółty) + <code>GND</code> z okolic złącza AV / kondensatorów.</li>
-            <li><strong>Obraz VGA (ekran <span class="num">147,26 zł</span>):</strong> lutujesz cienkimi drucikami <code>R</code>, <code>G</code>, <code>B</code>, <code>H-Sync</code>, <code>V-Sync</code>, <code>GND</code> oraz zwierasz <code>Mode</code> do <code>3.3V</code> na układzie <code>AVE-RVL</code> (pamiętaj o włączeniu patcha VGA w RVLoaderze i zostaw dostęp do przycisków OSD ekranu do ustawienia 4:3/jasności).</li>
-            <li><strong>Audio:</strong> punkty <code>Audio L</code>, <code>Audio R</code>, <code>GND</code> prowadzisz <strong>ekranowanym kablem</strong> (ekran do masy z jednej strony) z dala od cewek przetwornic <code>MP1584EN</code> do wejścia <code>PAM8403</code> (zasilonego z <span class="num">5 V</span>), a wyjście do dwóch głośników <span class="num">8 Ω</span>. <strong>Ważne:</strong> <code>PAM8403</code> ma wyjścia mostkowe (BTL) — <strong>NIGDY nie łącz minusa (<code>-</code>) głośnika z masą <code>GND</code></strong>!</li>
-            <li><strong>USB (gry):</strong> lutujesz <code>5V</code>, <code>GND</code> oraz <strong>jak najkrótszą, ciasno skręconą parę</strong> <code>D+</code> / <code>D-</code> do czytnika microSD-USB / pendrive'a.</li>
-            <li><strong>Bluetooth (Wiimoty):</strong> oryginalny moduł BT z Wii przyklejasz cienką taśmą dwustronną z dala od ekranu i lutujesz drutem <code>30–34 AWG</code> (<code>BT D+</code>/<code>D-</code> skręcone w parę): piny <code>1, 8, 9, 16 → GND</code>, <code>7 → 3.3V</code>, <code>6, 13 → Sense 3.3V</code>, <code>10 → Data 1</code>, <code>11 → Data 2</code>, <code>12 → Sync</code>.</li>
-          </ul>
-          <div class="diagram-grid">
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Wyprowadzenia AVE-RVL (VGA RGB + H/V Sync + Audio)">
-                <img src="assets/av_encoder.png" alt="Pinout układu AVE-RVL do lutowania VGA RGB, H-Sync, V-Sync i audio" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Pinout <code>AVE-RVL</code> pod VGA (R, G, B, H/V-Sync, Mode).</figcaption>
-            </figure>
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Punkty AV i audio przy porcie">
-                <img src="assets/av_port.png" alt="Alternatywne punkty wideo Composite i audio na płycie Wii" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Punkty Composite Video oraz Audio L/R.</figcaption>
-            </figure>
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Alternatywne punkty AV/Audio przy kondensatorach">
-                <img src="assets/av_caps.png" alt="Alternatywne punkty lutownicze AV i audio przy kondensatorach" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Alternatywne punkty AV/Audio.</figcaption>
-            </figure>
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Linie danych USB (D+ / D-)">
-                <img src="assets/usb_all.png" alt="Schemat lutowania pary różnicowej USB D+ i D- na płycie Wii" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Lutowanie danych USB (<code>D+</code> / <code>D-</code>).</figcaption>
-            </figure>
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Pinout modułu Bluetooth (BT)">
-                <img src="assets/bluetooth_module.png" alt="Pinout modułu Bluetooth Nintendo Wii i złącza na płycie" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Pinout modułu Bluetooth (<code>3.3V</code>, <code>GND</code>, <code>Data 1/2</code>, <code>Sync</code>).</figcaption>
-            </figure>
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Punkty Bluetooth przy GPU na płycie Wii">
-                <img src="assets/bluetooth_GPU.png" alt="Punkty lutownicze Bluetooth Data 1 i Data 2 przy układzie GPU" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Punkty lutownicze BT przy GPU (skrobanie maski pod <code>Data 1/2</code>).</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="step-card">
-          <div class="step-header">
-            <span class="step-num">05b</span>
-            <h3>Obowiązkowe testy na stole (3 etapy PRZED włożeniem do obudowy!)</h3>
-          </div>
-          <ol>
-            <li><strong>Etap A (Zasilanie + U10 + AV):</strong> podłącz tylko przetwornice, <code>U10</code>, prowizoryczny radiator/wentylator i tymczasowo zwykły kabel AV (Composite) → upewnij się, że płyta startuje do <strong>RVLoadera</strong>.</li>
-            <li><strong>Etap B (VGA + USB):</strong> podepnij <code>AT050TN22</code> po <strong>VGA</strong> oraz <code>USB D+/D-</code> → sprawdź, czy obraz jest ostry i czy odpala gry z pendrive'a/SD.</li>
-            <li><strong>Etap C (Audio + BT + Pad GC):</strong> sprawdź dźwięk z <code>PAM8403</code>, synchronizację Wiimota przez <strong>BT</strong> i przyciski pada GameCube na stole — dopiero gdy wszystko działa, składaj obudowę.</li>
-          </ol>
-        </article>
-
-        <article class="step-card">
-          <div class="step-header">
-            <span class="step-num">06</span>
-            <h3>Kontroler GameCube, chłodzenie i kolejność montażu w G-Wii Rev 2</h3>
-          </div>
-          <ol>
-            <li>Rozbierz kupiony pad GameCube, wytnij główną część PCB (zachowaj układ scalony i kwarc/zegar na płytce!) i podłącz do portu #1 na płycie Wii tylko <strong>3 przewodami</strong>: <code>3.3V</code>, <code>GND</code> oraz <code>Data (P1)</code>. <em>Uwaga:</em> najtańsze zamienniki mają często płytkę z „czarną kroplą” zamiast układu scalonego i nie pasują do schematów cięcia oryginalnego pada GC (wtedy albo używasz samej gumki + styków z padów, albo płytki <code>GC+ 2.0</code>).</li>
-            <li><strong>Kolejność montażu w obudowie <code>G-Wii Rev 2</code> (po modyfikacjach dremelem):</strong>
-              <ul>
-                <li><strong>Otwory na start:</strong> wywierć otworki <span class="num">1,5–2 mm</span> pod głośniki <span class="num">28 mm</span>, wytnij prostokąt <span class="num">19×13 mm</span> pod wyłącznik <code>RS-101-7C</code> (z dala od środka <code>X=49..167</code>, gdzie siedzi ekran!), a potencjometr <code>PAM8403</code> zamocuj w gotowym otworze <span class="num">7,24 mm</span> na górnej ściance tylnej połówki. Jeśli wklejasz gniazdo USB-A, poszerz otwór <code>9,73×4 mm</code>.</li>
-                <li><strong>Przód (<code>top</code>):</strong> włóż przyciski, gumki, <code>abxymount</code>, <code>dpadmount</code>, <code>joystickmount</code> oraz ekran <code>AT050TN22</code> (<span class="num">118×89 mm</span> pasuje idealnie) na 4 klipsach <code>lcdholder</code> + taśma Kapton na plecach ekranu. <strong>KRYTYCZNE:</strong> nad lewym ogniwem <code>18650</code> zostaje mało miejsca pod lewym analogiem — obetnij nóżki stickboxa <strong>na płasko</strong> i zaklej spód <strong>taśmą Kapton</strong>!</li>
-                <li><strong>Tył (<code>bottom</code>):</strong> wklej metalowe blaszki ze sprężynkami w rynienki baterii (<span class="num">18,5×67,9 mm</span>), zamontuj wentylator <code>5V</code>, płytę Wii z <strong>termopadem <span class="num">1,0–1,5 mm</span> na niższym układzie (CPU/GPU mają różną wysokość!)</strong>, przetwornice <code>MP1584EN</code> w strumieniu powietrza wentylatora, głośniki, <code>PAM8403</code> i spusty L/R/Z.</li>
-              </ul>
-            </li>
-            <li>Ułóż przewody taśmą Kapton z dala od słupków śrubek M2, zamknij obudowę i skręć.</li>
-          </ol>
-          <div class="diagram-grid">
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Punkty kontrolera GameCube (główne)">
-                <img src="assets/gc_main.png" alt="Główne punkty lutownicze kontrolera GameCube na płycie Wii" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Główne punkty kontrolera GameCube (3.3V, Data, GND).</figcaption>
-            </figure>
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Punkty kontrolera GameCube (alternatywne)">
-                <img src="assets/gc_alt.png" alt="Alternatywne punkty lutownicze kontrolera GameCube na płycie Wii" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Alternatywne punkty kontrolera GameCube.</figcaption>
-            </figure>
-            <figure class="diagram">
-              <button type="button" class="diagram-trigger" data-title="Pinout oryginalnej płytki pada GameCube">
-                <img src="assets/1stpartygc.png" alt="Pinout oryginalnej płytki kontrolera GameCube do cięcia i lutowania" width="800" height="500" loading="lazy">
-              </button>
-              <figcaption>Pinout oryginalnej płytki pada GameCube (przyciski, analogi, Data/3.3V).</figcaption>
-            </figure>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="filmy" class="section" aria-labelledby="filmy-heading">
-      <div class="section-head">
-        <h2 id="filmy-heading">3. Polecane filmy instruktażowe (YouTube)</h2>
-      </div>
-      <details open>
-        <summary>Obejrzyj przed cięciem płyty — kolejność od softmoda do składania</summary>
-        <ul>
-          <li><a href="https://www.youtube.com/watch?v=WSN8TnW3Oio" target="_blank" rel="noopener noreferrer">GmanModz — The G-Wii + all CAD files released</a> (prezentacja obudowy G-Wii)</li>
-          <li><a href="https://www.youtube.com/watch?v=X8cYf19Kb_E" target="_blank" rel="noopener noreferrer">Dubesinhower Part 1 — Wii Softmodding &amp; RVLoader</a> (<span class="num">12:19</span>, krok 1 przed rozebraniem)</li>
-          <li><a href="https://www.youtube.com/watch?v=cuaSZ1ZN78o" target="_blank" rel="noopener noreferrer">Dubesinhower Part 2 — Trimming a Wii</a> (<span class="num">24:25</span>, cięcie OMGWTF i relokacja U10)</li>
-          <li><a href="https://www.youtube.com/watch?v=L0JCZt7tsxw" target="_blank" rel="noopener noreferrer">Mañolo — New Wii Mainboard Trimming Guide</a> (<span class="num">20:00</span>, bardzo przejrzyste cięcie)</li>
-          <li><a href="https://www.youtube.com/watch?v=Z9e5BENn0hQ" target="_blank" rel="noopener noreferrer">Dubesinhower Part 3 — Lutowanie i składanie</a> (<span class="num">60:00</span>, punkty lutownicze na płycie Wii są takie same)</li>
-        </ul>
-      </details>
-    </section>
-  </main>
+      <nav class="page-pager" aria-label="Poprzedni i następny etap">
+        <span class="pager-spacer" aria-hidden="true"></span>
+        <a href="./bom.html" class="pager-next">Następny etap: Lista zakupów i druk 3D →</a>
+      </nav>
+    </main>
+  </div>
 
   <footer class="site-footer">
-    Schematy pochodzą z poradników społeczności <a href="https://bitbuilt.net/forums/index.php?threads/the-definitive-wii-trimming-guide.198/" target="_blank" rel="noopener noreferrer">BitBuilt</a>. Projekt prywatny.
+    Schematy cięcia i relokacji pochodzą z poradników społeczności <a href="https://bitbuilt.net/forums/index.php?threads/the-definitive-wii-trimming-guide.198/" target="_blank" rel="noopener noreferrer">BitBuilt</a>, a obudowa z projektu <a href="https://bitbuilt.net/forums/threads/g-wii-cad-files.2319/" target="_blank" rel="noopener noreferrer">G-Wii Rev 2</a>. Poradnik prywatny.
   </footer>
+
+  <dialog id="nav-drawer" class="nav-drawer" closedby="any" aria-label="Spis treści poradnika">
+    <div class="drawer-header">
+      <span class="drawer-title">Etapy budowy G-Wii</span>
+      <button id="drawer-close" type="button" class="btn" autofocus>Zamknij</button>
+    </div>
+    <div class="drawer-body">
+      <nav aria-label="Spis treści poradnika (mobilne)">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview" aria-current="page">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </div>
+  </dialog>
 
   <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-bar">
@@ -458,7 +289,7 @@
       </form>
     </div>
     <div class="lightbox-body">
-      <img id="lightbox-img" src="" alt="">
+      <img id="lightbox-img" alt="">
     </div>
   </dialog>
 </body>

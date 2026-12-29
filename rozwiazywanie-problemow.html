@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rozwiązywanie problemów, FAQ i Filmy — G-Wii Budget Guide</title>
+  <meta name="description" content="Matryca diagnostyczna najczęstszych usterek przy budowie przenośnego Wii G-Wii (U10, zwarcia po cięciu, MP1584EN, BMS 2S, VGA, USB, Bluetooth WML-C43, PAM8403, L/R Pot), FAQ oraz polecane filmy wideo.">
+  <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap&subset=latin,latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button id="drawer-open" type="button" class="btn drawer-toggle" aria-controls="nav-drawer" aria-expanded="false">Spis treści</button>
+      <a class="brand" href="./index.html">
+        <span class="brand-title">G-Wii Budget Guide</span>
+        <span class="brand-sub">Przenośne Nintendo Wii po taniości (obudowa G-Wii Rev 2)</span>
+      </a>
+      <search class="header-search">
+        <div class="search-box">
+          <label for="guide-search" class="sr-only">Szukaj w całym poradniku i tabeli usterek</label>
+          <input id="guide-search" type="search" placeholder="Filtruj usterki lub szukaj w poradniku..." autocomplete="off">
+          <button id="clear-search" type="button" class="btn">Wyczyść</button>
+        </div>
+        <div id="search-results" class="search-results" role="region" aria-live="polite" hidden></div>
+      </search>
+      <button id="theme-toggle" type="button" class="btn" data-theme-toggle aria-pressed="false">Motyw: Jasny</button>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="doc-sidebar" aria-label="Nawigacja po etapach budowy">
+      <div class="sidebar-progress">
+        <span class="sidebar-progress-label">Postęp budowy</span>
+        <span id="progress-summary" class="metric-value" data-progress-summary>0/9 ukończonych</span>
+      </div>
+      <nav aria-label="Etapy budowy">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting" aria-current="page">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" tabindex="-1" class="doc-main" data-page-step="troubleshooting">
+      <header class="page-intro">
+        <p class="page-kicker">Etap 8 z 8</p>
+        <h1>8. Rozwiązywanie problemów, FAQ i filmy</h1>
+        <p>Jeśli konsola nie uruchamia się po cięciu OMGWTF, ekran VGA pozostaje czarny albo zawodzi jeden z podsystemów, użyj poniższej matrycy diagnostycznej. Wpisz objaw (np. <code>U10</code>, <code>BMS</code>, <code>VGA</code>, <code>Bluetooth</code>, <code>PAM8403</code>) w wyszukiwarkę u góry strony, aby natychmiast odfiltrować wiersze.</p>
+        <nav class="toc-inline" aria-label="Spis sekcji na tej stronie">
+          <a href="#diagnostyka">Matryca diagnostyczna</a>
+          <a href="#faq">Najczęstsze pytania (FAQ)</a>
+          <a href="#filmy">Polecane filmy wideo</a>
+        </nav>
+      </header>
+
+      <p id="search-empty" class="empty-state" hidden>Brak pozycji diagnostycznych lub pytań FAQ pasujących do wpisanej frazy. Kliknij „Wyczyść”, aby przywrócić pełną listę.</p>
+
+      <section id="diagnostyka" class="section" aria-labelledby="diag-heading">
+        <div class="section-head">
+          <h2 id="diag-heading">1. Matryca diagnostyczna: objaw → przyczyna → rozwiązanie</h2>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="diag-heading" class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Objaw</th>
+                <th scope="col">Najczęstsza przyczyna</th>
+                <th scope="col">Jak naprawić</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="diag-row" data-filterable>
+                <th scope="row">Czarny ekran po włączeniu (nawet na Composite AV)</th>
+                <td data-label="Przyczyna">Błąd relokacji <code>U10 → U5</code>, pozostawione <code>C1/C2/C6</code>, nieprzecięta ścieżka przy górnym prawym padzie <code>U5</code> albo brak połączenia do przelotki resetu GPU.</td>
+                <td data-label="Rozwiązanie">Sprawdź napięcia na wszystkich szynach (szczególnie <code>3.30 V</code> i wyjście opóźnionego <code>U10</code>), usuń <code>C1/C2/C6</code>, skontroluj cięcie ścieżki pod górnym prawym padem <code>U5</code> i przedzwoń cienki drucik do przelotki resetu GPU na spodzie płyty (zobacz <a href="./przygotowanie-i-ciecie.html#relokacja-u10">schemat U10</a>).</td>
+              </tr>
+              <tr class="diag-row" data-filterable>
+                <th scope="row">Zwarcie na linii zasilania po cięciu OMGWTF (<span class="num">0–1 Ω</span> do <code>GND</code>)</th>
+                <td data-label="Przyczyna">Zadzior miedzi między wewnętrznymi warstwami na krawędzi po cięciu tarczą diamentową.</td>
+                <td data-label="Rozwiązanie">Przeszlifuj krawędzie laminatu pod lekkim kątem papierem <span class="num">400 → 800 → 1200</span> i oczyść pył alkoholem IPA. Pamiętaj, że szyny <code>1.00 V</code> i <code>1.15 V</code> naturalnie mają niską rezystancję (ok. <span class="num">10–40 Ω</span>) — groźne jest wyłącznie twarde zwarcie <span class="num">0–1 Ω</span>.</td>
+              </tr>
+              <tr class="diag-row" data-filterable>
+                <th scope="row">Pływające lub zawyżone napięcie na wyjściu <code>MP1584EN</code></th>
+                <td data-label="Przyczyna">Drgający miniaturowy potencjometr na przetwornicy lub brak obciążenia/filtracji przy impulsowym poborze prądu.</td>
+                <td data-label="Rozwiązanie">Nigdy nie testuj pod napięciem na płycie Wii bez wcześniejszej kalibracji! Zmierz rezystancję potencjometru po ustawieniu i zastąp go stałym rezystorem wg <code>Vout = 0.8V × (1 + R1/R2)</code>, a na wyjściach <code>1.00V/1.15V/3.30V</code> dolutuj kondensator low-ESR <span class="num">100–470 µF</span>.</td>
+              </tr>
+              <tr class="diag-row" data-filterable>
+                <th scope="row"><span class="num">0 V</span> na wyjściu <code>BMS 2S 20A</code> po złożeniu pakietu <code>2S2P</code></th>
+                <td data-label="Przyczyna">BMS znajduje się w stanie uśpienia/blokady po podłączeniu ogniw albo pomylono kolejność <code>B- → BM → B+</code>.</td>
+                <td data-label="Rozwiązanie">Sprawdź miernikiem napięcia na padach <code>B-</code> (<span class="num">0 V</span>), <code>BM</code> (<span class="num">~3,7 V</span>) i <code>B+</code> (<span class="num">~7,4 V</span>), a następnie podepnij na <span class="num">1–2 s</span> ładowarkę <code>Hailege 2S USB-C</code> do <code>P+/P-</code>, aby wybudzić wyjście BMS.</td>
+              </tr>
+              <tr class="diag-row" data-filterable>
+                <th scope="row">Brak obrazu VGA na <code>AT050TN22</code> (albo czarny ekran w BootMii/Priiloaderze)</th>
+                <td data-label="Przyczyna">Niezwarte <code>Mode</code> (<code>8</code>) do <code>3.3V</code> (<code>10</code>), brak patcha <code>Enable VGA</code> w RVLoaderze, albo próba wyświetlenia BootMii/Priiloadera przez VGA.</td>
+                <td data-label="Rozwiązanie">Sprawdź zworkę <code>8 → 10</code> przy <code>AVE-RVL</code> i kolejność linii <code>R/G/B/H-Sync/V-Sync</code>. Pamiętaj, że BootMii, Priiloader i fabryczne Menu Wii działają wyłącznie po <strong>Composite AV</strong> — obraz VGA pojawia się dopiero w RVLoaderze i grach.</td>
+              </tr>
+              <tr class="diag-row" data-filterable>
+                <th scope="row">RVLoader nie widzi pendrive'a lub czytnika microSD-USB</th>
+                <td data-label="Przyczyna">Za długie lub nieskręcone przewody <code>D+</code>/<code>D-</code>, zamienione <code>D+ ↔ D-</code> albo brak <span class="num">5,00 V</span> na porcie USB.</td>
+                <td data-label="Rozwiązanie">Skróć i ciasno skręć parę <code>2/3</code> lub <code>6/7</code> z okolic <code>DA9/DA7</code>, sprawdź zasilanie <span class="num">5,00 V</span> z <code>MP1584EN #5</code>, a jeśli port ma zasilanie — zamień miejscami przewody <code>D+</code> i <code>D-</code>.</td>
+              </tr>
+              <tr class="diag-row" data-filterable>
+                <th scope="row">Wiimote nie paruje się lub konsola nie widzi modułu Bluetooth</th>
+                <td data-label="Przyczyna">Brak <code>3.3V</code> na pinach <code>6</code> lub <code>13</code> (<em>Sense</em>) modułu <code>WML-C43</code>, zamienione <code>Data 1/2</code> albo zaznaczony patch <code>No BT</code> w RVLoaderze.</td>
+                <td data-label="Rozwiązanie">Upewnij się, że <strong>wszystkie trzy</strong> piny <code>6, 7, 13</code> dostają <span class="num">3,30 V</span>, sprawdź ciągłość par <code>10/11</code> przy GPU oraz przeinstaluj RVLoader bez opcji <code>No BT</code> (zaznaczaj tylko <code>No Wi-Fi</code>).</td>
+              </tr>
+              <tr class="diag-row" data-filterable>
+                <th scope="row">Brumienie/szum w głośnikach lub wyłączanie się wzmacniacza <code>PAM8403</code></th>
+                <td data-label="Przyczyna">Kable audio puszczone obok cewek <code>MP1584EN</code>, brak ekranowania, zwarcie minusa głośnika (<code>-</code>) do <code>GND</code> (BTL!) lub brak <span class="num">5 V</span> na <code>U7</code>.</td>
+                <td data-label="Rozwiązanie">Prowadź wejście <code>PAM8403</code> kablem ekranowanym (oplot do <code>GND</code> z jednej strony) z dala od przetwornic; odizoluj całkowicie wyjścia <code>L-/R-</code> od masy <code>GND</code>; przy poborze z <code>AVE-RVL</code> (piny <code>43/39</code>) nie potrzebujesz <code>5 V</code> na <code>U7</code>, natomiast przy punktach <code>AV 1/2</code> podaj <code>5 V</code> na pin <code>4</code> (<code>D1/FIL27</code>).</td>
+              </tr>
+              <tr class="diag-row" data-filterable>
+                <th scope="row">Spusty analogowe <code>L</code> / <code>R</code> wciskają się same w grach GameCube</th>
+                <td data-label="Przyczyna">Wiszące w powietrzu piny <code>L Pot</code> lub <code>R Pot</code> na układzie <code>CNT-DOL</code> po zastąpieniu suwaków przełącznikami <code>tact</code>.</td>
+                <td data-label="Rozwiązanie">Podepnij piny <code>L Pot</code> i <code>R Pot</code> do poziomu spoczynkowego zgodnie z układem dzielnika (do <code>GND</code>, zamiast zostawiać puste pady) i zweryfikuj odczyt zerowy w teście kontrolera.</td>
+              </tr>
+              <tr class="diag-row" data-filterable>
+                <th scope="row">Konsola zawiesza się lub resetuje po kilku minutach gry</th>
+                <td data-label="Przyczyna">Brak termopadu <span class="num">1,0–1,5 mm</span> na niższym IHS, przegrzewanie <code>MP1584EN</code> <code>1.00V/1.15V</code> albo duży spadek napięcia na sprężynkach baterii.</td>
+                <td data-label="Rozwiązanie">Dołóż termopad <span class="num">1,0–1,5 mm</span> na niższy układ (CPU/GPU), skieruj nawiew wentylatora <span class="num">5 V</span> na radiatory przetwornic <code>1.00V/1.15V</code> i przylutuj grube przewody bezpośrednio do metalowych blaszek bateryjnych.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="faq" class="section" aria-labelledby="faq-heading">
+        <div class="section-head">
+          <h2 id="faq-heading">2. Najczęstsze pytania (FAQ)</h2>
+        </div>
+
+        <div class="step-list">
+          <article class="step-card" data-filterable>
+            <div class="step-header">
+              <span class="step-num">Q1</span>
+              <h3>Czy mogę grać na G-Wii podłączonym do ładowarki USB-C?</h3>
+            </div>
+            <p>Nie. Tania ładowarka <code>Hailege 2S USB-C</code> nie ma układu <em>Power Path</em> — nie potrafi jednocześnie zasilać konsoli i bezpiecznie ładować pakietu <code>2S2P</code>. Zawsze przełączaj główny wyłącznik <code>RS-101-7C</code> w pozycję <strong>OFF</strong> przed podpięciem kabla USB-C.</p>
+          </article>
+
+          <article class="step-card" data-filterable>
+            <div class="step-header">
+              <span class="step-num">Q2</span>
+              <h3>Dlaczego obudowę G-Wii Rev 2 trzeba drukować z PETG lub ABS/ASA zamiast PLA?</h3>
+            </div>
+            <p>Temperatura pracy procesorów Wii oraz przetwornic <code>MP1584EN</code> wewnątrz zamkniętej obudowy przekracza próg mięknienia PLA (ok. <span class="num">55–60 °C</span>), co prowadzi do wyginania się mocowań radiatora i zatok baterii. PETG lub ABS/ASA zachowują sztywność w trakcie długich sesji gry.</p>
+          </article>
+
+          <article class="step-card" data-filterable>
+            <div class="step-header">
+              <span class="step-num">Q3</span>
+              <h3>Czy odcięcie układu zegara RTC (MX / X2) psuje gry na Wii?</h3>
+            </div>
+            <p>Zdecydowana większość gier Wii i GameCube uruchamia się normalnie bez układu <code>MX</code>. Jedynie nieliczne tytuły ściśle zależne od zegara czasu rzeczywistego (np. <em>Animal Crossing</em>) wymagają albo ręcznej relokacji <code>MX</code>, albo odpowiednich patchy w loaderze.</p>
+          </article>
+
+          <article class="step-card" data-filterable>
+            <div class="step-header">
+              <span class="step-num">Q4</span>
+              <h3>Czy ekran AT050TN22 V.1 zasilać z baterii 2S (<span class="num">6,8–8,4 V</span>), czy z przetwornicy <span class="num">5,00 V</span>?</h3>
+            </div>
+            <p>Zawsze sprawdź posiadany egzemplarz płytki sterownika przed montażem: część sterowników <code>AT050TN22</code> gaśnie przy spadku napięcia pakietu poniżej <span class="num">7 V</span>. Jeśli Twój egzemplarz wyłącza się na częściowo rozładowanej baterii, omiń jego stabilizator wejściowy i zasil go ze stabilnego wyjścia <span class="num">5,00 V</span> przetwornicy <code>MP1584EN #5</code>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="filmy" class="section" aria-labelledby="videos-heading">
+        <div class="section-head">
+          <h2 id="videos-heading">3. Polecane filmy instruktażowe (YouTube)</h2>
+        </div>
+
+        <details open>
+          <summary>Zweryfikowana playlista wideo — od prezentacji obudowy G-Wii po cięcie i lutowanie</summary>
+          <ul>
+            <li><a href="https://www.youtube.com/watch?v=WSN8TnW3Oio" target="_blank" rel="noopener noreferrer">GmanModz — The G-Wii + all CAD files released</a> — prezentacja projektu obudowy <code>G-Wii</code> i układu wnętrza.</li>
+            <li><a href="https://www.youtube.com/watch?v=X8cYf19Kb_E" target="_blank" rel="noopener noreferrer">Dubesinhower Part 1 — Wii Softmodding &amp; RVLoader</a> (<span class="num">12:19</span>) — przygotowanie programowe przed rozbiórką konsoli.</li>
+            <li><a href="https://www.youtube.com/watch?v=cuaSZ1ZN78o" target="_blank" rel="noopener noreferrer">Dubesinhower Part 2 — Trimming a Wii</a> (<span class="num">24:25</span>) — relokacja <code>U10</code>, cięcie <code>OMGWTF</code> i szlifowanie krawędzi.</li>
+            <li><a href="https://www.youtube.com/watch?v=L0JCZt7tsxw" target="_blank" rel="noopener noreferrer">Mañolo — New Wii Mainboard Trimming Guide</a> (<span class="num">20:00</span>) — przejrzyste wskazówki cięcia płyty 4-warstwowej.</li>
+            <li><a href="https://www.youtube.com/watch?v=Z9e5BENn0hQ" target="_blank" rel="noopener noreferrer">Dubesinhower Part 3 — Lutowanie i składanie</a> (<span class="num">60:00</span>) — prowadzenie przewodów zasilania, wideo, audio i kontrolera.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="step-complete-bar" aria-label="Oznaczenie postępu etapu">
+        <div>
+          <strong>Status tego etapu</strong>
+          <p>Oznacz etap diagnostyki i materiałów jako przejrzany po zakończeniu weryfikacji końcowej konsoli.</p>
+        </div>
+        <button id="step-complete-btn" type="button" class="btn btn-primary" data-complete-step="troubleshooting" aria-pressed="false">Oznacz etap jako ukończony</button>
+      </section>
+
+      <nav class="page-pager" aria-label="Poprzedni i następny etap">
+        <a class="pager-prev" href="./montaz-obudowy.html">← 7. Montaż obudowy G-Wii</a>
+        <a class="pager-next" href="./index.html">0. Przegląd i sprawdzarka →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Schematy pochodzą z poradników społeczności <a href="https://bitbuilt.net/forums/index.php?threads/the-definitive-wii-trimming-guide.198/" target="_blank" rel="noopener noreferrer">BitBuilt</a>. Projekt prywatny.
+  </footer>
+
+  <dialog id="nav-drawer" class="nav-drawer" closedby="any" aria-label="Spis treści poradnika">
+    <div class="drawer-header">
+      <span class="drawer-title">Etapy budowy G-Wii</span>
+      <button id="drawer-close" type="button" class="btn" autofocus>Zamknij</button>
+    </div>
+    <div class="drawer-body">
+      <nav aria-label="Etapy budowy (menu mobilne)">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting" aria-current="page">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </div>
+  </dialog>
+
+  <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <span id="lightbox-title" class="lightbox-title">Podgląd schematu</span>
+      <form method="dialog">
+        <button type="submit" class="btn">Zamknij (Esc)</button>
+      </form>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+</body>
+</html>

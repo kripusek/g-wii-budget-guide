@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krok 5: Kontroler GameCube i 3-etapowy test na stole — G-Wii Budget Guide</title>
+  <meta name="description" content="Przygotowanie płytki dawcy pada GameCube (CNT-DOL), lutowanie 3 przewodów do RA1 na płycie Wii oraz obowiązkowe 3 etapy testów na stole przed zamknięciem obudowy G-Wii.">
+  <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap&subset=latin,latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button id="drawer-open" type="button" class="btn drawer-toggle" aria-controls="nav-drawer" aria-expanded="false">Spis treści</button>
+      <a class="brand" href="./index.html">
+        <span class="brand-title">G-Wii Budget Guide</span>
+        <span class="brand-sub">Przenośne Nintendo Wii po taniości (obudowa G-Wii Rev 2)</span>
+      </a>
+      <search class="header-search">
+        <div class="search-box">
+          <label for="guide-search" class="sr-only">Szukaj w całym poradniku</label>
+          <input id="guide-search" type="search" placeholder="Szukaj pinów, części, objawów..." autocomplete="off">
+          <button id="clear-search" type="button" class="btn">Wyczyść</button>
+        </div>
+        <div id="search-results" class="search-results" role="region" aria-live="polite" hidden></div>
+      </search>
+      <button id="theme-toggle" type="button" class="btn" data-theme-toggle aria-pressed="false">Motyw: Jasny</button>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="doc-sidebar" aria-label="Nawigacja po etapach budowy">
+      <div class="sidebar-progress">
+        <span class="sidebar-progress-label">Postęp budowy</span>
+        <span id="progress-summary" class="metric-value" data-progress-summary>0/9 ukończonych</span>
+      </div>
+      <nav aria-label="Etapy budowy">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls" aria-current="page">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <main id="main-content" tabindex="-1" class="doc-main" data-page-step="controls">
+      <header class="page-intro">
+        <p class="page-kicker">Etap 6 z 8</p>
+        <h1>6. Kontroler GameCube i 3-etapowy test na stole</h1>
+        <p>Zanim włożysz elektronikę do wydrukowanej obudowy, przygotujesz płytkę dawcy pada GameCube (<code>CNT-DOL</code>), podłączysz ją trzema przewodami do wewnętrznej szyny <code>RA1</code> na płycie Wii i przeprowadzisz obowiązkową, trójstopniową kontrolę działania całego zestawu na otwartym stole.</p>
+        <nav class="toc-inline" aria-label="Spis sekcji na tej stronie">
+          <a href="#pad-gamecube">Dawca pada GameCube</a>
+          <a href="#lutowanie-ra1">Lutowanie do RA1</a>
+          <a href="#test-na-stole">3-etapowy test na stole</a>
+        </nav>
+      </header>
+
+      <section class="callout callout-tip" aria-labelledby="prereq-controls">
+        <strong id="prereq-controls">Czego potrzebujesz przed startem</strong>
+        <ul>
+          <li>Używany lub uszkodzony (mechanicznie/kablowo) oryginalny pad GameCube z układem <code>CNT-DOL</code> (plus przełączniki <code>tact</code> dla spustów <code>L</code>/<code>R</code>/<code>Z</code> i gałki ALPS)</li>
+          <li>Cienki przewód sygnałowy (<code>30–34 AWG</code>), przewody zasilające <code>3.3V</code> / <code>GND</code>, taśma Kapton</li>
+          <li>Tymczasowy kabel Composite (żółty sygnał + <code>GND</code>) do podpięcia telewizora w Etapie A, pendrive z RVLoaderem i grą testową oraz sparowany Wiimote</li>
+        </ul>
+      </section>
+
+      <section id="pad-gamecube" class="section" aria-labelledby="gcpad-heading">
+        <div class="section-head">
+          <h2 id="gcpad-heading">5.1 Przygotowanie płytki dawcy pada GameCube (CNT-DOL)</h2>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>Oryginalny CNT-DOL kontra tanie zamienniki z „czarną kroplą”</strong>
+          Schemat lutowania <code>1stpartygc.png</code> dotyczy wyłącznie oryginalnego układu kontrolera <code>CNT-DOL 0535UP006 D9U67</code> (spotykanego w oryginalnych padach Nintendo). Najtańsze zamienniki z AliExpress mają często układ scalony zalany czarną kroplą żywicy (<em>glop-top</em>) i zupełnie inny rozkład ścieżek — w ich przypadku z zamiennika wykorzystaj tylko przyciski i gumki, a płytkę pozyskaj z używanego oryginału (albo dedykowanego zamiennika <code>GC+ 2.0</code>).
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">01</span>
+              <h3>Cięcie płytki dawcy i pełny pinout układu CNT-DOL</h3>
+            </div>
+            <p>Rozbierz dawcę GameCube i wylutuj stare potencjometry spustów oraz silniczek wibracji. Przy przycinaniu PCB kontrolera zachowaj w całości okolice głównego układu <code>CNT-DOL</code> i jego rezonatora zegarowego — każdy przycisk zwierasz do <code>GND</code> (zgodnie z wyprowadzeniami poniżej), a obie gałki analogowe podpinasz bezpośrednio pod piny osi X/Y.</p>
+
+            <div tabindex="0" role="region" aria-labelledby="cntdol-table-title" class="table-wrapper">
+              <table>
+                <caption id="cntdol-table-title" class="sr-only">Pełne zestawienie wyprowadzeń układu CNT-DOL 0535UP006 D9U67 na wszystkich czterech krawędziach</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Krawędź układu</th>
+                    <th scope="col">Sygnały przycisków i osi (kolejność zgodnie ze schematem)</th>
+                    <th scope="col">Uwagi przy montażu w G-Wii</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Góra</th>
+                    <td data-label="Wyprowadzenia"><code>L Tact Press</code>, <code>3.3V</code>, <code>GND</code>, <code>Data In</code>, <code>GND</code>, <code>X</code>, <code>GND</code>, <code>Y</code></td>
+                    <td data-label="Uwagi"><code>Data In</code> łączysz z pinem <code>1</code> drabinki <code>RA1</code> na płycie Wii.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Prawa</th>
+                    <td data-label="Wyprowadzenia"><code>R Tact Press</code>, <code>GND</code>, <code>Z</code>, <code>R1/R2 Rumble</code>, <code>3.3V</code>, <code>R6 Rumble</code>, <code>A</code>, <code>B</code></td>
+                    <td data-label="Uwagi">Linie <code>Rumble</code> zostawiasz wolne (w budżetowym G-Wii pomijamy wibracje).</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Dół</th>
+                    <td data-label="Wyprowadzenia"><code>3.3V</code>, <code>GND</code>, <code>L Pot</code>, <code>Analog X Axis</code>, <code>Analog Y Axis</code>, <code>C Stick X Axis</code>, <code>C Stick Y Axis</code>, <code>GND (×3)</code>, <code>R Pot</code></td>
+                    <td data-label="Uwagi">Śledź dokładnie <code>L Pot</code> i <code>R Pot</code> — nie zostawiaj ich wiszących w powietrzu!</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Lewa</th>
+                    <td data-label="Wyprowadzenia"><code>D-Pad Left</code>, <code>D-Pad Up</code>, <code>GND</code>, <code>D-Pad Right</code>, <code>3.3V</code>, <code>D-Pad Down</code>, <code>Start</code>, <code>3.3V</code></td>
+                    <td data-label="Uwagi">Przyciski D-Pada i <code>Start</code> działają przez zwarcie linii sygnału do <code>GND</code>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout callout-danger">
+              <strong>Pułapka wiszących pinów L Pot / R Pot po zastąpieniu suwaków przełącznikami tact!</strong>
+              W obudowie <code>G-Wii Rev 2</code> spusty <code>L</code> i <code>R</code> wykorzystują same przełączniki chwilowe na uchwycie <code>tactmount_G-Wii.STL</code> zamiast pełnych suwaków potencjometrycznych. Jeśli usuniesz potencjometry i zostawisz piny <code>L Pot</code> oraz <code>R Pot</code> niepodłączone (wiszące w powietrzu), układ <code>CNT-DOL</code> może odczytywać fałszywe, losowe wciśnięcia analogowe spustów (<em>phantom trigger presses</em>). Zabezpiecz oba piny przez podciągnięcie do poziomu spoczynkowego (<code>GND</code> przez układ dzielnika / bezpośrednio zgodnie z pozycją zerową suwaka) i sprawdź odczyt w Etapie C testu!
+            </div>
+          </article>
+        </div>
+
+        <div class="diagram-grid">
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Pinout układu CNT-DOL na oryginalnej płytce kontrolera GameCube">
+              <img src="./assets/1stpartygc.png" alt="Szczegółowy schemat wyprowadzeń układu CNT-DOL 0535UP006 D9U67: przyciski, osie analogowe, Data In, 3.3V, GND oraz L Pot i R Pot" width="800" height="500" loading="lazy">
+            </button>
+            <figcaption>Rozkład wszystkich nóżek układu <code>CNT-DOL</code> w oryginalnym padzie GameCube.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="lutowanie-ra1" class="section" aria-labelledby="ra1-heading">
+        <div class="section-head">
+          <h2 id="ra1-heading">5.2 Lutowanie kontrolera do Wii (wewnętrzny punkt RA1)</h2>
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">02</span>
+              <h3>Dlaczego nie używamy TP27–TP30 oraz jak podłączyć 3 przewody do RA1</h3>
+            </div>
+            <p>Diagram <code>gc_main.png</code> pokazuje punkty przy tylnych gniazdach GameCube (<code>TP27–TP30</code>), które w cięciu OMGWTF zostały całkowicie odcięte razem z gniazdami. Zamiast nich korzystamy z wewnętrznej drabinki rezystorowej <code>RA1</code> (obok <code>TP17</code>, <code>TP18</code>, <code>TP23</code> i <code>AVE-RVL</code> na spodzie płyty, widocznej w <code>gc_alt.png</code>).</p>
+            <ol>
+              <li><strong><code>Data (Player 1)</code>:</strong> przylutuj cienki przewód <code>30–34 AWG</code> z pinu <code>Data In</code> płytki <code>CNT-DOL</code> do górnego pinu nr <code>1</code> drabinki <code>RA1</code>. Uwaga na kolejność górnych pinów <code>RA1</code> od lewej do prawej: <code>2</code> (Port 2), <strong><code>1</code> (Port 1)</strong>, <code>3</code> (Port 3), <code>4</code> (Port 4).</li>
+              <li><strong><code>3.3V</code>:</strong> zasilanie logiki kontrolera pobierz z dolnych pinów <code>RA1</code> (albo bezpośrednio ze stabilnej linii <span class="num">3,30 V</span> z <code>MP1584EN #4</code>).</li>
+              <li><strong><code>GND</code>:</strong> połącz masę płytki <code>CNT-DOL</code> z dużym pierścieniem masy obok <code>TP18</code> lub z główną masą płyty.</li>
+              <li><strong>Linia <code>5V</code> przy <code>DA4</code>:</strong> służy wyłącznie do silników wibracji (Rumble) w pełnowymiarowym padzie — w przenośnym G-Wii pozostawiamy ją niepodłączoną, co oszczędza miejsce i baterię.</li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="diagram-grid">
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Wewnętrzne punkty kontrolera GameCube na drabince RA1">
+              <img src="./assets/gc_alt.png" alt="Schemat wewnętrznych punktów lutowniczych kontrolera GameCube na drabince RA1: górne piny 2, 1, 3, 4 (Data), dolne piny 3.3V oraz GND przy TP18" width="800" height="500" loading="lazy">
+            </button>
+            <figcaption>Wewnętrzny punkt dla portu nr 1 (pin <code>1</code> na <code>RA1</code>), <code>3.3V</code> oraz <code>GND</code> — zachowany po cięciu OMGWTF.</figcaption>
+          </figure>
+          <figure class="diagram">
+            <button type="button" class="diagram-trigger" data-title="Tylne punkty kontrolera GC (TP27–TP30) — odcięte w OMGWTF">
+              <img src="./assets/gc_main.png" alt="Schemat tylnych gniazd GameCube i testpadów TP27 do TP30 odcinanych przy cięciu OMGWTF" width="800" height="500" loading="lazy">
+            </button>
+            <figcaption>Referencja tylnych portów (<code>TP27–TP30</code>) — ten obszar odpada przy cięciu OMGWTF, dlatego lutujesz do <code>RA1</code>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="test-na-stole" class="section" aria-labelledby="bench-heading">
+        <div class="section-head">
+          <h2 id="bench-heading">5.3 Obowiązkowy 3-etapowy test na stole (PRZED montażem obudowy)</h2>
+        </div>
+
+        <div class="callout callout-danger">
+          <strong>Nigdy nie zamykaj obudowy bez przejścia wszystkich 3 etapów testu!</strong>
+          Poprawienie zimnego lutu na <code>U10</code>, zamiana pary <code>USB D+/D-</code> albo odwrócenie przewodów na <code>RA1</code> po wklejeniu płyty i baterii do obudowy wymaga żmudnego demontażu. Przetestuj każdy podsystem osobno na otwartym stole w kolejności A → B → C.
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">Etap A</span>
+              <h3>Zasilanie + U10 + tymczasowe Composite AV → start RVLoadera</h3>
+            </div>
+            <p><strong>Dlaczego najpierw Composite, a nie VGA?</strong> Programy ratunkowe i menu systemowe (BootMii, Priiloader oraz fabryczne Menu Wii) <strong>nie obsługują wyjścia VGA</strong> — obraz VGA pojawia się dopiero po uruchomieniu samego <strong>RVLoadera</strong> i gier z patchem VGA. W razie problemów na starcie tylko Composite pokaże ekran diagnostyczny Priiloadera.</p>
+            <ol>
+              <li>Podepnij na stole jedynie pakiet z BMS, wyłącznik <code>RS-101-7C</code>, 5 przetwornic <code>MP1584EN</code>, zrelokowany układ <code>U10</code>, prowizorycznie dociśnięty radiator z pracującym wentylatorem <span class="num">5 V</span> oraz tymczasowy kabel Composite (<code>pin 51</code> / <code>C91</code> + <code>GND</code>) do telewizora (nie zwieraj jeszcze <code>Mode</code> do <code>3.3V</code>).</li>
+              <li>Włącz zasilanie i sprawdź multimetrem stabilność szyn (<code>1.00 V</code>, <code>1.15 V</code>, <code>1.80 V</code>, <code>3.30 V</code>, <code>5.00 V</code>) w trakcie rozruchu.</li>
+              <li>Konsola powinna w ciągu kilku sekund przejść przez Priiloader i uruchomić <strong>RVLoader</strong>. Jeśli widzisz tylko czarny ekran, nie przechodź dalej — sprawdź relokację <code>U10 → U5</code> w sekcji rozwiązywania problemów.</li>
+            </ol>
+          </article>
+
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">Etap B</span>
+              <h3>Ekran AT050TN22 po VGA + pamięć USB z grami</h3>
+            </div>
+            <ol>
+              <li>Wyłącz konsolę, odepnij tymczasowy kabel Composite, połącz pin <code>Mode</code> (<code>8</code>) z <code>3.3V</code> (<code>10</code>) i podłącz ekran <code>AT050TN22 V.1</code> przez linie VGA (<code>R, G, B, H-Sync, V-Sync, GND</code>) oraz pendrive/czytnik microSD do przylutowanego portu USB.</li>
+              <li>Po włączeniu zasilania poczekaj na rozruch RVLoadera — obraz na ekranie 5" powinien być ostry, stabilny i bez zakłóceń.</li>
+              <li>Za pomocą płytki przycisków OSD ustaw proporcje ekranu na <code>4:3</code>, wyreguluj pozycję obrazu i jasność.</li>
+              <li>Uruchom z RVLoadera testową grę z USB (np. tytuł Wii lub GameCube), aby potwierdzić poprawny odczyt pary różnicowej <code>D+ / D-</code> oraz stabilność zasilania pod obciążeniem.</li>
+            </ol>
+          </article>
+
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">Etap C</span>
+              <h3>Audio PAM8403 + Bluetooth (Wiimote) + Kontroler GameCube (CNT-DOL)</h3>
+            </div>
+            <ol>
+              <li><strong>Audio:</strong> podłącz <code>PAM8403</code> z oboma głośnikami <span class="num">28 mm</span>. Posłuchaj, czy w menu i w grze dźwięk jest czysty, czy działa regulacja pokrętłem oraz czy po podniesieniu głośności wzmacniacz nie wyłącza się i nie grzeje (test braku zwarcia BTL do masy).</li>
+              <li><strong>Bluetooth:</strong> włącz konsolę, naciśnij chwilowy przycisk <code>Sync</code> na pinie <code>12</code> modułu <code>WML-C43</code> i sparuj oryginalnego Wiimota — sprawdź płynność kursora i reakcję przycisków.</li>
+              <li><strong>Kontroler GameCube i test L Pot / R Pot:</strong> w narzędziu diagnostycznym / menu kontrolera sprawdź każdy przycisk (<code>A, B, X, Y, Z, L, R, Start</code>, krzyżak <code>D-Pad</code>) oraz pełny zakres obu gałek analogowych. <strong>Zwróć szczególną uwagę na wskaźniki analogowych spustów <code>L</code> i <code>R</code></strong>: po puszczeniu przycisków <code>tact</code> wartość analogowa musi wynosić dokładnie zero. Jeśli spusty same „drgają” lub pozostają częściowo wciśnięte, popraw podciągnięcie wiszących pinów <code>L Pot</code> i <code>R Pot</code> na płytce <code>CNT-DOL</code>.</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="step-complete-bar" aria-label="Oznaczenie postępu etapu">
+        <div>
+          <strong>Status tego etapu</strong>
+          <p>Oznacz etap jako ukończony dopiero wtedy, gdy Etap A, B oraz C na otwartym stole przejdą bez ani jednego błędu.</p>
+        </div>
+        <button id="step-complete-btn" type="button" class="btn btn-primary" data-complete-step="controls" aria-pressed="false">Oznacz etap jako ukończony</button>
+      </section>
+
+      <nav class="page-pager" aria-label="Poprzedni i następny etap">
+        <a class="pager-prev" href="./wideo-audio-usb-bt.html">← 5. Obraz VGA, Audio, USB i BT</a>
+        <a class="pager-next" href="./montaz-obudowy.html">7. Montaż obudowy G-Wii →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    Schematy pochodzą z poradników społeczności <a href="https://bitbuilt.net/forums/index.php?threads/the-definitive-wii-trimming-guide.198/" target="_blank" rel="noopener noreferrer">BitBuilt</a>. Projekt prywatny.
+  </footer>
+
+  <dialog id="nav-drawer" class="nav-drawer" closedby="any" aria-label="Spis treści poradnika">
+    <div class="drawer-header">
+      <span class="drawer-title">Etapy budowy G-Wii</span>
+      <button id="drawer-close" type="button" class="btn" autofocus>Zamknij</button>
+    </div>
+    <div class="drawer-body">
+      <nav aria-label="Etapy budowy (menu mobilne)">
+        <ol class="sidebar-nav">
+          <li><a href="./index.html" data-nav-step="overview">0. Przegląd i sprawdzarka</a></li>
+          <li><a href="./bom.html" data-nav-step="bom">1. Lista zakupów i druk 3D</a></li>
+          <li><a href="./softmod.html" data-nav-step="softmod">2. Softmod i RVLoader</a></li>
+          <li><a href="./przygotowanie-i-ciecie.html" data-nav-step="trim">3. Relokacja U10 i cięcie</a></li>
+          <li><a href="./zasilanie.html" data-nav-step="power">4. Zasilanie: MP1584EN i 2S2P</a></li>
+          <li><a href="./wideo-audio-usb-bt.html" data-nav-step="av-usb-bt">5. Obraz VGA, Audio, USB i BT</a></li>
+          <li><a href="./kontroler-i-testy.html" data-nav-step="controls" aria-current="page">6. Kontroler GC i testy</a></li>
+          <li><a href="./montaz-obudowy.html" data-nav-step="assembly">7. Montaż obudowy G-Wii</a></li>
+          <li><a href="./rozwiazywanie-problemow.html" data-nav-step="troubleshooting">8. Problemy, FAQ i filmy</a></li>
+        </ol>
+      </nav>
+    </div>
+  </dialog>
+
+  <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <span id="lightbox-title" class="lightbox-title">Podgląd schematu</span>
+      <form method="dialog">
+        <button type="submit" class="btn">Zamknij (Esc)</button>
+      </form>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" alt="">
+    </div>
+  </dialog>
+</body>
+</html>
