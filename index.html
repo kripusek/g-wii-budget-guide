@@ -227,7 +227,7 @@
           </div>
           <ol>
             <li>Podłącz sprawne Wii do telewizora, zanim cokolwiek rozkręcisz.</li>
-            <li>Wgraj <strong>Homebrew Channel</strong>, <strong>Priiloader</strong> oraz <strong>RVLoader</strong> (zaznacz patche <strong>No Wi-Fi / No BT</strong>, żeby konsola uruchamiała się bez tych modułów po cięciu).</li>
+            <li>Wgraj <strong>Homebrew Channel</strong>, <strong>Priiloader</strong> oraz <strong>RVLoader</strong> (zaznacz tylko patch <strong>No Wi-Fi</strong> — <strong>NIE zaznaczaj No BT</strong>, żeby po relokacji modułu Bluetooth nadal działały oryginalne Wiimoty).</li>
             <li>Jeśli używasz ekranu <strong>VGA</strong>, zaznacz w instalatorze RVLoadera również <strong>patch VGA</strong>. Jeśli używasz ekranu <strong>AV</strong>, zostaw standardowe wyjście Composite.</li>
             <li>Upewnij się, że gry z pendrive/microSD odpalają się poprawnie od razu po starcie konsoli.</li>
           </ol>
@@ -263,7 +263,7 @@
             <h3>Relokacja U10 i cięcie płyty (OMGWTF Trim)</h3>
           </div>
           <ol>
-            <li>Zdejmij napęd DVD, blachy ekranujące, moduł Wi-Fi i Bluetooth.</li>
+            <li>Zdejmij napęd DVD, blachy ekranujące i moduł Wi-Fi, a mały <strong>moduł Bluetooth (BT)</strong> odłóż na bok do późniejszego przylutowania.</li>
             <li>Przenieś mały 5-nóżkowy układ <strong>U10</strong> na miejsce <code>U5</code> cienkim drucikiem (<code>30–34 AWG</code>) i usuń elementy wokół <code>U5</code> (<code>C1/C2/C6</code>) zgodnie ze schematem poniżej, żeby nie było konfliktu z linią opóźnionego <code>3.3V</code>. <em>(Opcjonalnie: układ zegara <strong>MX</strong> jest odcinany przy OMGWTF — większość gier działa bez niego, wymagają go tylko nieliczne tytuły, np. Animal Crossing).</em></li>
             <li>Wytnij płytę Dremelem z tarczą diamentową wzdłuż linii <strong>OMGWTF trim</strong> (załóż maseczkę przeciwpyłową — pył z laminatu jest szkodliwy).</li>
             <li>Przeszlifuj krawędzie papierem ściernym (400 → 800 → 1200) i <strong>zmierz multimetrem rezystancję do masy (GND)</strong> na każdej linii zasilania — żadna nie może mieć pełnego zwarcia (<span class="num">0–1 Ω</span>). <em>Wskazówka:</em> linie <code>1.0V</code> i <code>1.15V</code> naturalnie mają niską rezystancję (ok. <span class="num">10–40 Ω</span>), więc nie panikuj — szukasz tylko twardego zwarcia blisko <span class="num">0 Ω</span>.</li>
@@ -327,6 +327,7 @@
             <li><strong>Obraz VGA (ekran <span class="num">147,26 zł</span>):</strong> lutujesz cienkimi drucikami <code>R</code>, <code>G</code>, <code>B</code>, <code>H-Sync</code>, <code>V-Sync</code>, <code>GND</code> oraz zwierasz <code>Mode</code> do <code>3.3V</code> na układzie <code>AVE-RVL</code> (pamiętaj o włączeniu patcha VGA w RVLoaderze i zostaw dostęp do przycisków OSD ekranu do ustawienia 4:3/jasności).</li>
             <li><strong>Audio:</strong> punkty <code>Audio L</code>, <code>Audio R</code>, <code>GND</code> prowadzisz <strong>ekranowanym kablem</strong> (ekran do masy z jednej strony) z dala od cewek przetwornic <code>MP1584EN</code> do wejścia <code>PAM8403</code> (zasilonego z <span class="num">5 V</span>), a wyjście do dwóch głośników <span class="num">8 Ω</span>.</li>
             <li><strong>USB (gry):</strong> lutujesz <code>5V</code>, <code>GND</code> oraz <strong>jak najkrótszą, ciasno skręconą parę</strong> <code>D+</code> / <code>D-</code> do czytnika microSD-USB / pendrive'a.</li>
+            <li><strong>Bluetooth (Wiimoty):</strong> oryginalny moduł BT z Wii przyklejasz taśmą Kapton w wolnym miejscu obudowy i lutujesz <strong>4 cienkie przewody</strong> (<code>3.3V</code>, <code>GND</code>, <code>BT D+</code>, <code>BT D-</code> + opcjonalnie przycisk <code>Sync</code>) według schematu z BitBuilt.</li>
           </ul>
           <div class="diagram-grid">
             <figure class="diagram">
