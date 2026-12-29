@@ -187,7 +187,7 @@
       url: "./kontroler-i-testy.html#pad-gamecube",
       title: "6.1 Anatomia pada GC (DOL-003), OEM vs klon/Bigben i pinout CNT-DOL",
       desc: "Budowa wnętrza (płytka główna, tasiemka C-Stick, stickboxy ALPS, gumki, L/R Pot), porównanie OEM vs glop-top i zachowanie Y1.",
-      keywords: "anatomia pada gc pad gamecube kontroler dol-003 cnt-dol 1stpartygc bigben klon glop-top matryca skanowana wspolna masa rezonator y1 alps stickbox potencjometr wiper tact dual-tact l pot r pot c-stick d-pad analog galka gałka gałce galki grzybki"
+      keywords: "anatomia pada gc pad gamecube kontroler dol-003 cnt-dol 1stpartygc bigben klon glop-top matryca skanowana wspolna masa rezonator y1 alps stickbox potencjometr wiper tact dual-tact l pot r pot c-stick d-pad analog galka gałka gałce galki galek galke gałek gałkę grzybki"
     },
     {
       page: "6. Kontroler i testy",
@@ -215,7 +215,7 @@
       url: "./montaz-obudowy.html#montaz-przodu",
       title: "7.2 Montaż przedniej połówki (ekran, przyciski, analogi nad 18650)",
       desc: "Mocowanie abxymount, dpadmount, joystickmount, przycięcie pinów lewego ALPS nad 18650 + Kapton i 4× lcdholder.",
-      keywords: "montaz przodu obudowa top_g-wii_rev2 abxymount dpadmount joystickmount lcdholder alps piny 18650 stickbox kapton galka gałka gałce galki analog"
+      keywords: "montaz przodu obudowa top_g-wii_rev2 abxymount dpadmount joystickmount lcdholder alps piny 18650 stickbox kapton galka gałka gałce galki galek galke gałek gałkę analog"
     },
     {
       page: "7. Montaż obudowy",
