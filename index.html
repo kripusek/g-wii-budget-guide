@@ -15,7 +15,7 @@
     <div class="header-inner">
       <div class="brand">
         <span class="brand-title">G-Wii Budget Guide</span>
-        <span class="brand-sub">Przenośne Nintendo Wii po taniości (obudowa G-Wii Rev 1)</span>
+        <span class="brand-sub">Przenośne Nintendo Wii po taniości (obudowa G-Wii Rev 2)</span>
       </div>
       <nav class="top-nav" aria-label="Nawigacja po sekcjach">
         <a href="#sprawdz-wii">Sprawdź kod seryjny</a>
@@ -57,7 +57,7 @@
         <h2 id="serial-heading">0. Sprawdź numer seryjny Wii (4-warstwowa vs 6-warstwowa)</h2>
       </div>
       <div class="serial-card">
-        <p>Wpisz numer seryjny z białej naklejki pod konsolą (np. <code>LEF116868105</code> lub <code>LEH284000001</code>), żeby oszacować rewizję płyty przed zakupem lub rozkręceniem. Do cięcia na G-Wii szukaj płyt <strong>4-warstwowych</strong>.</p>
+        <p>Wpisz numer seryjny z białej naklejki pod konsolą (np. <code>LEF116868105</code> lub <code>LEH284000001</code>; ostatnia, 9. cyfra jest kontrolna — wystarczy pierwszych 8 cyfr), żeby oszacować rewizję płyty przed zakupem. Do cięcia na G-Wii szukaj płyt <strong>4-warstwowych</strong> — w praktyce czarne, czerwone i niebieskie <code>RVL-001</code> z fabryczną obudową niemal zawsze są 4-warstwowe.</p>
         <div class="serial-form">
           <div class="serial-field">
             <label for="serial-input">Numer seryjny z naklejki:</label>
@@ -66,7 +66,7 @@
           <button id="serial-check-btn" type="button" class="btn btn-primary">Sprawdź płytę</button>
         </div>
         <div id="serial-result" class="serial-result" aria-live="polite" hidden></div>
-        <p class="serial-hint">Przykłady: <button type="button" class="link-btn" data-serial-sample="LEF116868105">LEF116868105</button> · <button type="button" class="link-btn" data-serial-sample="LEH284000001">LEH284000001</button> · <button type="button" class="link-btn" data-serial-sample="KEH100000001">KEH100000001 (RVL-101)</button></p>
+        <p class="serial-hint">Przykłady: <button type="button" class="link-btn" data-serial-sample="LEF116868105">LEF116868105 (6-warstwowa)</button> · <button type="button" class="link-btn" data-serial-sample="LEH284000001">LEH284000001 (4-warstwowa)</button> · <button type="button" class="link-btn" data-serial-sample="KEH100000001">KEH100000001 (RVL-101)</button></p>
       </div>
     </section>
 
@@ -182,7 +182,7 @@
             </tr>
             <tr data-price="0">
               <td class="check-cell"><input type="checkbox" data-item-id="shell" data-default-owned checked aria-label="Mam pliki obudowy G-Wii"></td>
-              <th>Obudowa 3D <code>G-Wii.zip</code> (Rev 1) <span class="tag tag-ok">Darmowe STL</span></th>
+              <th scope="row">Obudowa 3D <code>G-Wii Rev 2</code> <span class="tag tag-ok">W druku</span></th>
               <td data-label="Cena"><span class="num">0,00 zł</span></td>
               <td data-label="Sklep"><a href="https://bitbuilt.net/forums/threads/g-wii-cad-files.2319/" target="_blank" rel="noopener noreferrer">BitBuilt — G-Wii CAD files</a></td>
               <td data-label="Uwagi">Drukuj w <strong>PETG</strong> lub <strong>ABS/ASA</strong> (PLA mięknie od ciepła Wii).</td>
@@ -203,7 +203,7 @@
             <span class="step-num">00</span>
             <h3>Rozpoznanie płyty (4-warstwowa) i wydruk G-Wii</h3>
           </div>
-          <p>Do cięcia szukaj płyty <strong>4-warstwowej</strong>: <code>RVL-CPU-40</code>, <code>RVL-CPU-50</code>, <code>RVL-CPU-60</code> (późne białe/czarne/czerwone RVL-001) albo dowolnego <code>RVL-101</code> (bez portów GameCube — wszystkie są 4-warstwowe). Pobierz <code>G-Wii.zip</code> z wątku BitBuilt i wydrukuj obudowę z PETG/ABS.</p>
+          <p>Do cięcia szukaj płyty <strong>4-warstwowej</strong>: <code>RVL-CPU-40</code>, <code>RVL-CPU-50</code>, <code>RVL-CPU-60</code> (późne białe/czarne/czerwone RVL-001) albo dowolnego <code>RVL-101</code> (mimo braku gniazd w obudowie, pady lutownicze kontrolera GC nadal są na płycie). Pobierz pliki <code>Rev 2</code> z wątku BitBuilt i wydrukuj obudowę z PETG/ABS.</p>
           <div class="diagram-grid">
             <figure class="diagram">
               <button type="button" class="diagram-trigger" data-title="Render obudowy G-Wii (przód)">
@@ -240,7 +240,7 @@
           </div>
           <div class="callout">
             <strong>Uwaga bezpieczeństwa:</strong>
-            Zawsze ustaw napięcie multimetrem <strong>PRZED</strong> przylutowaniem przetwornicy do płyty Wii! Podanie powyżej <span class="num">1,2 V</span> na linię <span class="num">1,00 V</span> lub <span class="num">1,15 V</span> może natychmiast spalić GPU/CPU.
+            Zawsze ustaw napięcie multimetrem <strong>PRZED</strong> przylutowaniem przetwornicy do płyty Wii! Podanie powyżej <span class="num">1,2 V</span> na linię <span class="num">1,00 V</span> lub <span class="num">1,15 V</span> może natychmiast spalić GPU/CPU. Linie <code>1.0V</code> i <code>1.15V</code> pobierają ok. <span class="num">1,5–2,0 A</span> — bezpieczniejszą alternatywą są <code>PTH08080WAH</code> lub <code>RVL-PMS</code>; jeśli zostajesz przy <code>MP1584EN</code>, po kalibracji najlepiej wylutować potencjometr i wlutować stały rezystor o zmierzonej wartości (zamiast polegać tylko na kleju).
           </div>
           <ol>
             <li>Podłącz każdą z 5 przetwornic <code>MP1584EN</code> do pakietu 2S (<span class="num">7,4–8,4 V</span>) i ustaw potencjometrem na wyjściu:
@@ -264,7 +264,7 @@
           </div>
           <ol>
             <li>Zdejmij napęd DVD, blachy ekranujące, moduł Wi-Fi i Bluetooth.</li>
-            <li>Przenieś mały 5-nóżkowy układ <strong>U10</strong> zgodnie ze schematem poniżej (bez niego Wii nie wstanie po odcięciu narożnika).</li>
+            <li>Przenieś mały 5-nóżkowy układ <strong>U10</strong> na miejsce <code>U5</code> cienkim drucikiem (<code>30–34 AWG</code>) i usuń elementy wokół <code>U5</code> (<code>C1/C2/C6</code>) zgodnie ze schematem poniżej, żeby nie było konfliktu z linią opóźnionego <code>3.3V</code>. <em>(Opcjonalnie: układ zegara <strong>MX</strong> jest odcinany przy OMGWTF — większość gier działa bez niego, wymagają go tylko nieliczne tytuły, np. Animal Crossing).</em></li>
             <li>Wytnij płytę Dremelem z tarczą diamentową wzdłuż linii <strong>OMGWTF trim</strong> (załóż maseczkę przeciwpyłową — pył z laminatu jest szkodliwy).</li>
             <li>Przeszlifuj krawędzie papierem ściernym (400 → 800 → 1200) i <strong>zmierz multimetrem rezystancję do masy (GND)</strong> na każdej linii zasilania — żadna nie może mieć pełnego zwarcia (<span class="num">0–1 Ω</span>). <em>Wskazówka:</em> linie <code>1.0V</code> i <code>1.15V</code> naturalnie mają niską rezystancję (ok. <span class="num">10–40 Ω</span>), więc nie panikuj — szukasz tylko twardego zwarcia blisko <span class="num">0 Ω</span>.</li>
           </ol>
@@ -296,9 +296,9 @@
             <h3>Lutowanie zasilania, pakietu 4× 18650 (2S2P) i BMS</h3>
           </div>
           <ol>
-            <li>Połącz <code>4× 18650</code> w pakiet <strong>2S2P</strong>: najpierw złącz ogniwa parami <strong>równolegle</strong> (plus do plusa, minus do minusa = 2 pakiety po <span class="num">3,7 V</span>), a potem obie pary <strong>szeregowo</strong> do <strong>BMS 2S 20A</strong> (<code>B-</code>, <code>BM</code> środek między parami, <code>B+</code>). <em>Ważne:</em> przed połączeniem równoległym wyrównaj napięcie ogniw (różnica max <span class="num">0,05 V</span>).</li>
-            <li>Wyjście z BMS (<code>P+</code> / <code>P-</code>) poprowadź przez główny wyłącznik zasilania do wejść wszystkich 5 przetwornic <code>MP1584EN</code> oraz do zasilania sterownika ekranu.</li>
-            <li>Moduł ładowania <strong>2S USB-C</strong> podłącz równolegle do <code>P+</code> / <code>P-</code> BMS-a.</li>
+            <li>Połącz <code>4× 18650</code> w pakiet <strong>2S2P</strong>: najpierw złącz ogniwa parami <strong>równolegle</strong> (plus do plusa, minus do minusa = 2 pakiety po <span class="num">3,7 V</span>), a potem obie pary <strong>szeregowo</strong> do <strong>BMS 2S 20A</strong> w kolejności <code>B-</code> → <code>BM</code> → <code>B+</code>. <em>Ważne:</em> przed złożeniem wyrównaj napięcie wszystkich ogniw (różnica max <span class="num">0,05 V</span>). W tanich koszykach sprężynki mają spory opór przy <span class="num">2–3 A</span>, więc lepiej użyć wyjętych blaszek z przylutowanymi grubymi przewodami i nie wyjmować ogniw pod napięciem.</li>
+            <li>Wyjście z BMS (<code>P+</code> / <code>P-</code>) poprowadź przez główny wyłącznik zasilania do wejść wszystkich 5 przetwornic <code>MP1584EN</code>. <strong>Ekran 5":</strong> przed podpięciem sprawdź w specyfikacji płytki sterownika, czy działa stabilnie przy spadku napięcia baterii do <span class="num">7 V</span>, czy wymaga przeróbki na <code>5V</code> (obejścia stabilizatora na płytce).</li>
+            <li>Moduł ładowania <strong>2S USB-C</strong> podłącz równolegle do <code>P+</code> / <code>P-</code> BMS-a. <strong>Uwaga:</strong> tanie ładowarki 2S nie mają funkcji <em>Power Path</em> — ładuj konsolę wyłącznie przy wyłączonym głównym przełączniku.</li>
             <li>Grubszym przewodem przylutuj wyjścia <code>1.00 V</code>, <code>1.15 V</code>, <code>1.80 V</code>, <code>3.30 V</code> i <code>GND</code> w punkty pokazane na schemacie BitBuilt.</li>
           </ol>
           <div class="diagram-grid">
@@ -324,9 +324,9 @@
           </div>
           <ul>
             <li><strong>Obraz AV (ekran <span class="num">81,20 zł</span>):</strong> lutujesz tylko sygnał Composite (żółty) + <code>GND</code> z okolic złącza AV / kondensatorów.</li>
-            <li><strong>Obraz VGA (ekran <span class="num">151,79 zł</span>):</strong> lutujesz cienkimi drucikami <code>R</code>, <code>G</code>, <code>B</code>, <code>H-Sync</code>, <code>V-Sync</code>, <code>GND</code> oraz zwierasz <code>Mode</code> do <code>3.3V</code> na układzie <code>AVE-RVL</code>.</li>
-            <li><strong>Audio:</strong> punkty <code>Audio L</code>, <code>Audio R</code>, <code>GND</code> prowadzisz z dala od przetwornic do wejścia <code>PAM8403</code> (zasilonego z <span class="num">5 V</span>), a wyjście do dwóch głośników <span class="num">8 Ω</span>.</li>
-            <li><strong>USB (gry):</strong> lutujesz <code>5V</code>, <code>GND</code> oraz skręconą parę <code>D+</code> / <code>D-</code> do czytnika microSD-USB.</li>
+            <li><strong>Obraz VGA (ekran <span class="num">147,26 zł</span>):</strong> lutujesz cienkimi drucikami <code>R</code>, <code>G</code>, <code>B</code>, <code>H-Sync</code>, <code>V-Sync</code>, <code>GND</code> oraz zwierasz <code>Mode</code> do <code>3.3V</code> na układzie <code>AVE-RVL</code> (pamiętaj o włączeniu patcha VGA w RVLoaderze i zostaw dostęp do przycisków OSD ekranu do ustawienia 4:3/jasności).</li>
+            <li><strong>Audio:</strong> punkty <code>Audio L</code>, <code>Audio R</code>, <code>GND</code> prowadzisz <strong>ekranowanym kablem</strong> (ekran do masy z jednej strony) z dala od cewek przetwornic <code>MP1584EN</code> do wejścia <code>PAM8403</code> (zasilonego z <span class="num">5 V</span>), a wyjście do dwóch głośników <span class="num">8 Ω</span>.</li>
+            <li><strong>USB (gry):</strong> lutujesz <code>5V</code>, <code>GND</code> oraz <strong>jak najkrótszą, ciasno skręconą parę</strong> <code>D+</code> / <code>D-</code> do czytnika microSD-USB / pendrive'a.</li>
           </ul>
           <div class="diagram-grid">
             <figure class="diagram">
@@ -362,9 +362,9 @@
             <h3>Kontroler GameCube, chłodzenie i złożenie obudowy</h3>
           </div>
           <ol>
-            <li>Rozbierz kupiony pad GameCube, wytnij główną część PCB (zachowując układ scalony i analogi) i podłącz do portu #1 na płycie Wii tylko <strong>3 przewodami</strong>: <code>3.3V</code>, <code>GND</code> oraz <code>Data (P1)</code>.</li>
+            <li>Rozbierz kupiony pad GameCube, wytnij główną część PCB i podłącz do portu #1 na płycie Wii tylko <strong>3 przewodami</strong>: <code>3.3V</code>, <code>GND</code> oraz <code>Data (P1)</code>. <em>Uwaga:</em> najtańsze zamienniki mają często płytkę z „czarną kroplą” zamiast układu scalonego i nie pasują do schematów cięcia oryginalnego pada GC (najłatwiejszą alternatywą bez cięcia pada jest płytka <code>GC+ 2.0</code>).</li>
             <li>Switche (np. z klawiatury lub mikroprzełączniki) możesz wykorzystać np. jako spusty <code>L/R</code> lub przycisk <code>Start</code>, lutując je równolegle do ścieżek na płytce pada.</li>
-            <li>Przytnij oryginalny radiator z Wii, nałóż pastę termoprzewodzącą na CPU/GPU i zamontuj wentylator z Wii na linii <span class="num">5 V</span>.</li>
+            <li>Przytnij oryginalny radiator z Wii i zamontuj wentylator z Wii na linii <span class="num">5 V</span>. <strong>Ważne:</strong> układy CPU (Broadway) i GPU (Hollywood) mają różną wysokość — na niższym układzie zostaw oryginalny gruby <strong>termopad</strong> (lub daj nowy <span class="num">1,0–1,5 mm</span>), a pastę daj na wyższy, inaczej jeden z układów nie będzie dotykał radiatora.</li>
             <li>Przetestuj wszystko na stole, zaizoluj połączenia i skręć obudowę G-Wii śrubkami M2 z rozebranego Wii.</li>
           </ol>
           <div class="diagram-grid">

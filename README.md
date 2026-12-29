@@ -1,6 +1,6 @@
 # G-Wii Budget Guide (Przenośne Nintendo Wii po taniości)
 
-Prywatny projekt z listą najtańszych części (Amazon.pl / AliExpress / OLX) oraz instrukcją krok po kroku ze schematami z forum BitBuilt do budowy przenośnego Nintendo Wii w obudowie **G-Wii Rev 1**.
+Prywatny projekt z listą najtańszych części (Amazon.pl / AliExpress / Botland / OLX) oraz instrukcją krok po kroku ze schematami z forum BitBuilt do budowy przenośnego Nintendo Wii w obudowie **G-Wii Rev 2**.
 
 ## Jak otworzyć poradnik
 Otwórz plik `index.html` bezpośrednio w dowolnej przeglądarce (wszystkie schematy są zapisane lokalnie w folderze `assets/`, więc strona działa też całkowicie offline).
