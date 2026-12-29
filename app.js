@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = "gwii-budget-owned-v3";
+  const STORAGE_KEY = "gwii-budget-owned-v4";
   const VARIANT_KEY = "gwii-budget-screen-v1";
 
   const checkboxes = Array.from(document.querySelectorAll("[data-item-id]"));
