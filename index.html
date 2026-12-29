@@ -174,6 +174,13 @@
               <td data-label="Uwagi">4 równe ogniwa do układu <code>2S2P</code> (14 zł za 4 szt. lub 28 zł za 8 szt. + wysyłka OLX).</td>
             </tr>
             <tr data-price="0">
+              <td class="check-cell"><input type="checkbox" data-item-id="ties" data-default-owned checked aria-label="Mam trytytki"></td>
+              <th scope="row">100× Mini opaski kablowe <span class="num">80×2,5 mm</span> <span class="tag tag-ok">Zamówione</span></th>
+              <td data-label="Cena"><span class="num">0,00 zł</span></td>
+              <td data-label="Sklep"><a href="https://www.amazon.pl/dp/B08SNN7MFZ" target="_blank" rel="noopener noreferrer">Amazon.pl (2,13 zł z kart)</a></td>
+              <td data-label="Uwagi">Do spięcia przewodów w środku obudowy.</td>
+            </tr>
+            <tr data-price="0">
               <td class="check-cell"><input type="checkbox" data-item-id="wires" data-default-owned checked aria-label="Mam przewody i switche"></td>
               <th>Kable i switche + śrubki/chłodzenie z Wii <span class="tag tag-ok">Masz</span></th>
               <td data-label="Cena"><span class="num">0,00 zł</span></td>
@@ -252,7 +259,8 @@
                 <li>Przetwornica #5: <code>5.00 V</code> (wentylator, USB, wzmacniacz <code>PAM8403</code>)</li>
               </ul>
             </li>
-            <li>Zablokuj potencjometry kropelką kleju na gorąco lub lakieru do paznokci, żeby nie przekręciły się przy montażu.</li>
+            <li>Zablokuj potencjometry kropelką kleju na gorąco lub lakieru do paznokci (a najbezpieczniej: zmierz ustawioną rezystancję potencjometru, wylutuj go i wlutuj stały rezystor według wzoru <code>Vout = 0.8V × (1 + R1/R2)</code>).</li>
+            <li>Przetestuj każdą przetwornicę pod małym obciążeniem (np. wentylator / rezystor <span class="num">10 Ω</span>), żeby upewnić się, że napięcie nie pływa. Dołożenie kondensatora low-ESR <span class="num">100–470 µF</span> na wyjściu <code>1.0V</code>/<code>1.15V</code>/<code>3.3V</code> dodatkowo stabilizuje RVLoadera.</li>
             <li>Ustaw przetwornice <code>1.00 V</code> i <code>1.15 V</code> w obudowie tak, by owiewał je wentylator (najlepiej z małymi radiatorkami z odzysku).</li>
           </ol>
         </article>
@@ -297,7 +305,7 @@
           </div>
           <ol>
             <li>Połącz <code>4× 18650</code> w pakiet <strong>2S2P</strong>: najpierw złącz ogniwa parami <strong>równolegle</strong> (plus do plusa, minus do minusa = 2 pakiety po <span class="num">3,7 V</span>), a potem obie pary <strong>szeregowo</strong> do <strong>BMS 2S 20A</strong> w kolejności <code>B-</code> → <code>BM</code> → <code>B+</code>. <em>Ważne:</em> przed złożeniem wyrównaj napięcie wszystkich ogniw (różnica max <span class="num">0,05 V</span>). W tanich koszykach sprężynki mają spory opór przy <span class="num">2–3 A</span>, więc lepiej użyć wyjętych blaszek z przylutowanymi grubymi przewodami i nie wyjmować ogniw pod napięciem.</li>
-            <li>Wyjście z BMS (<code>P+</code> / <code>P-</code>) poprowadź przez główny wyłącznik zasilania do wejść wszystkich 5 przetwornic <code>MP1584EN</code>. <strong>Ekran 5":</strong> przed podpięciem sprawdź w specyfikacji płytki sterownika, czy działa stabilnie przy spadku napięcia baterii do <span class="num">7 V</span>, czy wymaga przeróbki na <code>5V</code> (obejścia stabilizatora na płytce).</li>
+            <li>Wyjście z BMS (<code>P+</code> / <code>P-</code>) poprowadź przez główny wyłącznik zasilania do wejść wszystkich 5 przetwornic <code>MP1584EN</code>. <strong>Wybudzenie BMS:</strong> wiele płytek <code>BMS 2S 20A</code> daje <span class="num">0 V</span> na wyjściu po złożeniu, dopóki nie podepniesz ładowarki <code>2S USB-C</code> na 1–2 sekundy. <strong>Ekran 5" AT050TN22:</strong> przetestuj sam ekran na baterii (<span class="num">8,4 V</span> i po rozładowaniu ok. <span class="num">6,8 V</span>) — jeśli gaśnie przy niższym napięciu, zasil go z <code>5V</code> (z pominięciem jego stabilizatora wejściowego).</li>
             <li>Moduł ładowania <strong>2S USB-C</strong> podłącz równolegle do <code>P+</code> / <code>P-</code> BMS-a. <strong>Uwaga:</strong> tanie ładowarki 2S nie mają funkcji <em>Power Path</em> — ładuj konsolę wyłącznie przy wyłączonym głównym przełączniku.</li>
             <li>Grubszym przewodem przylutuj wyjścia <code>1.00 V</code>, <code>1.15 V</code>, <code>1.80 V</code>, <code>3.30 V</code> i <code>GND</code> w punkty pokazane na schemacie BitBuilt.</li>
           </ol>
@@ -325,9 +333,9 @@
           <ul>
             <li><strong>Obraz AV (ekran <span class="num">81,20 zł</span>):</strong> lutujesz tylko sygnał Composite (żółty) + <code>GND</code> z okolic złącza AV / kondensatorów.</li>
             <li><strong>Obraz VGA (ekran <span class="num">147,26 zł</span>):</strong> lutujesz cienkimi drucikami <code>R</code>, <code>G</code>, <code>B</code>, <code>H-Sync</code>, <code>V-Sync</code>, <code>GND</code> oraz zwierasz <code>Mode</code> do <code>3.3V</code> na układzie <code>AVE-RVL</code> (pamiętaj o włączeniu patcha VGA w RVLoaderze i zostaw dostęp do przycisków OSD ekranu do ustawienia 4:3/jasności).</li>
-            <li><strong>Audio:</strong> punkty <code>Audio L</code>, <code>Audio R</code>, <code>GND</code> prowadzisz <strong>ekranowanym kablem</strong> (ekran do masy z jednej strony) z dala od cewek przetwornic <code>MP1584EN</code> do wejścia <code>PAM8403</code> (zasilonego z <span class="num">5 V</span>), a wyjście do dwóch głośników <span class="num">8 Ω</span>.</li>
+            <li><strong>Audio:</strong> punkty <code>Audio L</code>, <code>Audio R</code>, <code>GND</code> prowadzisz <strong>ekranowanym kablem</strong> (ekran do masy z jednej strony) z dala od cewek przetwornic <code>MP1584EN</code> do wejścia <code>PAM8403</code> (zasilonego z <span class="num">5 V</span>), a wyjście do dwóch głośników <span class="num">8 Ω</span>. <strong>Ważne:</strong> <code>PAM8403</code> ma wyjścia mostkowe (BTL) — <strong>NIGDY nie łącz minusa (<code>-</code>) głośnika z masą <code>GND</code></strong>!</li>
             <li><strong>USB (gry):</strong> lutujesz <code>5V</code>, <code>GND</code> oraz <strong>jak najkrótszą, ciasno skręconą parę</strong> <code>D+</code> / <code>D-</code> do czytnika microSD-USB / pendrive'a.</li>
-            <li><strong>Bluetooth (Wiimoty):</strong> oryginalny moduł BT z Wii przyklejasz taśmą Kapton w wolnym miejscu obudowy i lutujesz <strong>4 cienkie przewody</strong> (<code>3.3V</code>, <code>GND</code>, <code>BT D+</code>, <code>BT D-</code> + opcjonalnie przycisk <code>Sync</code>) według schematu z BitBuilt.</li>
+            <li><strong>Bluetooth (Wiimoty):</strong> oryginalny moduł BT z Wii przyklejasz cienką taśmą dwustronną z dala od ekranu i lutujesz drutem <code>30–34 AWG</code> (<code>BT D+</code>/<code>D-</code> skręcone w parę): piny <code>1, 8, 9, 16 → GND</code>, <code>7 → 3.3V</code>, <code>6, 13 → Sense 3.3V</code>, <code>10 → Data 1</code>, <code>11 → Data 2</code>, <code>12 → Sync</code>.</li>
           </ul>
           <div class="diagram-grid">
             <figure class="diagram">
@@ -354,19 +362,48 @@
               </button>
               <figcaption>Lutowanie danych USB (<code>D+</code> / <code>D-</code>).</figcaption>
             </figure>
+            <figure class="diagram">
+              <button type="button" class="diagram-trigger" data-title="Pinout modułu Bluetooth (BT)">
+                <img src="assets/bluetooth_module.png" alt="Pinout modułu Bluetooth Nintendo Wii i złącza na płycie" width="800" height="500" loading="lazy">
+              </button>
+              <figcaption>Pinout modułu Bluetooth (<code>3.3V</code>, <code>GND</code>, <code>Data 1/2</code>, <code>Sync</code>).</figcaption>
+            </figure>
+            <figure class="diagram">
+              <button type="button" class="diagram-trigger" data-title="Punkty Bluetooth przy GPU na płycie Wii">
+                <img src="assets/bluetooth_GPU.png" alt="Punkty lutownicze Bluetooth Data 1 i Data 2 przy układzie GPU" width="800" height="500" loading="lazy">
+              </button>
+              <figcaption>Punkty lutownicze BT przy GPU (skrobanie maski pod <code>Data 1/2</code>).</figcaption>
+            </figure>
           </div>
         </article>
 
         <article class="step-card">
           <div class="step-header">
-            <span class="step-num">06</span>
-            <h3>Kontroler GameCube, chłodzenie i złożenie obudowy</h3>
+            <span class="step-num">05b</span>
+            <h3>Obowiązkowe testy na stole (3 etapy PRZED włożeniem do obudowy!)</h3>
           </div>
           <ol>
-            <li>Rozbierz kupiony pad GameCube, wytnij główną część PCB i podłącz do portu #1 na płycie Wii tylko <strong>3 przewodami</strong>: <code>3.3V</code>, <code>GND</code> oraz <code>Data (P1)</code>. <em>Uwaga:</em> najtańsze zamienniki mają często płytkę z „czarną kroplą” zamiast układu scalonego i nie pasują do schematów cięcia oryginalnego pada GC (najłatwiejszą alternatywą bez cięcia pada jest płytka <code>GC+ 2.0</code>).</li>
-            <li>Switche (np. z klawiatury lub mikroprzełączniki) możesz wykorzystać np. jako spusty <code>L/R</code> lub przycisk <code>Start</code>, lutując je równolegle do ścieżek na płytce pada.</li>
-            <li>Przytnij oryginalny radiator z Wii i zamontuj wentylator z Wii na linii <span class="num">5 V</span>. <strong>Ważne:</strong> układy CPU (Broadway) i GPU (Hollywood) mają różną wysokość — na niższym układzie zostaw oryginalny gruby <strong>termopad</strong> (lub daj nowy <span class="num">1,0–1,5 mm</span>), a pastę daj na wyższy, inaczej jeden z układów nie będzie dotykał radiatora.</li>
-            <li>Przetestuj wszystko na stole, zaizoluj połączenia i skręć obudowę G-Wii śrubkami M2 z rozebranego Wii.</li>
+            <li><strong>Etap A (Zasilanie + U10 + AV):</strong> podłącz tylko przetwornice, <code>U10</code>, prowizoryczny radiator/wentylator i tymczasowo zwykły kabel AV (Composite) → upewnij się, że płyta startuje do <strong>RVLoadera</strong>.</li>
+            <li><strong>Etap B (VGA + USB):</strong> podepnij <code>AT050TN22</code> po <strong>VGA</strong> oraz <code>USB D+/D-</code> → sprawdź, czy obraz jest ostry i czy odpala gry z pendrive'a/SD.</li>
+            <li><strong>Etap C (Audio + BT + Pad GC):</strong> sprawdź dźwięk z <code>PAM8403</code>, synchronizację Wiimota przez <strong>BT</strong> i przyciski pada GameCube na stole — dopiero gdy wszystko działa, składaj obudowę.</li>
+          </ol>
+        </article>
+
+        <article class="step-card">
+          <div class="step-header">
+            <span class="step-num">06</span>
+            <h3>Kontroler GameCube, chłodzenie i kolejność montażu w G-Wii Rev 2</h3>
+          </div>
+          <ol>
+            <li>Rozbierz kupiony pad GameCube, wytnij główną część PCB (zachowaj układ scalony i kwarc/zegar na płytce!) i podłącz do portu #1 na płycie Wii tylko <strong>3 przewodami</strong>: <code>3.3V</code>, <code>GND</code> oraz <code>Data (P1)</code>. <em>Uwaga:</em> najtańsze zamienniki mają często płytkę z „czarną kroplą” zamiast układu scalonego i nie pasują do schematów cięcia oryginalnego pada GC (wtedy albo używasz samej gumki + styków z padów, albo płytki <code>GC+ 2.0</code>).</li>
+            <li><strong>Kolejność montażu w obudowie <code>G-Wii Rev 2</code> (po modyfikacjach dremelem):</strong>
+              <ul>
+                <li><strong>Otwory na start:</strong> wywierć otworki <span class="num">1,5–2 mm</span> pod głośniki <span class="num">28 mm</span>, wytnij prostokąt <span class="num">19×13 mm</span> pod wyłącznik <code>RS-101-7C</code> (z dala od środka <code>X=49..167</code>, gdzie siedzi ekran!), a potencjometr <code>PAM8403</code> zamocuj w gotowym otworze <span class="num">7,24 mm</span> na górnej ściance tylnej połówki. Jeśli wklejasz gniazdo USB-A, poszerz otwór <code>9,73×4 mm</code>.</li>
+                <li><strong>Przód (<code>top</code>):</strong> włóż przyciski, gumki, <code>abxymount</code>, <code>dpadmount</code>, <code>joystickmount</code> oraz ekran <code>AT050TN22</code> (<span class="num">118×89 mm</span> pasuje idealnie) na 4 klipsach <code>lcdholder</code> + taśma Kapton na plecach ekranu. <strong>KRYTYCZNE:</strong> nad lewym ogniwem <code>18650</code> zostaje mało miejsca pod lewym analogiem — obetnij nóżki stickboxa <strong>na płasko</strong> i zaklej spód <strong>taśmą Kapton</strong>!</li>
+                <li><strong>Tył (<code>bottom</code>):</strong> wklej metalowe blaszki ze sprężynkami w rynienki baterii (<span class="num">18,5×67,9 mm</span>), zamontuj wentylator <code>5V</code>, płytę Wii z <strong>termopadem <span class="num">1,0–1,5 mm</span> na niższym układzie (CPU/GPU mają różną wysokość!)</strong>, przetwornice <code>MP1584EN</code> w strumieniu powietrza wentylatora, głośniki, <code>PAM8403</code> i spusty L/R/Z.</li>
+              </ul>
+            </li>
+            <li>Ułóż przewody taśmą Kapton z dala od słupków śrubek M2, zamknij obudowę i skręć.</li>
           </ol>
           <div class="diagram-grid">
             <figure class="diagram">
@@ -380,6 +417,12 @@
                 <img src="assets/gc_alt.png" alt="Alternatywne punkty lutownicze kontrolera GameCube na płycie Wii" width="800" height="500" loading="lazy">
               </button>
               <figcaption>Alternatywne punkty kontrolera GameCube.</figcaption>
+            </figure>
+            <figure class="diagram">
+              <button type="button" class="diagram-trigger" data-title="Pinout oryginalnej płytki pada GameCube">
+                <img src="assets/1stpartygc.png" alt="Pinout oryginalnej płytki kontrolera GameCube do cięcia i lutowania" width="800" height="500" loading="lazy">
+              </button>
+              <figcaption>Pinout oryginalnej płytki pada GameCube (przyciski, analogi, Data/3.3V).</figcaption>
             </figure>
           </div>
         </article>
