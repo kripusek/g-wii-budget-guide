@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760" role="img" aria-labelledby="title-stl-map desc-stl-map">
+  <title id="title-stl-map">Mapa montażowa 11 części STL G-Wii Rev 2 oraz dwa krytyczne przekroje mechaniczne</title>
+  <desc id="desc-stl-map">Rozmieszczenie wszystkich 11 plików STL w połówce przedniej top_G-Wii_rev2 i tylnej bottom_G-Wii_rev2, strefa zakazu cięcia X=49..167 dla wyłącznika RS-101-7C, otwór 7,5 mm na potencjometr oraz przekroje lewego analoga ALPS nad ogniwem 18650 i termopadu 1,0-1,5 mm na niższym IHS.</desc>
+  <defs>
+    <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#171a20"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#fcfcfd"/>
+  <rect x="8" y="8" width="1104" height="744" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="24" y="38" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="20" font-weight="700" fill="#171a20">7. Mapa montażowa 11 plików STL (G-Wii Rev 2) i przekroje krytyczne</text>
+  <text x="24" y="59" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" fill="#4f5664">Druk z PETG lub ABS/ASA (nigdy PLA!). Wszystkie otwory wytnij i oczyść PRZED włożeniem ekranu LCD i akumulatorów 18650</text>
+
+  <!-- TOP-LEFT: FRONT HALF (top_G-Wii_rev2.STL) -->
+  <rect x="24" y="74" width="528" height="366" rx="6" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="74" width="528" height="30" rx="6" fill="#0f4c81"/>
+  <rect x="24" y="96" width="528" height="8" fill="#0f4c81"/>
+  <text x="38" y="94" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fcfcfd">1. Połówka przednia: top_G-Wii_rev2.STL (216,15 × 94,00 × 36,00 mm)</text>
+
+  <!-- Shell Outline Front -->
+  <rect x="44" y="138" width="488" height="222" rx="36" fill="#fcfcfd" stroke="#171a20" stroke-width="2"/>
+
+  <!-- Top edge triggers (L, R, Z + tactmount) -->
+  <rect x="58" y="122" width="122" height="22" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+  <text x="119" y="137" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" font-weight="700" fill="#92400e">shoulderbutton (L)</text>
+  <rect x="212" y="122" width="146" height="22" rx="4" fill="#eef4fb" stroke="#0f4c81" stroke-width="1.3"/>
+  <text x="285" y="137" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="700" fill="#0f4c81">tactmount (85×8 mm)</text>
+  <rect x="372" y="122" width="136" height="22" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+  <text x="440" y="137" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="700" fill="#92400e">R + zbutton_G-Wii</text>
+
+  <!-- Left controls -->
+  <rect x="56" y="162" width="88" height="58" rx="6" fill="#eef4fb" stroke="#0f4c81" stroke-width="1.4"/>
+  <text x="100" y="186" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="700" fill="#0f4c81">dpadmount</text>
+  <text x="100" y="202" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#171a20">D-Pad 27×27</text>
+
+  <rect x="56" y="230" width="88" height="68" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="100" y="253" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#b91c1c">joystickmount</text>
+  <text x="100" y="269" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" font-weight="700" fill="#171a20">Lewy ALPS</text>
+  <text x="100" y="284" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="9" fill="#b91c1c">Piny na płasko!</text>
+
+  <!-- Left speaker grill holes -->
+  <circle cx="96" cy="306" r="2.5" fill="#4f5664"/><circle cx="106" cy="306" r="2.5" fill="#4f5664"/><circle cx="116" cy="306" r="2.5" fill="#4f5664"/>
+  <circle cx="96" cy="316" r="2.5" fill="#4f5664"/><circle cx="106" cy="316" r="2.5" fill="#4f5664"/><circle cx="116" cy="316" r="2.5" fill="#4f5664"/>
+  <text x="106" y="332" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#4f5664">Głośnik L</text>
+  <text x="106" y="344" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" fill="#4f5664">(X=25..48)</text>
+
+  <!-- Center LCD Pocket -->
+  <rect x="156" y="156" width="264" height="186" rx="4" fill="#eceff3" stroke="#0f4c81" stroke-width="1.8"/>
+  <rect x="168" y="170" width="240" height="158" rx="2" fill="#fcfcfd" stroke="#64748b" stroke-dasharray="4,2"/>
+  <text x="288" y="198" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#171a20">Ekran AT050TN22 (5")</text>
+  <text x="288" y="218" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#0f4c81">Okno: 104,00 × 78,00 mm</text>
+  <text x="288" y="236" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#4f5664">Kieszeń: X=45.85..171.98</text>
+  <text x="288" y="258" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#b45309">Plecy LCD zaklej taśmą Kapton!</text>
+
+  <!-- 4x lcdholder_G-Wii.STL -->
+  <rect x="150" y="174" width="14" height="10" rx="2" fill="#156235"/>
+  <rect x="412" y="174" width="14" height="10" rx="2" fill="#156235"/>
+  <rect x="150" y="314" width="14" height="10" rx="2" fill="#156235"/>
+  <rect x="412" y="314" width="14" height="10" rx="2" fill="#156235"/>
+  <text x="288" y="295" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#156235">4× lcdholder_G-Wii.STL</text>
+  <text x="288" y="310" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" font-weight="600" fill="#156235">(4 klipsy dociskowe na rogach)</text>
+
+  <!-- Right controls -->
+  <rect x="432" y="162" width="88" height="68" rx="6" fill="#eef4fb" stroke="#0f4c81" stroke-width="1.4"/>
+  <text x="476" y="186" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="700" fill="#0f4c81">abxymount</text>
+  <text x="476" y="202" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#171a20">ABXY + Start</text>
+  <text x="476" y="217" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" fill="#4f5664">42×36,9 mm</text>
+
+  <rect x="432" y="238" width="88" height="60" rx="8" fill="#ecfdf3" stroke="#156235" stroke-width="1.4"/>
+  <text x="476" y="261" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#156235">joystickmount</text>
+  <text x="476" y="277" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" font-weight="700" fill="#171a20">C-Stick ALPS</text>
+
+  <!-- Right speaker grill holes -->
+  <circle cx="464" cy="306" r="2.5" fill="#4f5664"/><circle cx="474" cy="306" r="2.5" fill="#4f5664"/><circle cx="484" cy="306" r="2.5" fill="#4f5664"/>
+  <circle cx="464" cy="316" r="2.5" fill="#4f5664"/><circle cx="474" cy="316" r="2.5" fill="#4f5664"/><circle cx="484" cy="316" r="2.5" fill="#4f5664"/>
+  <text x="474" y="332" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#4f5664">Głośnik R</text>
+  <text x="474" y="344" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" fill="#4f5664">(wiertło 1,5–2 mm)</text>
+
+  <!-- Front checklist footer -->
+  <rect x="44" y="372" width="488" height="54" rx="5" fill="#fcfcfd" stroke="#cbd5e1"/>
+  <text x="56" y="392" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#171a20">Części STL w połówce przedniej:</text>
+  <text x="56" y="410" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#0f4c81">top_G-Wii_rev2 • abxymount • dpadmount • 2× joystickmount • 4× lcdholder</text>
+
+  <!-- TOP-RIGHT: REAR HALF (bottom_G-Wii_rev2.STL) -->
+  <rect x="568" y="74" width="528" height="366" rx="6" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="568" y="74" width="528" height="30" rx="6" fill="#156235"/>
+  <rect x="568" y="96" width="528" height="8" fill="#156235"/>
+  <text x="582" y="94" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fcfcfd">2. Połówka tylna: bottom_G-Wii_rev2.STL (216,15 × 94,00 × 19,50 mm)</text>
+
+  <!-- Shell Outline Rear -->
+  <rect x="588" y="138" width="488" height="222" rx="36" fill="#fcfcfd" stroke="#171a20" stroke-width="2"/>
+
+  <!-- Top edge cutouts & ports -->
+  <rect x="588" y="120" width="112" height="22" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.4"/>
+  <text x="644" y="135" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" font-weight="700" fill="#b91c1c">RS-101-7C 19×13</text>
+
+  <rect x="706" y="120" width="134" height="22" rx="4" fill="#eef4fb" stroke="#0f4c81" stroke-width="1.3"/>
+  <text x="773" y="135" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9" font-weight="700" fill="#0f4c81">usbmount (9,73×4 mm)</text>
+
+  <rect x="846" y="120" width="146" height="22" rx="4" fill="#ecfdf3" stroke="#156235" stroke-width="1.3"/>
+  <text x="919" y="135" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#156235">Pot. 7,5 mm (X=116..124)</text>
+
+  <rect x="998" y="120" width="80" height="22" rx="4" fill="#eceff3" stroke="#4f5664" stroke-width="1.2"/>
+  <text x="1038" y="135" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#171a20">onoffbutton</text>
+
+  <!-- Left & Right Grip Battery Bays -->
+  <rect x="606" y="176" width="52" height="156" rx="8" fill="#ecfdf3" stroke="#156235" stroke-width="1.6"/>
+  <text x="632" y="254" text-anchor="middle" transform="rotate(-90 632 254)" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#156235">18650 #1 (18,5×68)</text>
+
+  <rect x="1006" y="176" width="52" height="156" rx="8" fill="#ecfdf3" stroke="#156235" stroke-width="1.6"/>
+  <text x="1032" y="254" text-anchor="middle" transform="rotate(-90 1032 254)" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#156235">18650 #2 (18,5×68)</text>
+
+  <!-- NO-CUT ZONE X=49..167 -->
+  <rect x="680" y="144" width="304" height="14" rx="2" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="832" y="154" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#b91c1c">ZAKAZ CIĘCIA RS-101-7C W X=49..167 (kolizja z LCD!)</text>
+
+  <!-- Top Center Horizontal Battery Bay (2 cells) -->
+  <rect x="688" y="162" width="288" height="40" rx="8" fill="#ecfdf3" stroke="#156235" stroke-width="1.6"/>
+  <text x="832" y="186" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="700" fill="#156235">Górna zatoka pozioma: 18650 #3 + #4 (2S2P)</text>
+
+  <!-- Center Lower Wii + Cooling + Regulators -->
+  <rect x="688" y="210" width="174" height="134" rx="5" fill="#eef4fb" stroke="#0f4c81" stroke-width="1.4"/>
+  <text x="775" y="232" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f4c81">Wii OMGWTF + Radiator</text>
+  <text x="775" y="250" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">Wentylator 5 V przy kratce</text>
+  <text x="775" y="268" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#b91c1c">Termopad 1,0–1,5 mm!</text>
+  <text x="775" y="294" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#4f5664">5× MP1584EN w strumieniu</text>
+  <text x="775" y="308" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#4f5664">powietrza (1.0V / 1.15V)</text>
+  <text x="775" y="330" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="9.5" fill="#4f5664">Wkręty M2 — omijaj słupki!</text>
+
+  <!-- Right Side inside Rear: BMS, Charger, PAM8403, BT -->
+  <rect x="870" y="210" width="124" height="134" rx="5" fill="#fcfcfd" stroke="#64748b" stroke-width="1.2"/>
+  <text x="932" y="229" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#171a20">Moduły boczne</text>
+  <text x="932" y="249" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#b45309">BMS 2S 20A</text>
+  <text x="932" y="267" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#c2410c">Hailege USB-C</text>
+  <text x="932" y="285" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#0f4c81">PAM8403 + WML-C43</text>
+  <text x="932" y="308" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="9.5" fill="#4f5664">BT z dala od blachy</text>
+  <text x="932" y="322" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="9.5" fill="#4f5664">ekranu LCD!</text>
+
+  <!-- Rear checklist footer -->
+  <rect x="588" y="372" width="488" height="54" rx="5" fill="#fcfcfd" stroke="#cbd5e1"/>
+  <text x="600" y="392" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#171a20">Części STL w połówce tylnej i krawędziach:</text>
+  <text x="600" y="410" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#156235">bottom_G-Wii • tactmount • usbmount • onoffbutton • 2× shoulder • zbutton</text>
+
+  <!-- BOTTOM-LEFT CROSS SECTION: LEFT ALPS OVER 18650 -->
+  <rect x="24" y="454" width="528" height="258" rx="6" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="454" width="528" height="30" rx="6" fill="#b91c1c"/>
+  <rect x="24" y="476" width="528" height="8" fill="#b91c1c"/>
+  <text x="38" y="474" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fcfcfd">3. Przekrój krytyczny A: Lewy ALPS nad lewym ogniwem 18650</text>
+
+  <!-- Cross-section diagram -->
+  <rect x="44" y="498" width="488" height="148" rx="5" fill="#fcfcfd" stroke="#cbd5e1"/>
+  <!-- Stick cap + ALPS -->
+  <rect x="172" y="508" width="120" height="12" rx="3" fill="#eef4fb" stroke="#0f4c81"/>
+  <text x="304" y="518" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#0f4c81">joystickmount_G-Wii.STL</text>
+  <rect x="192" y="520" width="80" height="34" rx="3" fill="#eceff3" stroke="#171a20" stroke-width="1.5"/>
+  <text x="232" y="541" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#171a20">ALPS</text>
+
+  <!-- Cut pins flush! -->
+  <line x1="184" y1="556" x2="280" y2="556" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="304" y="556" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c">← Obetnij piny i łapki na PŁASKO!</text>
+
+  <!-- Kapton layers -->
+  <rect x="180" y="560" width="104" height="10" rx="2" fill="#f59e0b" stroke="#b45309"/>
+  <text x="304" y="571" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#b45309">← Kilka warstw taśmy Kapton!</text>
+
+  <!-- Clearance arrow -->
+  <text x="168" y="582" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="700" fill="#171a20">Prześwit 1–2 mm</text>
+
+  <!-- 18650 Battery below -->
+  <rect x="84" y="588" width="296" height="46" rx="22" fill="#156235" fill-opacity="0.2" stroke="#156235" stroke-width="2"/>
+  <text x="232" y="616" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#156235">Lewe ogniwo 18650 (koszulka PVC)</text>
+
+  <text x="44" y="666" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">Ryzyko przy nieobciętych pinach:</text>
+  <text x="44" y="683" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">Ściśnięcie obudowy wbije nóżki ALPS w ogniwo 18650 — zwarcie lub zapłon!</text>
+
+  <!-- BOTTOM-RIGHT CROSS SECTION: THERMAL PAD 1.0-1.5MM ON LOWER IHS -->
+  <rect x="568" y="454" width="528" height="258" rx="6" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="568" y="454" width="528" height="30" rx="6" fill="#b45309"/>
+  <rect x="568" y="476" width="528" height="8" fill="#b45309"/>
+  <text x="582" y="474" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#fcfcfd">4. Przekrój B: Różna wysokość IHS (CPU vs GPU) pod radiatorem</text>
+
+  <rect x="588" y="498" width="488" height="148" rx="5" fill="#fcfcfd" stroke="#cbd5e1"/>
+
+  <!-- Heatsink fins + flat base -->
+  <rect x="646" y="510" width="372" height="24" rx="2" fill="#4f5664"/>
+  <text x="832" y="526" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#fcfcfd">Sztywna podstawa radiatora Wii</text>
+
+  <!-- Left chip: Higher IHS (Paste) -->
+  <rect x="676" y="534" width="110" height="6" fill="#94a3b8"/>
+  <text x="731" y="553" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" font-weight="700" fill="#0f4c81">Cienka pasta</text>
+  <rect x="676" y="558" width="110" height="36" rx="3" fill="#cbd5e1" stroke="#4f5664" stroke-width="1.5"/>
+  <text x="731" y="580" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#171a20">Wyższy IHS</text>
+
+  <!-- Right chip: Lower IHS (Thermal Pad 1.0-1.5 mm) -->
+  <rect x="869" y="534" width="128" height="22" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+  <text x="933" y="549" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="700" fill="#b91c1c">Termopad 1,0–1,5 mm</text>
+  <rect x="878" y="558" width="110" height="36" rx="3" fill="#cbd5e1" stroke="#4f5664" stroke-width="1.5"/>
+  <text x="933" y="580" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#171a20">Niższy IHS</text>
+
+  <!-- Wii PCB -->
+  <rect x="636" y="596" width="392" height="18" rx="3" fill="#156235"/>
+  <text x="832" y="609" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#fcfcfd">Przycięta płyta Wii (U1 GPU Hollywood + U2 CPU Broadway)</text>
+  <text x="832" y="634" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#4f5664">Różnica wysokości ~1 mm: sama pasta zostawi szczelinę powietrza nad niższym układem!</text>
+
+  <text x="588" y="666" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">Zasada zamykania obudowy:</text>
+  <text x="588" y="683" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">Zepnij kable opaskami z dala od słupków M2; skręć po próbie „na klik”.</text>
+
+  <!-- Legend Strip -->
+  <rect x="24" y="722" width="1072" height="22" rx="4" fill="#eceff3" stroke="#cbd5e1"/>
+  <text x="38" y="737" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#171a20">Komplet 11 STL:</text>
+  <text x="148" y="737" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#171a20">2× obudowa (top, bottom) + 6× montażowe (abxy, dpad, 2× joystick, 4× lcdholder, tact, usb) + 3× akcenty (onoff, 2× shoulder, z)</text>
+</svg>

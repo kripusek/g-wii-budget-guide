@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Krok 6: Montaż mechaniczny w obudowie G-Wii Rev 2 — G-Wii Budget Guide</title>
+  <title>Krok 7: Montaż mechaniczny w obudowie G-Wii Rev 2 — G-Wii Budget Guide</title>
   <meta name="description" content="Modyfikacje wydruku PETG/ABS G-Wii Rev 2, montaż przodu i tyłu z wykorzystaniem wszystkich 11 plików STL, termopad 1.0–1.5 mm, osłona pinów lewego analoga nad ogniwem 18650 i skręcanie obudowy.">
   <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,7 +79,22 @@
 
       <section id="modyfikacje-obudowy" class="section" aria-labelledby="shellmods-heading">
         <div class="section-head">
-          <h2 id="shellmods-heading">6.1 Przygotowanie i modyfikacje wydruku G-Wii Rev 2</h2>
+          <h2 id="shellmods-heading">7.1 Przygotowanie i modyfikacje wydruku G-Wii Rev 2</h2>
+        </div>
+
+        <div class="diagram-grid">
+          <figure class="diagram diagram-wide">
+            <button type="button" class="diagram-trigger diagram-trigger--paper" data-title="Mapa montażowa 11 części STL (G-Wii Rev 2) i przekroje krytyczne">
+              <img src="./assets/diag-montaz-obudowy-stl.svg" alt="Mapa montażowa wszystkich 11 plików STL w połówce przedniej top_G-Wii_rev2 i tylnej bottom_G-Wii_rev2, strefa zakazu cięcia X=49..167 dla RS-101-7C, otwór 7,5 mm na potencjometr oraz dwa przekroje krytyczne: cięcie pinów lewego ALPS nad 18650 i termopad 1,0-1,5 mm na niższym IHS" width="1120" height="760" loading="lazy">
+            </button>
+            <figcaption>Rozmieszczenie wszystkich 11 części STL w połówce przedniej (<code>top</code>) i tylnej (<code>bottom</code>), strefa zakazu cięcia <code>X=49..167</code> oraz dwa krytyczne przekroje bezpieczeństwa.</figcaption>
+            <ul class="diagram-legend">
+              <li><strong>Połówka przednia (<code>top</code>):</strong> <code>abxymount</code>, <code>dpadmount</code>, <code>2× joystickmount</code>, <code>4× lcdholder</code>, kieszeń LCD <code>X=45.85..171.98</code> i otwory głośników <code>X=25..48</code>.</li>
+              <li><strong>Połówka tylna (<code>bottom</code>) i krawędź górna:</strong> wycięcie <code>19×13 mm</code> na <code>RS-101-7C</code> poza <code>X=49..167</code>, otwór <span class="num">7,24–7,5 mm</span> (<code>X=116..124</code>), <code>usbmount</code>, <code>tactmount</code>, <code>2× shoulderbutton</code>, <code>zbutton</code> i <code>onoffbutton</code>.</li>
+              <li><strong>Przekrój A (lewy <code>ALPS</code> nad <code>18650</code>):</strong> prześwit wynosi tylko <span class="num">1–2 mm</span> — piny i 4 łapki obetnij na płasko i zaklej spód Kaptonem.</li>
+              <li><strong>Przekrój B (termopad):</strong> na niższym układzie (CPU/GPU) połóż elastyczny termopad <span class="num">1,0–1,5 mm</span>, a na wyższym cienką pastę.</li>
+            </ul>
+          </figure>
         </div>
 
         <div class="step-list">
@@ -91,7 +106,7 @@
             <p>Wszystkie cięcia i wiercenia w plastiku wykonaj <strong>zanim</strong> włożysz ekran <code>AT050TN22</code> lub baterię <code>18650</code>, żeby opiłki i wiertło nie uszkodziły matrycy ani koszulek ogniw.</p>
             <ol>
               <li><strong>Otwory głośnikowe w <code>top_G-Wii_rev2.STL</code>:</strong> otworki maskownic głośników (strefa <code>X=25..48</code> oraz symetrycznie po prawej stronie) są <strong>już wymodelowane w pliku STL</strong>. Jeśli drukarka PETG zostawiła w nich nitki, delikatnie udrożnij je ręcznie wiertłem <span class="num">1,5–2 mm</span>.</li>
-              <li><strong>Wycięcie pod wyłącznik <code>RS-101-7C</code> w <code>bottom_G-Wii_rev2.STL</code>:</strong> wytnij pilnikiem lub Dremelem prostokątny otwór <span class="num">19 × 13 mm</span>. <strong>KRYTYCZNA ZASADA POŁOŻENIA:</strong> otwór musi znaleźć się całkowicie poza środkową strefą ekranu (<code>X=49..167</code>), czyli np. na boku lub górnej krawędzi poza kieszenią LCD, żeby korpus przełącznika nie kolidował z matrycą.</li>
+              <li><strong>Wycięcie pod wyłącznik <code>RS-101-7C</code> w <code>bottom_G-Wii_rev2.STL</code>:</strong> wytnij pilnikiem lub Dremelem prostokątny otwór <span class="num">19 × 13 mm</span>. <strong>KRYTYCZNA ZASADA POŁOŻENIA:</strong> otwór musi znaleźć się całkowicie poza środkową strefą zakazu cięcia pod ekranem (<code>X=49..167</code>), czyli np. na boku lub skrajnej części górnej krawędzi poza kieszenią LCD, żeby korpus przełącznika nie kolidował z matrycą.</li>
               <li><strong>Otwór na potencjometr głośności <code>PAM8403</code>:</strong> na górnej ściance <code>bottom_G-Wii_rev2.STL</code> (współrzędne <code>X=116.20..123.78</code>) znajduje się gotowy okrągły otwór <span class="num">~7,24–7,5 mm</span>. Przymierz oś potencjometru <code>PAM8403</code> i w razie potrzeby lekko rozfrezuj otwór okrągłym pilnikiem.</li>
               <li><strong>Opcjonalne poszerzenie gniazda USB-A / USB-C:</strong> górna ścianka tylnej połówki ma otwór portowy (m.in. <code>X=68.1..101.6</code>) — jeśli wklejasz pełnowymiarowe gniazdo USB-A lub gniazdo ładowarki <code>Hailege 2S USB-C</code>, dopasuj szczelinę na wymiar <span class="num">9,73 × 4 mm</span> (dla USB-A) lub kształt wtyczki USB-C.</li>
             </ol>
@@ -100,10 +115,11 @@
 
         <div tabindex="0" role="region" aria-labelledby="stl-list-title" class="table-wrapper">
           <table>
-            <caption id="stl-list-title" class="sr-only">Wykaz wszystkich 11 plików STL z folderu stl/DO_WYDRUKU wraz z wymiarami i rolą montażową</caption>
+            <caption id="stl-list-title" class="sr-only">Wykaz wszystkich 11 plików STL z folderu stl/DO_WYDRUKU wraz z wymiarami, strefą w obudowie i rolą montażową</caption>
             <thead>
               <tr>
                 <th scope="col">Ścieżka w <code>stl/DO_WYDRUKU/</code></th>
+                <th scope="col">Strefa w obudowie</th>
                 <th scope="col">Wymiary (<span class="num">X × Y × Z</span>)</th>
                 <th scope="col">Liczba sztuk i funkcja w montażu</th>
               </tr>
@@ -111,58 +127,69 @@
             <tbody>
               <tr>
                 <th scope="row"><code>1_OBUDOWA_TRANSPARENT_PETG/top_G-Wii_rev2.STL</code></th>
+                <td data-label="Strefa">Połówka przednia (korpus)</td>
                 <td data-label="Wymiary"><span class="num">216,15 × 94,00 × 36,00 mm</span></td>
                 <td data-label="Rola">1× połówka przednia; okno aktywne ekranu <span class="num">104,00 × 78,00 mm</span>, kieszeń LCD <code>X=45.85..171.98</code>, wymodelowane otwory głośników.</td>
               </tr>
               <tr>
                 <th scope="row"><code>1_OBUDOWA_TRANSPARENT_PETG/bottom_G-Wii_rev2.STL</code></th>
+                <td data-label="Strefa">Połówka tylna (korpus)</td>
                 <td data-label="Wymiary"><span class="num">216,15 × 94,00 × 19,50 mm</span></td>
-                <td data-label="Rola">1× połówka tylna; boczne zatoki bateryjne (<code>~18,5 × 68 mm</code>), zatoka pozioma na 2 ogniwa, otwór <span class="num">~7,24–7,5 mm</span> na potencjometr audio.</td>
+                <td data-label="Rola">1× połówka tylna; boczne zatoki bateryjne (<code>~18,5 × 68 mm</code>), zatoka pozioma na 2 ogniwa, otwór <span class="num">~7,24–7,5 mm</span> na potencjometr audio, strefa zakazu cięcia <code>X=49..167</code>.</td>
               </tr>
               <tr>
                 <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/abxymount_G-Wii.STL</code></th>
+                <td data-label="Strefa">Przód — prawa strona</td>
                 <td data-label="Wymiary"><span class="num">42,00 × 36,87 × 9,50 mm</span></td>
                 <td data-label="Rola">1× koszyk wewnętrzny pod przyciski <code>A/B/X/Y/Start</code> i gumki.</td>
               </tr>
               <tr>
                 <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/dpadmount_G-Wii.STL</code></th>
+                <td data-label="Strefa">Przód — lewa góra</td>
                 <td data-label="Wymiary"><span class="num">27,00 × 27,00 × 3,70 mm</span></td>
                 <td data-label="Rola">1× uchwyt pod krzyżak <code>D-Pad</code> i gumkę/switche.</td>
               </tr>
               <tr>
                 <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/joystickmount_G-Wii.STL</code></th>
+                <td data-label="Strefa">Przód — lewy dół i prawy dół</td>
                 <td data-label="Wymiary"><span class="num">32,00 × 32,00 × 2,00 mm</span></td>
-                <td data-label="Rola">2× ramki pod moduły analogowe ALPS (lewy analog + C-Stick; lewy wymaga przycięcia pinów na płasko!).</td>
+                <td data-label="Rola">2× ramki pod moduły analogowe ALPS (lewy analog nad <code>18650</code> — obetnij piny na płasko! + prawy <code>C-Stick</code>).</td>
               </tr>
               <tr>
                 <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/lcdholder_G-Wii.STL</code></th>
+                <td data-label="Strefa">Przód — środek (kieszeń LCD)</td>
                 <td data-label="Wymiary"><span class="num">7,00 × 5,00 × 2,00 mm</span></td>
                 <td data-label="Rola">4× klipsy dociskowe utrzymujące panel <code>AT050TN22</code> w przedniej kieszeni.</td>
               </tr>
               <tr>
                 <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/tactmount_G-Wii.STL</code></th>
+                <td data-label="Strefa">Górna krawędź (tył)</td>
                 <td data-label="Wymiary"><span class="num">85,00 × 8,00 × 2,25 mm</span></td>
                 <td data-label="Rola">1× listwa mocująca przełączniki <code>tact</code> dla górnych spustów <code>L/R/Z</code>.</td>
               </tr>
               <tr>
                 <th scope="row"><code>2_MOUNTING_DRUGI_KOLOR/usbmount_G-Wii.STL</code></th>
+                <td data-label="Strefa">Górna ścianka (<code>X=68.1..101.6</code>)</td>
                 <td data-label="Wymiary"><span class="num">47,00 × 20,00 × 2,50 mm</span></td>
-                <td data-label="Rola">1× wewnętrzny uchwyt gniazda USB i płytki portów.</td>
+                <td data-label="Rola">1× wewnętrzny uchwyt gniazda USB-A (<span class="num">9,73 × 4 mm</span>) i płytki portów.</td>
               </tr>
               <tr>
                 <th scope="row"><code>3_AKCENTY_TRZECI_KOLOR/onoffbutton.STL</code></th>
+                <td data-label="Strefa">Górna krawędź (przycisk chwilowy)</td>
                 <td data-label="Wymiary"><span class="num">6,27 × 7,00 × 2,35 mm</span></td>
-                <td data-label="Rola">1× nakładka przycisku pod mały mikroswitch (np. do BT Sync lub dodatkowego przycisku; <code>RS-101-7C</code> ma własny klawisz).</td>
+                <td data-label="Rola">1× nakładka przycisku pod mały mikroswitch (np. do BT Sync na pinie <code>12</code>; główny <code>RS-101-7C</code> ma własny klawisz).</td>
               </tr>
               <tr>
                 <th scope="row"><code>3_AKCENTY_TRZECI_KOLOR/shoulderbutton.STL</code></th>
+                <td data-label="Strefa">Górne narożniki (<code>L</code> i <code>R</code>)</td>
                 <td data-label="Wymiary"><span class="num">32,50 × 12,28 × 13,70 mm</span></td>
                 <td data-label="Rola">2× spusty boczne <code>L</code> oraz <code>R</code> (drugi odbity lustrzanie, jeśli wymagane dla strony).</td>
               </tr>
               <tr>
                 <th scope="row"><code>3_AKCENTY_TRZECI_KOLOR/zbutton_G-Wii.STL</code></th>
+                <td data-label="Strefa">Górny prawy narożnik</td>
                 <td data-label="Wymiary"><span class="num">32,00 × 11,73 × 8,50 mm</span></td>
-                <td data-label="Rola">1× przycisk spustu <code>Z</code>.</td>
+                <td data-label="Rola">1× przycisk spustu <code>Z</code> współpracujący z listwą <code>tactmount</code>.</td>
               </tr>
             </tbody>
           </table>
@@ -171,7 +198,7 @@
 
       <section id="montaz-przodu" class="section" aria-labelledby="front-heading">
         <div class="section-head">
-          <h2 id="front-heading">6.2 Montaż połówki przedniej (top_G-Wii_rev2.STL)</h2>
+          <h2 id="front-heading">7.2 Montaż połówki przedniej (top_G-Wii_rev2.STL)</h2>
         </div>
 
         <div class="callout callout-danger">
@@ -198,7 +225,7 @@
 
       <section id="montaz-tylu" class="section" aria-labelledby="rear-heading">
         <div class="section-head">
-          <h2 id="rear-heading">6.3 Montaż połówki tylnej (bottom_G-Wii_rev2.STL)</h2>
+          <h2 id="rear-heading">7.3 Montaż połówki tylnej (bottom_G-Wii_rev2.STL)</h2>
         </div>
 
         <div class="callout callout-danger">
@@ -228,13 +255,19 @@
               <img src="./assets/g-wii_internal.png" alt="Przekrój CAD obudowy G-Wii Rev 2 z bateriami w uchwytach i zatoce górnej, radiatorem, przyciskami i analogami" width="800" height="500" loading="lazy">
             </button>
             <figcaption>Przekrój montażowy G-Wii: zobacz relację między bateriami, radiatorem, płytą Wii i strefą przycisków.</figcaption>
+            <ul class="diagram-legend">
+              <li><strong>Zielone cylindry (<code>4× 18650</code>):</strong> 2 ogniwa stoją pionowo w bocznych rękojeściach, a 2 leżą poziomo w górnej zatoce środkowej (<code>2S2P</code>).</li>
+              <li><strong>Ciemny blok z żeberkami na dole:</strong> radiator chłodzący płyty Wii z wentylatorem (zwróć uwagę na minimalny prześwit pod ekranem).</li>
+              <li><strong>Górna perforowana listwa:</strong> prowadnica na listwę przełączników <code>tactmount_G-Wii.STL</code> pod spustami <code>L/R/Z</code>.</li>
+              <li><strong>Prawy i lewy uchwyt (widok od spodu):</strong> widać bliskość ogniwa <code>18650</code> pod strefą gałki — dlatego lewy <code>ALPS</code> wymaga płaskiego cięcia pinów i Kaptonu.</li>
+            </ul>
           </figure>
         </div>
       </section>
 
       <section id="zamykanie" class="section" aria-labelledby="closing-heading">
         <div class="section-head">
-          <h2 id="closing-heading">6.4 Prowadzenie przewodów i finalne zamknięcie obudowy</h2>
+          <h2 id="closing-heading">7.4 Prowadzenie przewodów i finalne zamknięcie obudowy</h2>
         </div>
 
         <div class="step-list">
@@ -296,9 +329,10 @@
   <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-bar">
       <span id="lightbox-title" class="lightbox-title">Podgląd schematu</span>
-      <form method="dialog">
-        <button type="submit" class="btn">Zamknij (Esc)</button>
-      </form>
+      <div class="lightbox-actions">
+        <button id="lightbox-zoom" type="button" class="btn" aria-pressed="false">Powiększ 1:1</button>
+        <form method="dialog"><button type="submit" class="btn">Zamknij (Esc)</button></form>
+      </div>
     </div>
     <div class="lightbox-body">
       <img id="lightbox-img" alt="">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Softmod i RVLoader przed rozbiórką | G-Wii Budget Guide</title>
+  <title>Krok 2: Softmod i RVLoader przed rozbiórką | G-Wii Budget Guide</title>
   <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,13 +56,13 @@
     <main id="main-content" tabindex="-1" class="doc-main" data-page-step="softmod">
       <div class="page-intro">
         <p class="page-kicker">Etap 2 z 8</p>
-        <h1>Softmod i instalacja RVLoader (przed rozbiórką konsoli)</h1>
+        <h1>2. Softmod i instalacja RVLoader (przed rozbiórką konsoli)</h1>
         <p>Całe oprogramowanie musisz wgrać i przetestować na oryginalnym, nierozkręconym Nintendo Wii podłączonym do telewizora. Po przycięciu płyty tracisz napęd DVD, slot SD oraz kartę Wi-Fi — konsola nie uruchomi się bez wcześniej spatchowanego systemu i RVLoadera.</p>
       </div>
 
       <section id="wymagania" class="section" aria-labelledby="wymagania-heading">
         <div class="section-head">
-          <h2 id="wymagania-heading">Czego potrzebujesz na tym etapie</h2>
+          <h2 id="wymagania-heading">2.1 Czego potrzebujesz na tym etapie</h2>
         </div>
 
         <article class="step-card">
@@ -85,7 +85,7 @@
 
       <section id="hbc-priiloader" class="section" aria-labelledby="hbc-heading">
         <div class="section-head">
-          <h2 id="hbc-heading">Instalacja Homebrew Channel, BootMii i Priiloadera</h2>
+          <h2 id="hbc-heading">2.2 Instalacja Homebrew Channel, BootMii i Priiloadera</h2>
         </div>
 
         <article class="step-card">
@@ -122,7 +122,7 @@
 
       <section id="rvloader" class="section" aria-labelledby="rvloader-heading">
         <div class="section-head">
-          <h2 id="rvloader-heading">Instalacja RVLoadera i wybór patchy</h2>
+          <h2 id="rvloader-heading">2.3 Instalacja RVLoadera i wybór patchy</h2>
         </div>
 
         <article class="step-card">
@@ -146,12 +146,28 @@
             <li>Zainstaluj RVLoadera wraz z dołączonym forwarderem Priiloadera (<code>Install Priiloader forwarder</code> / plik <code>boot.dol</code> w Priiloaderze).</li>
             <li>W ustawieniach Priiloadera ustaw automatyczny start na zainstalowany plik RVLoadera.</li>
           </ol>
+
+          <div class="diagram-grid">
+            <figure class="diagram diagram-wide">
+              <button type="button" class="diagram-trigger diagram-trigger--paper" data-title="Ścieżka Softmod i porównanie sygnału AV vs VGA">
+                <img src="./assets/diag-softmod-sciezka.svg" alt="Schemat przepływu Softmod: SD FAT32, HBC, BootMii IOS, kopia NAND, Priiloader Autoboot, USB FAT32 z RVLoader (No Wi-Fi zaznaczone, No BT odznaczone, Enable VGA zaznaczone) oraz porównanie sygnału Composite AV i VGA 480p" width="1120" height="620" loading="lazy">
+              </button>
+              <figcaption>Ścieżka przygotowania programowego (<code>SD FAT32 → HBC + BootMii IOS → NAND → Priiloader</code> oraz <code>USB FAT32 → RVLoader</code>) wraz z wyjaśnieniem przełączania <code>AV → VGA</code>.</figcaption>
+              <ul class="diagram-legend">
+                <li><strong>Kroki 1–3 (Karta SD <code>FAT32</code>):</strong> po teście Wii na TV wgrywasz exploit (<code>str2hax</code>/<code>LetterBomb</code>), instalujesz <code>HBC</code> oraz <code>BootMii (IOS)</code>, zgrywasz kopię <code>nand.bin + keys.bin</code> na PC i konfigurujesz <code>Priiloader</code> (<code>Autoboot: Installed File</code>).</li>
+                <li><strong>Krok 4 (<code>USB FAT32</code>, klaster <span class="num">32 KB</span>):</strong> w instalatorze <code>RVLoader</code> zaznaczasz <code>No Wi-Fi</code> (obowiązkowe), zostawiasz <code>No BT</code> odznaczone (dla <code>WML-C43</code>) i zaznaczasz <code>Enable VGA</code> (dla ekranu <code>AT050TN22 V.1</code>).</li>
+                <li><strong>Tryb A — Composite AV (Etap A na stole):</strong> <code>BootMii</code>, <code>Priiloader</code> i menu systemowe Wii działają wyłącznie po sygnale AV (zworka <code>Mode</code> rozwarta), dlatego awaryjny podgląd startu robisz na TV przez Composite.</li>
+                <li><strong>Tryb B — Natywne VGA <span class="num">480p</span> (Etap B):</strong> dopiero sam <code>RVLoader</code> z patchem <code>Enable VGA</code> (i zworą <code>Mode 8→10 3.3V</code>) przełącza układ <code>AVE-RVL</code> na VGA — krótki czarny ekran (<span class="num">2–4 s</span>) po włączeniu zasilania jest normalny.</li>
+                <li><strong>Wariant AV-only (<span class="num">81,20 zł</span>):</strong> przy najtańszym ekranie <code>800×480 AV</code> zostaw <code>Enable VGA</code> odznaczone i nie łącz pinu <code>Mode (8)</code> do <code>3.3V (10)</code>.</li>
+              </ul>
+            </figure>
+          </div>
         </article>
       </section>
 
       <section id="test-przed-rozbiorka" class="section" aria-labelledby="test-rozbiorka-heading">
         <div class="section-head">
-          <h2 id="test-rozbiorka-heading">Weryfikacja przed rozbiórką konsoli</h2>
+          <h2 id="test-rozbiorka-heading">2.4 Weryfikacja przed rozbiórką konsoli</h2>
         </div>
 
         <article class="step-card">
@@ -209,9 +225,10 @@
   <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-bar">
       <span id="lightbox-title" class="lightbox-title">Podgląd schematu</span>
-      <form method="dialog">
-        <button type="submit" class="btn">Zamknij (Esc)</button>
-      </form>
+      <div class="lightbox-actions">
+        <button id="lightbox-zoom" type="button" class="btn" aria-pressed="false">Powiększ 1:1</button>
+        <form method="dialog"><button type="submit" class="btn">Zamknij (Esc)</button></form>
+      </div>
     </div>
     <div class="lightbox-body">
       <img id="lightbox-img" alt="">

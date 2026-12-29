@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Przygotowanie płyty, relokacja U10 i cięcie OMGWTF | G-Wii Budget Guide</title>
+  <title>Krok 3: Demontaż, relokacja U10 i cięcie OMGWTF | G-Wii Budget Guide</title>
   <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,13 +56,13 @@
     <main id="main-content" tabindex="-1" class="doc-main" data-page-step="trim">
       <div class="page-intro">
         <p class="page-kicker">Etap 3 z 8</p>
-        <h1>Demontaż konsoli, relokacja U10 i cięcie OMGWTF</h1>
+        <h1>3. Demontaż konsoli, relokacja U10 i cięcie OMGWTF</h1>
         <p>Na tym etapie rozbierasz Wii, zachowujesz potrzebne podzespoły (moduł Bluetooth, radiator, wentylator i śrubki <code>M2</code>), przenosisz układ resetu <code>U10</code> na bezpieczne miejsce po <code>U5</code>, a następnie przycinasz 4-warstwową płytę według granic <strong>OMGWTF Trim</strong>.</p>
       </div>
 
       <section id="demontaz" class="section" aria-labelledby="demontaz-heading">
         <div class="section-head">
-          <h2 id="demontaz-heading">Czego potrzebujesz i bezpieczny demontaż Wii</h2>
+          <h2 id="demontaz-heading">3.1 Czego potrzebujesz i bezpieczny demontaż Wii</h2>
         </div>
 
         <article class="step-card">
@@ -83,7 +83,7 @@
 
       <section id="relokacja-u10" class="section" aria-labelledby="u10-heading">
         <div class="section-head">
-          <h2 id="u10-heading">Relokacja układu U10 na miejsce U5 (9 kroków)</h2>
+          <h2 id="u10-heading">3.2 Relokacja układu U10 na miejsce U5 (9 kroków)</h2>
         </div>
 
         <article class="step-card">
@@ -110,11 +110,22 @@
           </div>
 
           <div class="diagram-grid">
-            <figure class="diagram">
+            <figure class="diagram diagram-wide">
               <button type="button" class="diagram-trigger" data-title="Relokacja układu U10 na footprint U5 (9 kroków)">
                 <img src="./assets/u10_u5.png" alt="9-panelowy schemat relokacji układu U10 na miejsce U5, usunięcia C1, C2, C6, przecięcia ścieżki i poprowadzenia drucika do przelotki GPU" width="800" height="800" loading="lazy">
               </button>
-              <figcaption>9-panelowy schemat relokacji <code>U10 → U5</code>. Kliknij, aby powiększyć każdy kadr.</figcaption>
+              <figcaption>9-panelowy schemat relokacji <code>U10 → U5</code> (<code>U10 to U5 Relocation</code>). Kliknij, aby powiększyć każdy kadr.</figcaption>
+              <ul class="diagram-legend">
+                <li><strong>Panel 1 (<em>Remove U10 carefully</em>):</strong> znajdź i ostrożnie wylutuj 5-nóżkowy układ <code>U10</code> (obok <code>MX</code>, <code>U9</code> i <code>C101</code>) — zachowaj go do ponownego wlutowania.</li>
+                <li><strong>Panel 2 (<em>U5 section</em>):</strong> po przeciwnej stronie płyty (przód, obok <code>C143</code> i cewki <code>L4</code>) zlokalizuj strefę <code>U5</code>.</li>
+                <li><strong>Panel 3 (<em>Components to remove</em>):</strong> usuń układ <code>U5</code> oraz trzy zaznaczone elementy wokół niego: <code>C1</code> (lewo), <code>C2</code> (góra) i <code>C6</code> (dół).</li>
+                <li><strong>Panel 4 (<em>Components removed</em>):</strong> oczyszczone pady po zdjęciu <code>U5</code>, <code>C1</code>, <code>C2</code>, <code>C6</code> — zwróć uwagę na biały trójkąt pinu 1 w lewym dolnym rogu.</li>
+                <li><strong>Panel 5 (<em>Cut this trace</em>):</strong> ostrym nożykiem przetnij czerwoną ścieżkę przy prawym górnym padzie <code>U5</code> i upewnij się multimetrem, że pad jest odizolowany.</li>
+                <li><strong>Panel 6 (<em>Solder U10 and add wire</em>):</strong> wlutuj <code>U10</code> (pin 1 do trójkąta) i przylutuj cienki drucik do odizolowanego prawego górnego pinu.</li>
+                <li><strong>Panel 7 (<em>Run wire through via</em>):</strong> przełóż przewód przez przelotkę na lewo od <code>C1</code> na tylną stronę płyty (wyjście tuż obok <code>C130</code>).</li>
+                <li><strong>Panel 8 (<em>Run the wire like this</em>):</strong> ułóż przewód płasko wzdłuż tyłu płyty obok <code>FIL6</code>, <code>C32</code> i <code>C204</code>, omijając linię cięcia i otwory śrub.</li>
+                <li><strong>Panel 9 (<em>Solder to GPU pin</em>):</strong> zeskrob maskę i przylutuj koniec drucika do niebieskiej przelotki prowadzącej do pinu resetu GPU.</li>
+              </ul>
             </figure>
           </div>
         </article>
@@ -122,7 +133,7 @@
 
       <section id="ciecie-omgwtf" class="section" aria-labelledby="ciecie-heading">
         <div class="section-head">
-          <h2 id="ciecie-heading">Cięcie płyty według obrysu OMGWTF i szlifowanie krawędzi</h2>
+          <h2 id="ciecie-heading">3.3 Cięcie płyty według obrysu OMGWTF i szlifowanie krawędzi</h2>
         </div>
 
         <article class="step-card">
@@ -155,12 +166,24 @@
                 <img src="./assets/trim_OMG.png" alt="Schemat cięcia OMGWTF przód 4-warstwowej płyty Wii z zaznaczonymi granicami wokół U4, U1, U2, U3 i C91–C90" width="800" height="533" loading="lazy">
               </button>
               <figcaption>Przód płyty (<code>2-1 SIDE-B</code>): granica obejmuje <code>U4</code>, strefę <code>U5</code> oraz rząd kondensatorów <code>C91–C90</code>.</figcaption>
+              <ul class="diagram-legend">
+                <li><strong>Czerwona linia (<code>OMGWTF Trim</code>):</strong> tnij ok. <span class="num">1 mm</span> na zewnątrz tej linii, aby po szlifowaniu nie uszkodzić ścieżek granicznych.</li>
+                <li><strong>Lewy skos (zostaje):</strong> obejmuje stabilizator <code>U4</code>, kondensator <code>C309</code> po jego lewej stronie, cewkę <code>L4</code> oraz przeniesiony układ <code>U10→U5</code>.</li>
+                <li><strong>Dół i prawa krawędź (zostaje):</strong> przechodzi pod <code>C17</code> (<code>15L</code>) i prawym otworem śruby oraz na zewnątrz rzędu pięciu kondensatorów <code>C91, C84, C64, C69, C90</code>.</li>
+                <li><strong>Strefy odcinane:</strong> lewa część z <code>U8 (MX)</code>, kwarcem <code>X2</code>, slotem SD i starą pozycją <code>U10</code>, góra ze złączami USB/zasilania oraz dół z gniazdem wentylatora.</li>
+              </ul>
             </figure>
             <figure class="diagram">
               <button type="button" class="diagram-trigger" data-title="Linie cięcia OMGWTF — Tył płyty (4-layer)">
                 <img src="./assets/trim_OMG_back.png" alt="Schemat cięcia OMGWTF tył 4-warstwowej płyty Wii z zaznaczonymi granicami wokół AVE-RVL, U7, C130 i U14 NAND" width="800" height="533" loading="lazy">
               </button>
               <figcaption>Tył płyty (<code>2-1 SIDE-A</code>): granica chroni <code>AVE-RVL</code>, <code>U7</code>, <code>C130</code> i pamięć <code>U14</code> NAND.</figcaption>
+              <ul class="diagram-legend">
+                <li><strong>Lewa krawędź (zostaje):</strong> układy <code>AVE-RVL (U6)</code> oraz <code>U7 (932 AMPAM)</code> wraz z filtrami brzegowymi i punktami <code>DA9/DA7</code> dla USB.</li>
+                <li><strong>Góra i prawa strona (zostaje):</strong> poniżej padów portów GC (zachowuje <code>RA1</code>) oraz tuż na zewnątrz kości <code>U14</code> (<code>Hynix NAND</code>; punkt <code>TP122</code> odpada).</li>
+                <li><strong>Dolny skos (zostaje):</strong> biegnie nad układami zasilania <code>U15/U17</code> (<code>LV5043</code>), zostawiając w środku <code>C23</code>, <code>C207</code> oraz <code>C130</code> (przelotka <code>U10</code>).</li>
+                <li><strong>Elementy odcinane:</strong> dławiki <code>CM1/CM2</code> (leżą na górnej linii), bezpieczniki <code>F3/F4</code> (<span class="num">5 V</span>), punkty <code>TP27–TP30</code> oraz pady napędu DVD.</li>
+              </ul>
             </figure>
           </div>
         </article>
@@ -168,7 +191,7 @@
 
       <section id="pomiary-rezystancji" class="section" aria-labelledby="pomiary-heading">
         <div class="section-head">
-          <h2 id="pomiary-heading">Obowiązkowe pomiary rezystancji po cięciu</h2>
+          <h2 id="pomiary-heading">3.4 Obowiązkowe pomiary rezystancji po cięciu</h2>
         </div>
 
         <article class="step-card">
@@ -222,6 +245,21 @@
             <strong>Nie panikuj przy <span class="num">10–40 Ω</span> na <code>1.00V</code> i <code>1.15V</code>:</strong>
             Rdzenie GPU i CPU mają bardzo niską rezystancję własną, więc na teście ciągłości piszczyk multimetru często piszczy. Liczy się dokładna wartość w omach: <span class="num">10–40 Ω</span> jest całkowicie poprawne, natomiast <span class="num">0–1 Ω</span> oznacza twarde zwarcie między warstwami na krawędzi laminatu (przeszlifuj ponownie ranty papierem <span class="num">400 → 800 → 1200</span> i sprawdź luty wokół <code>U10</code>/<code>U5</code>).
           </div>
+
+          <div class="diagram-grid">
+            <figure class="diagram diagram-wide">
+              <button type="button" class="diagram-trigger diagram-trigger--paper" data-title="Cięcie OMGWTF (4-warstwowe Wii): strefy odcinane, zachowane i 4 pomiary rezystancji">
+                <img src="./assets/diag-ciecie-i-pomiary.svg" alt="Polski schemat cięcia OMGWTF przód i tył płyty Wii z podziałem na elementy zachowane i odcinane oraz czterema punktami pomiaru rezystancji do GND: C143, C17/C335, U4/C180 i C189" width="1120" height="700" loading="lazy">
+              </button>
+              <figcaption>Podsumowanie cięcia <code>OMGWTF</code> po polsku (przód <code>2-1 SIDE-B</code> i tył <code>2-1 SIDE-A</code>) oraz 4 obowiązkowe punkty kontroli multimetrem po szlifowaniu.</figcaption>
+              <ul class="diagram-legend">
+                <li><strong>Przód (<code>2-1 SIDE-B</code>):</strong> zielona strefa zachowuje <code>U4</code>, <code>U10→U5</code>, <code>C143</code>, <code>U1</code>, <code>U2</code>, <code>U3 RAM</code>, <code>C17/C335</code> i rząd <code>C91–C90</code>; szare otoczenie (<code>MX</code>, <code>SD</code>, <code>CR2032</code>, porty GC/AV/USB) odpada.</li>
+                <li><strong>Tył (<code>2-1 SIDE-A</code>):</strong> zielona strefa zachowuje <code>AVE-RVL (U6)</code>, <code>U7</code>, <code>DA9/DA7</code>, <code>RA1 pin 1</code>, <code>U14 NAND</code>, <code>C130</code> i przelotkę resetu GPU; szare elementy (<code>CM1/CM2</code>, <code>F3/F4</code>, <code>TP27–30</code>, <code>TP122</code>) są odcinane.</li>
+                <li><strong>Pomiary <span class="num">1.00 V</span> (<code>C143</code>) i <span class="num">1.15 V</span> (<code>C17/C335</code>):</strong> norma wynosi <span class="num">10–40 Ω</span> (piszczyk ma prawo piszczeć); wynik <span class="num">0–1 Ω</span> oznacza twarde zwarcie STOP.</li>
+                <li><strong>Pomiary <span class="num">1.80 V</span> (<code>U4/C180</code>) i <span class="num">3.30 V</span> (<code>U4/C189</code>):</strong> norma to setki <span class="num">Ω</span> do <span class="num">kΩ</span>; <span class="num">0–1 Ω</span> wymaga ponownego szlifowania rantów (<span class="num">400→800→1200</span>), mycia IPA i kontroli lutów <code>U10/U5</code>.</li>
+              </ul>
+            </figure>
+          </div>
         </article>
       </section>
 
@@ -265,9 +303,10 @@
   <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-bar">
       <span id="lightbox-title" class="lightbox-title">Podgląd schematu</span>
-      <form method="dialog">
-        <button type="submit" class="btn">Zamknij (Esc)</button>
-      </form>
+      <div class="lightbox-actions">
+        <button id="lightbox-zoom" type="button" class="btn" aria-pressed="false">Powiększ 1:1</button>
+        <form method="dialog"><button type="submit" class="btn">Zamknij (Esc)</button></form>
+      </div>
     </div>
     <div class="lightbox-body">
       <img id="lightbox-img" alt="">

@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" role="img" aria-labelledby="title-gc-wii-test desc-gc-wii-test">
+  <title id="title-gc-wii-test">Podłączenie kontrolera CNT-DOL do szyny RA1 Wii oraz 3-etapowy test na stole</title>
+  <desc id="desc-gc-wii-test">Schemat połączenia trzech przewodów Data In, 3.3V i GND między płytką CNT-DOL a drabinką rezystorową RA1 na płycie Wii OMGWTF wraz z blokowym schematem trzech obowiązkowych etapów testów na stole przed zamknięciem obudowy.</desc>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-gnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#171a20"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#156235"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#fcfcfd"/>
+  <rect x="8" y="8" width="1104" height="704" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="24" y="38" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="20" font-weight="700" fill="#171a20">6.3 Połączenie 3 przewodami CNT-DOL → Wii (RA1) i 3-etapowy test na stole</text>
+  <text x="24" y="59" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" fill="#4f5664">Tylko 3 przewody łączą kontroler z płytą Wii OMGWTF; testy A → B → C wykonaj na otwartym stole przed montażem obudowy</text>
+
+  <!-- LEFT PANEL: 3-WIRE CONNECTION CNT-DOL -> RA1 -->
+  <rect x="24" y="74" width="486" height="596" rx="6" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="74" width="486" height="30" rx="6" fill="#0f4c81"/>
+  <rect x="24" y="96" width="486" height="8" fill="#0f4c81"/>
+  <text x="38" y="94" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fcfcfd">CZĘŚĆ 1: Połączenie 3 przewodami do Wii OMGWTF (RA1)</text>
+
+  <!-- CNT-DOL Source Box -->
+  <rect x="42" y="118" width="450" height="122" rx="6" fill="#fcfcfd" stroke="#171a20" stroke-width="1.5"/>
+  <text x="267" y="138" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#171a20">Przycięta płytka dawcy GC (CNT-DOL + rezonator Y1)</text>
+  <text x="267" y="154" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#4f5664">L/R Pot zwarte do GND • gałki ALPS i przyciski przylutowane • brak 5 V Rumble</text>
+
+  <!-- 3 Output Terminals on CNT-DOL -->
+  <rect x="64" y="172" width="118" height="52" rx="4" fill="#eef4fb" stroke="#0f4c81" stroke-width="1.4"/>
+  <text x="123" y="194" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#0f4c81">Data In</text>
+  <text x="123" y="212" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#4f5664">(góra CNT-DOL)</text>
+
+  <rect x="208" y="172" width="118" height="52" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.4"/>
+  <text x="267" y="194" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#b91c1c">+3.30 V</text>
+  <text x="267" y="212" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#4f5664">zasilanie logiki</text>
+
+  <rect x="352" y="172" width="118" height="52" rx="4" fill="#eceff3" stroke="#171a20" stroke-width="1.4"/>
+  <text x="411" y="194" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#171a20">GND</text>
+  <text x="411" y="212" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#4f5664">wspólna masa</text>
+
+  <!-- 3 Wires Down -->
+  <line x1="123" y1="224" x2="123" y2="334" stroke="#0f4c81" stroke-width="3" marker-end="url(#arr-blue)"/>
+  <text x="115" y="280" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#0f4c81">30–34 AWG</text>
+  <text x="115" y="295" text-anchor="end" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#4f5664">sygnał P1</text>
+
+  <line x1="267" y1="224" x2="267" y2="334" stroke="#b91c1c" stroke-width="3" marker-end="url(#arr-red)"/>
+  <text x="259" y="280" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#b91c1c">3.30 V</text>
+
+  <line x1="411" y1="224" x2="411" y2="334" stroke="#171a20" stroke-width="3" marker-end="url(#arr-gnd)"/>
+  <text x="403" y="280" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#171a20">GND</text>
+
+  <!-- Wii OMGWTF RA1 Zoom Box -->
+  <rect x="42" y="340" width="450" height="248" rx="6" fill="#fcfcfd" stroke="#156235" stroke-width="1.6"/>
+  <text x="267" y="362" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#156235">Spód płyty Wii OMGWTF: Drabinka RA1 (obok TP18 i AVE-RVL)</text>
+
+  <!-- RA1 Resistor Pack Illustration -->
+  <rect x="64" y="380" width="164" height="142" rx="5" fill="#ecfdf3" stroke="#156235" stroke-width="1.4"/>
+  <text x="146" y="399" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#171a20">RA1 (pull-up 3.3V)</text>
+
+  <!-- Top row: 2, 1, 3, 4 -->
+  <text x="146" y="416" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#4f5664">Górny rząd od lewej: 2 | 1 | 3 | 4</text>
+  <rect x="86" y="424" width="22" height="20" rx="2" fill="#cbd5e1" stroke="#64748b"/><text x="97" y="438" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#171a20">2</text>
+  <rect x="116" y="424" width="22" height="20" rx="2" fill="#0f4c81" stroke="#0f4c81"/><text x="127" y="438" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#fcfcfd">1</text>
+  <rect x="146" y="424" width="22" height="20" rx="2" fill="#cbd5e1" stroke="#64748b"/><text x="157" y="438" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#171a20">3</text>
+  <rect x="176" y="424" width="22" height="20" rx="2" fill="#cbd5e1" stroke="#64748b"/><text x="187" y="438" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#171a20">4</text>
+
+  <!-- Resistor array body -->
+  <rect x="80" y="446" width="124" height="28" rx="3" fill="#171a20"/>
+  <text x="142" y="464" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#fcfcfd">4× rezystor RA1</text>
+
+  <!-- Bottom row: 3.3V bus -->
+  <rect x="86" y="477" width="112" height="20" rx="2" fill="#b91c1c"/>
+  <text x="142" y="490.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="700" fill="#fcfcfd">Dolna szyna: 3.3V</text>
+  <text x="146" y="513" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="9" font-weight="700" fill="#0f4c81">Pin 1 = 2. pad od lewej (Port 1!)</text>
+
+  <!-- 3.3V & GND pads right of RA1 -->
+  <rect x="242" y="380" width="116" height="142" rx="5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.3"/>
+  <text x="300" y="402" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">Zasilanie 3.3V</text>
+  <text x="300" y="424" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">Dolne piny RA1</text>
+  <text x="300" y="442" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">lub szyna 3.30 V</text>
+  <text x="300" y="458" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#b91c1c">MP1584EN #4</text>
+  <text x="300" y="488" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#4f5664">RA1 podciąga linię</text>
+  <text x="300" y="502" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#4f5664">Data do 3.3V.</text>
+
+  <!-- Copper GND ring near TP18 -->
+  <rect x="370" y="380" width="108" height="142" rx="5" fill="#eceff3" stroke="#171a20" stroke-width="1.3"/>
+  <text x="424" y="402" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#171a20">Masa GND</text>
+  <circle cx="424" cy="444" r="22" fill="#b45309" fill-opacity="0.35" stroke="#171a20" stroke-width="2"/>
+  <circle cx="424" cy="444" r="8" fill="#fcfcfd" stroke="#171a20" stroke-width="1.5"/>
+  <text x="424" y="484" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#171a20">Pierścień masy</text>
+  <text x="424" y="500" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#4f5664">obok TP18 / TP24</text>
+
+  <!-- Note on RA1 pin 1 routing -->
+  <rect x="64" y="532" width="414" height="44" rx="4" fill="#eef4fb" stroke="#0f4c81"/>
+  <text x="76" y="550" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f4c81">Nie pomyl kolejności górnych pinów RA1: [2] [1] [3] [4]!</text>
+  <text x="76" y="566" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">Pin 1 (Gracz 1) = DRUGI pad od lewej na RA1 (patrz gc_alt.png).</text>
+
+  <!-- Cut-off warning bar -->
+  <rect x="42" y="598" width="450" height="58" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+  <text x="54" y="618" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">Dlaczego nie używamy TP27–TP30 ani 5 V przy DA4?</text>
+  <text x="54" y="635" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">• Tylne gniazda GC (TP27–30) zostają odcięte w trakcie cięcia OMGWTF.</text>
+  <text x="54" y="649" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">• Linia 5 V przy DA4 zasila tylko wibracje (Rumble) — w G-Wii zostaje wolna.</text>
+
+  <!-- RIGHT PANEL: 3-STAGE BENCH TEST FLOWCHART -->
+  <rect x="526" y="74" width="570" height="596" rx="6" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="526" y="74" width="570" height="30" rx="6" fill="#156235"/>
+  <rect x="526" y="96" width="570" height="8" fill="#156235"/>
+  <text x="540" y="94" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fcfcfd">CZĘŚĆ 2: Obowiązkowy 3-etapowy test na stole (PRZED obudową!)</text>
+
+  <!-- STAGE A -->
+  <rect x="544" y="118" width="534" height="148" rx="6" fill="#fcfcfd" stroke="#0f4c81" stroke-width="1.6"/>
+  <rect x="544" y="118" width="84" height="26" rx="4" fill="#0f4c81"/>
+  <text x="586" y="136" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">ETAP A</text>
+  <text x="640" y="136" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#171a20">Zasilanie + U10 + tymczasowe Composite AV → RVLoader</text>
+  <text x="558" y="162" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" fill="#171a20">1. Podepnij: pakiet 2S + BMS + 5× MP1584EN + radiator z wentylatorem 5 V.</text>
+  <text x="558" y="180" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" fill="#171a20">2. Podłącz tymczasowy kabel AV do TV (Pin 51 / C91 + GND) — BEZ zworki Mode!</text>
+  <text x="558" y="198" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" fill="#171a20">3. Zmierz wszystkie 5 szyn pod obciążeniem (1.00 / 1.15 / 1.80 / 3.30 / 5.00 V).</text>
+  <rect x="558" y="212" width="506" height="42" rx="4" fill="#eef4fb" stroke="#0f4c81"/>
+  <text x="570" y="229" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#156235">PASS: Widać Priiloader / RVLoader (także ekran „brak USB”)? → U10 + AV OK → Etap B.</text>
+  <text x="570" y="245" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">FAIL: Czarny ekran? → STOP! Sprawdź relokację U10 → U5, C1/C2/C6 i zwarcia.</text>
+
+  <!-- Arrow A -> B -->
+  <line x1="811" y1="266" x2="811" y2="294" stroke="#156235" stroke-width="2.5" marker-end="url(#arr-green)"/>
+
+  <!-- STAGE B -->
+  <rect x="544" y="298" width="534" height="148" rx="6" fill="#fcfcfd" stroke="#0f4c81" stroke-width="1.6"/>
+  <rect x="544" y="298" width="84" height="26" rx="4" fill="#0f4c81"/>
+  <text x="586" y="316" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">ETAP B</text>
+  <text x="640" y="316" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#171a20">Ekran AT050TN22 po VGA + port USB z grami</text>
+  <text x="558" y="342" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" fill="#171a20">1. Odepnij kabel AV, zewrzyj Mode (8) → 3.3V (10) i podłącz linie VGA do LCD.</text>
+  <text x="558" y="360" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" fill="#171a20">2. Włóż pendrive / czytnik microSD z RVLoaderem i grą do gniazda USB (DA9/DA7).</text>
+  <text x="558" y="378" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" fill="#171a20">3. W menu OSD ekranu ustaw proporcje 4:3, pozycję i jasność; uruchom grę z USB.</text>
+  <rect x="558" y="392" width="506" height="42" rx="4" fill="#eef4fb" stroke="#0f4c81"/>
+  <text x="570" y="409" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#156235">PASS: Stabilny obraz VGA 480p i płynny start gry z USB? → Idź do Etapu C.</text>
+  <text x="570" y="425" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">FAIL: Brak VGA → zworka 8→10 / RGBHV. Brak USB → sprawdź 5 V i zamień D+ ↔ D-.</text>
+
+  <!-- Arrow B -> C -->
+  <line x1="811" y1="446" x2="811" y2="474" stroke="#156235" stroke-width="2.5" marker-end="url(#arr-green)"/>
+
+  <!-- STAGE C -->
+  <rect x="544" y="478" width="534" height="178" rx="6" fill="#fcfcfd" stroke="#156235" stroke-width="1.8"/>
+  <rect x="544" y="478" width="84" height="26" rx="4" fill="#156235"/>
+  <text x="586" y="496" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">ETAP C</text>
+  <text x="640" y="496" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#171a20">Audio PAM8403 + Bluetooth WML-C43 + Kontroler GC</text>
+  <text x="558" y="522" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" fill="#171a20">1. Audio: sprawdź głośniki 28 mm, regulację głośności i brak grzania PAM8403 (BTL!).</text>
+  <text x="558" y="540" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" fill="#171a20">2. Bluetooth: naciśnij Sync (pin 12 → 3.3V) i sparuj oryginalnego Wiimota.</text>
+  <text x="558" y="558" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" fill="#171a20">3. Kontroler GC: przetestuj A/B/X/Y/Z/Start, D-Pad, oba sticki ALPS oraz spusty L/R.</text>
+  <rect x="558" y="570" width="506" height="34" rx="4" fill="#fef3c7" stroke="#b45309"/>
+  <text x="570" y="591" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#92400e">TEST L/R POT: Spoczynkowa wartość analogowa L i R musi wynosić 0 (brak drgań)!</text>
+  <rect x="558" y="610" width="506" height="36" rx="4" fill="#ecfdf3" stroke="#156235"/>
+  <text x="811" y="632" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#156235">WSZYSTKIE 3 ETAPY ZALICZONE → Bezpiecznie przejdź do montażu w obudowie STL!</text>
+
+  <!-- Legend Strip -->
+  <rect x="24" y="682" width="1072" height="24" rx="4" fill="#eceff3" stroke="#cbd5e1"/>
+  <text x="38" y="698" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#171a20">Zasada złota:</text>
+  <text x="140" y="698" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" fill="#171a20">Każdy błąd na otwartym stole naprawisz w 5 minut — po wklejeniu płyty i ogniw 18650 demontaż trwa godzinami.</text>
+</svg>

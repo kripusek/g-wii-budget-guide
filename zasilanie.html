@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Krok 3: Zasilanie, pakiet 2S2P 18650 i BMS — G-Wii Budget Guide</title>
+  <title>Krok 4: Zasilanie, pakiet 2S2P 18650 i BMS | G-Wii Budget Guide</title>
   <meta name="description" content="Kalibracja 5 przetwornic MP1584EN, budowa pakietu 4× 18650 2S2P w układzie dzielonym G-Wii Rev 2, podłączenie BMS 2S 20A, ładowarki Hailege USB-C i wyłącznika RS-101-7C.">
   <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,7 +80,7 @@
 
       <section id="kalibracja-mp1584" class="section" aria-labelledby="mp1584-heading">
         <div class="section-head">
-          <h2 id="mp1584-heading">3.1 Kalibracja 5 przetwornic MP1584EN (przed przylutowaniem do Wii)</h2>
+          <h2 id="mp1584-heading">4.1 Kalibracja 5 przetwornic MP1584EN (przed przylutowaniem do Wii)</h2>
         </div>
 
         <div class="callout callout-danger">
@@ -163,7 +163,7 @@
 
       <section id="pakiet-2s2p" class="section" aria-labelledby="pack-heading">
         <div class="section-head">
-          <h2 id="pack-heading">3.2 Pakiet 4× 18650 (2S2P) w układzie dzielonym G-Wii Rev 2</h2>
+          <h2 id="pack-heading">4.2 Pakiet 4× 18650 (2S2P) w układzie dzielonym G-Wii Rev 2</h2>
         </div>
 
         <div class="step-list">
@@ -197,6 +197,11 @@
                   <img src="./assets/g-wii_internal.png" alt="Przekrój CAD G-Wii pokazujący 2 ogniwa 18650 w uchwytach bocznych i 2 ogniwa w zatoce środkowej" width="800" height="500" loading="lazy">
                 </button>
                 <figcaption>Rozłożenie <code>2S2P</code> w G-Wii: dwa ogniwa w uchwytach oraz dwa poziomo w górnej zatoce.</figcaption>
+                <ul class="diagram-legend">
+                  <li><strong>Para P1 (uchwyt lewy i prawy):</strong> 2 ogniwa pionowo w rękojeściach (~<span class="num">18,5 × 68 mm</span>), połączone równolegle do punktu <code>B-</code> i mostka <code>BM</code>.</li>
+                  <li><strong>Para P2 (górna zatoka za LCD):</strong> 2 ogniwa poziomo (jedno za drugim), połączone równolegle od mostka <code>BM</code> do <code>B+</code>.</li>
+                  <li><strong>Styki i wiązki:</strong> zamiast sprężynek użyj wyjętych blaszek z <code>AKC-05240</code>, a kable między zatokami przyklej Kaptonem z dala od słupków <code>M2</code>.</li>
+                </ul>
               </figure>
             </div>
           </article>
@@ -205,7 +210,7 @@
 
       <section id="bms-ladowanie" class="section" aria-labelledby="bms-heading">
         <div class="section-head">
-          <h2 id="bms-heading">3.3 BMS 2S 20A, ładowarka Hailege USB-C i wyłącznik RS-101-7C</h2>
+          <h2 id="bms-heading">4.3 BMS 2S 20A, ładowarka Hailege USB-C i wyłącznik RS-101-7C</h2>
         </div>
 
         <div class="callout callout-danger">
@@ -221,17 +226,34 @@
             </div>
             <ol>
               <li><strong>Kolejność lutowania do <code>BMS 2S 20A</code> (wersja z balanserem):</strong> zawsze lutuj przewody od najniższego potencjału: najpierw <code>B-</code>, następnie środkowy punkt balansu <code>BM</code>, a na końcu <code>B+</code>.</li>
+              <li><strong>Zakaz omijania <code>BMS B-</code> (separacja masy):</strong> minus pakietu <code>B-</code> idzie <strong>wyłącznie do padu <code>BMS B-</code></strong> — nigdy nie łącz <code>B-</code> bezpośrednio do masy Wii ani do <code>MP1584EN IN-</code>! Wszystkie masy systemu, przetwornic i ładowarki (<code>BAT-</code>) muszą łączyć się wyłącznie przez wyjście <code>BMS P-</code>, inaczej ominiesz tranzystory MOSFET ochrony przed zwarciem i nadmiernym rozładowaniem.</li>
               <li><strong>Gałąź ładowania (przed wyłącznikiem!):</strong> wyjścia <code>BAT+</code> i <code>BAT-</code> modułu ładowarki <code>Hailege 2S USB-C</code> podłącz <strong>bezpośrednio do wyjść <code>BMS P+</code> i <code>BMS P-</code> PRZED wyłącznikiem głównym <code>RS-101-7C</code></strong>. Dzięki temu ładowarka może ładować pakiet przez zabezpieczenia BMS nawet wtedy, gdy konsola jest wyłączona.</li>
               <li><strong>Gałąź zasilania przetwornic (za wyłącznikiem):</strong> główny przełącznik kołyskowy <code>RS-101-7C</code> (<span class="num">6 A</span>) wpinasz w szereg <strong>wyłącznie na linii dodatniej <code>BMS P+</code> → wejście <code>IN+</code> wszystkich 5 przetwornic <code>MP1584EN</code></strong>. Przewód ujemny <code>BMS P-</code> (<code>GND</code>) idzie bezpośrednio do wspólnej masy przetwornic.</li>
               <li><strong>Wybudzenie BMS po pierwszym złożeniu:</strong> płytki <code>BMS 2S 20A</code> mają blokadę transportową i po pierwszym przylutowaniu często pokazują <span class="num">0 V</span> na padach <code>P+</code> / <code>P-</code>. Aby wybudzić BMS, podłącz na <span class="num">1–2 s</span> ładowarkę USB-C do modułu <code>Hailege 2S</code> — napięcie na <code>P+</code> / <code>P-</code> natychmiast się pojawi.</li>
             </ol>
+
+            <div class="diagram-grid">
+              <figure class="diagram diagram-wide">
+                <button type="button" class="diagram-trigger diagram-trigger--paper" data-title="Kompletny schemat zasilania G-Wii: 2S2P 18650, BMS 2S 20A, Hailege USB-C, RS-101-7C i 5× MP1584EN">
+                  <img src="./assets/diag-zasilanie-schemat.svg" alt="Kompletny schemat zasilania G-Wii od 4 ogniw 18650 2S2P przez BMS 2S 20A (kolejność B-, BM, B+), ładowarkę Hailege 2S USB-C przed wyłącznikiem RS-101-7C i 5 przetwornic MP1584EN wraz z ostrzeżeniem o masie BMS P- i wylutowaniu U4" width="1120" height="760" loading="lazy">
+                </button>
+                <figcaption>Kompletny tor zasilania <code>G-Wii</code>: pakiet <code>4× 18650 (2S2P)</code> → <code>BMS 2S 20A</code> → <code>Hailege 2S USB-C</code> (przed wyłącznikiem) → <code>RS-101-7C</code> → <code>5× MP1584EN</code>.</figcaption>
+                <ul class="diagram-legend">
+                  <li><strong>Kolejność lutowania BMS:</strong> najpierw <code>1. B-</code> (<span class="num">0 V</span>), potem <code>2. BM</code> (<span class="num">~3,7 V</span>), na końcu <code>3. B+</code> (<span class="num">~7,4 V</span>). Przy pierwszym złożeniu wybudź BMS impulsem USB-C (<span class="num">1–2 s</span>).</li>
+                  <li><strong>Krytyczna separacja masy (<code>B-</code> vs <code>P-</code>):</strong> <code>B-</code> pakietu idzie wyłącznie do <code>BMS B-</code>; wszystkie masy systemu i ładowarki (<code>BAT-</code>, <code>MP1584EN IN-</code>, <code>Wii GND</code>) łączą się wyłącznie przez <code>BMS P-</code>.</li>
+                  <li><strong>Ładowarka przed wyłącznikiem:</strong> <code>Hailege 2S USB-C</code> (<code>BAT+ → P+</code>, <code>BAT- → P-</code>) wpięta przed <code>RS-101-7C</code>; z powodu braku <em>Power Path</em> ładuj wyłącznie przy wyłączniku na OFF.</li>
+                  <li><strong>Wyłącznik <code>RS-101-7C</code> i <code>5× MP1584EN</code>:</strong> wpięty szeregowo tylko na dodatniej linii <code>P+</code>; wyjścia z kondensatorami low-ESR <span class="num">100–470 µF</span> zasilają kolejno <span class="num">1,00 / 1,15 / 1,80 / 3,30 / 5,00 V</span>.</li>
+                  <li><strong>Uwaga przy linii <span class="num">1,80 V</span> (<code>#3</code>):</strong> przed podłączeniem <code>MP1584EN #3</code> do <code>U4/C180</code> wylutuj fabryczny stabilizator <code>U4</code> (lub odepnij jego wejście <span class="num">3,3 V</span>), aby nie walczył z przetwornicą.</li>
+                </ul>
+              </figure>
+            </div>
           </article>
         </div>
       </section>
 
       <section id="lutowanie-szyn" class="section" aria-labelledby="rails-heading">
         <div class="section-head">
-          <h2 id="rails-heading">3.4 Lutowanie szyn zasilania na przyciętej płycie Wii</h2>
+          <h2 id="rails-heading">4.4 Lutowanie szyn zasilania na przyciętej płycie Wii</h2>
         </div>
 
         <p>Wszystkie szyny zasilające prowadź możliwie krótkimi, grubszymi przewodami (szczególnie <code>1.00 V</code>, <code>1.15 V</code>, <code>3.30 V</code> i <code>GND</code>), żeby ograniczyć spadki napięcia pod obciążeniem gier.</p>
@@ -287,12 +309,23 @@
               <img src="./assets/voltage_rails.png" alt="Schemat punktów lutowniczych 1.0V na C143, 1.15V na C17/C335, 1.8V na U4/C180, 3.3V na U4/C189 oraz GND" width="800" height="500" loading="lazy">
             </button>
             <figcaption>Główne punkty zasilania na płycie 4-warstwowej (<code>C143</code>, <code>C17/C335</code>, <code>U4/C180</code>, <code>C189</code>, <code>GND</code>).</figcaption>
+            <ul class="diagram-legend">
+              <li><strong>Żółty (<code>1v</code>):</strong> górny lewy pad kondensatora <code>C143</code> tuż przy GPU <code>U1</code> — wejście szyny <span class="num">1,00 V</span>.</li>
+              <li><strong>Niebieski (<code>1.15v</code>):</strong> lewy pad <code>C17</code> / <code>C335</code> poniżej CPU <code>U2</code> — wejście szyny <span class="num">1,15 V</span>.</li>
+              <li><strong>Fioletowy (<code>1.8v</code>):</strong> górna zakładka <code>U4</code> / pady <code>C4/C5</code> albo górny pad <code>C180</code> (pamiętaj o wylutowaniu <code>U4</code> przed użyciem <code>MP1584EN #3</code>!).</li>
+              <li><strong>Czerwony (<code>3.3v</code>):</strong> lewy dolny pin <code>U4</code> / pady <code>C3</code> albo lewy pad pomarańczowego kondensatora <code>C189</code> nad <code>U1</code>; czarne napisy <code>GND</code> to pola i pierścienie masy.</li>
+            </ul>
           </figure>
           <figure class="diagram">
             <button type="button" class="diagram-trigger" data-title="Referencyjny układ linii 5V oraz 3.3V przy tylnej krawędzi płyty">
               <img src="./assets/voltage_5v.png" alt="Schemat linii 5V na F3/F4/C134/FIL11/C77/C51 i 3.3V na FIL8/C68/C47 przed obcięciem tylnej krawędzi" width="800" height="500" loading="lazy">
             </button>
             <figcaption>Referencja linii <code>5 V</code> (<code>F3/F4/C134/FIL11</code>) — po cięciu OMGWTF te punkty odpadają, więc <code>5,00 V</code> prowadzisz wprost z <code>MP1584EN #5</code>.</figcaption>
+            <ul class="diagram-legend">
+              <li><strong>Pomarańczowy (<code>5v</code>):</strong> ścieżka łącząca bezpieczniki <code>F3/F4</code>, kondensator <code>C134</code> oraz filtry <code>FIL11/C77/C51</code> — cały ten obszar odpada przy cięciu <code>OMGWTF</code>.</li>
+              <li><strong>Czerwony (<code>3.3v</code>):</strong> odgałęzienie <span class="num">3,3 V</span> przy <code>FIL8/C68/C47</code> (również poza obrysem cięcia — użyj <code>C189</code> lub <code>U4</code>).</li>
+              <li><strong>Czarny (<code>GND</code>):</strong> duży pierścień masy wokół otworu montażowego — wygodny punkt kontrolny do pomiarów multimetrem.</li>
+            </ul>
           </figure>
         </div>
 
@@ -346,9 +379,10 @@
   <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-bar">
       <span id="lightbox-title" class="lightbox-title">Podgląd schematu</span>
-      <form method="dialog">
-        <button type="submit" class="btn">Zamknij (Esc)</button>
-      </form>
+      <div class="lightbox-actions">
+        <button id="lightbox-zoom" type="button" class="btn" aria-pressed="false">Powiększ 1:1</button>
+        <form method="dialog"><button type="submit" class="btn">Zamknij (Esc)</button></form>
+      </div>
     </div>
     <div class="lightbox-body">
       <img id="lightbox-img" alt="">

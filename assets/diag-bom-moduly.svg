@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" role="img" aria-labelledby="bom-title bom-desc">
+  <title id="bom-title">Wizualny przewodnik rozpoznawania 6 kluczowych modułów BOM</title>
+  <desc id="bom-desc">Schemat identyfikacyjny modułów MP1584EN, BMS 2S 20A, Hailege 2S USB-C, PAM8403, zestawu ekranu AT050TN22 V.1 z płytką OSD oraz wyłącznika RS-101-7C i blaszek z koszyka AKC-05240.</desc>
+
+  <!-- Opaque Technical Paper Background -->
+  <rect width="100%" height="100%" fill="#fcfcfd"/>
+  <rect x="8" y="8" width="1104" height="704" rx="8" fill="#fcfcfd" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="20" width="1072" height="56" rx="6" fill="#f6f7f9" stroke="#d4dae3" stroke-width="1.5"/>
+  <text x="42" y="45" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="20" font-weight="700" fill="#171a20">Rozpoznawanie 6 kluczowych modułów z listy zakupów (BOM)</text>
+  <text x="42" y="65" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" fill="#4f5664">Jak odróżnić płytki po wyjęciu z paczki, gdzie są piny wejścia/wyjścia i czego bezwzględnie unikać przed lutowaniem</text>
+
+  <!-- CARD 1: MP1584EN -->
+  <rect x="24" y="94" width="344" height="292" rx="6" fill="#f6f7f9" stroke="#0f4c81" stroke-width="1.8"/>
+  <circle cx="44" cy="116" r="11" fill="#0f4c81"/>
+  <text x="44" y="121" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">1</text>
+  <text x="64" y="121" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#171a20">Przetwornica MP1584EN (5 szt.)</text>
+
+  <!-- PCB drawing MP1584EN -->
+  <rect x="82" y="142" width="228" height="106" rx="4" fill="#156235" stroke="#171a20" stroke-width="1.5"/>
+  <!-- Pads -->
+  <circle cx="98" cy="162" r="6" fill="#fef3c7" stroke="#171a20" stroke-width="1"/>
+  <circle cx="98" cy="226" r="6" fill="#fef3c7" stroke="#171a20" stroke-width="1"/>
+  <circle cx="294" cy="162" r="6" fill="#fef3c7" stroke="#171a20" stroke-width="1"/>
+  <circle cx="294" cy="226" r="6" fill="#fef3c7" stroke="#171a20" stroke-width="1"/>
+  <text x="112" y="167" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">IN+</text>
+  <text x="112" y="231" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">IN-</text>
+  <text x="248" y="167" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">OUT+</text>
+  <text x="248" y="231" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">OUT-</text>
+  <!-- Inductor + Pot -->
+  <rect x="148" y="156" width="54" height="46" rx="4" fill="#4f5664" stroke="#171a20" stroke-width="1.2"/>
+  <text x="175" y="184" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="700" fill="#fcfcfd">4R7</text>
+  <rect x="214" y="184" width="28" height="28" rx="3" fill="#d4dae3" stroke="#171a20" stroke-width="1.2"/>
+  <circle cx="228" cy="198" r="8" fill="#4f5664"/>
+  <line x1="223" y1="198" x2="233" y2="198" stroke="#fcfcfd" stroke-width="2"/>
+  <text x="196" y="238" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#fcfcfd">22×17 mm</text>
+
+  <text x="40" y="274" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="700" fill="#0f4c81">Napięcia: 1,00 / 1,15 / 1,80 / 3,30 / 5,00 V</text>
+  <text x="40" y="296" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Kalibruj multimetrem PRZED lutowaniem do Wii.</text>
+  <text x="40" y="316" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Śrubkę potka zablokuj lakierem lub zamień</text>
+  <text x="40" y="334" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">  na stały rezystor; dodaj kondensator low-ESR.</text>
+  <text x="40" y="362" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#b91c1c">ZAKAZ LM2596 (nie schodzi do 1,00 V!)</text>
+
+  <!-- CARD 2: BMS 2S 20A -->
+  <rect x="388" y="94" width="344" height="292" rx="6" fill="#f6f7f9" stroke="#171a20" stroke-width="1.8"/>
+  <circle cx="408" cy="116" r="11" fill="#0f4c81"/>
+  <text x="408" y="121" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">2</text>
+  <text x="428" y="121" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#171a20">BMS 2S 20A (Balance Version)</text>
+
+  <!-- PCB drawing BMS -->
+  <rect x="442" y="142" width="236" height="106" rx="4" fill="#eceff3" stroke="#171a20" stroke-width="1.5"/>
+  <!-- Left pads B-, BM, B+ -->
+  <rect x="448" y="152" width="34" height="22" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+  <text x="465" y="167" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#171a20">B-</text>
+  <rect x="448" y="184" width="34" height="22" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+  <text x="465" y="199" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#171a20">BM</text>
+  <rect x="448" y="216" width="34" height="22" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+  <text x="465" y="231" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#171a20">B+</text>
+  <!-- Center MOSFETs & Balancer -->
+  <rect x="518" y="162" width="28" height="28" rx="2" fill="#171a20"/>
+  <rect x="554" y="162" width="28" height="28" rx="2" fill="#171a20"/>
+  <text x="550" y="212" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="600" fill="#4f5664">MOSFET +</text>
+  <text x="550" y="226" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="600" fill="#4f5664">Balanser</text>
+  <!-- Right pads P+, P- -->
+  <rect x="636" y="160" width="34" height="24" rx="2" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+  <text x="653" y="177" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#b91c1c">P+</text>
+  <rect x="636" y="206" width="34" height="24" rx="2" fill="#e4e8ee" stroke="#171a20" stroke-width="1.2"/>
+  <text x="653" y="223" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#171a20">P-</text>
+
+  <text x="404" y="274" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="700" fill="#156235">Kolejność lutowania: 1. B- → 2. BM → 3. B+</text>
+  <text x="404" y="296" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• BM = środkowy punkt między parami (~3,7 V).</text>
+  <text x="404" y="316" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Masa całego Wii i ładowarki idzie TYLKO z P-.</text>
+  <text x="404" y="336" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Po złożeniu daje 0 V — wybudź impulsowo</text>
+  <text x="404" y="356" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">  ładowarką USB-C przez 1–2 s na P+/P-.</text>
+
+  <!-- CARD 3: Hailege 2S USB-C -->
+  <rect x="752" y="94" width="344" height="292" rx="6" fill="#f6f7f9" stroke="#b45309" stroke-width="1.8"/>
+  <circle cx="772" cy="116" r="11" fill="#b45309"/>
+  <text x="772" y="121" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">3</text>
+  <text x="792" y="121" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#171a20">Ładowarka Hailege 2S USB-C</text>
+
+  <!-- PCB drawing Charger -->
+  <rect x="814" y="142" width="220" height="106" rx="4" fill="#171a20" stroke="#4f5664" stroke-width="1.5"/>
+  <!-- USB-C port -->
+  <rect x="796" y="172" width="44" height="44" rx="4" fill="#d4dae3" stroke="#4f5664" stroke-width="1.5"/>
+  <text x="818" y="198" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="700" fill="#171a20">USB-C</text>
+  <!-- Inductor & LEDs -->
+  <rect x="876" y="164" width="44" height="36" rx="3" fill="#4f5664"/>
+  <text x="898" y="186" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#fcfcfd">2R2</text>
+  <circle cx="890" cy="218" r="5" fill="#b91c1c"/>
+  <circle cx="910" cy="218" r="5" fill="#156235"/>
+  <text x="900" y="238" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#d4dae3">LED ładowania</text>
+  <!-- BAT+ / BAT- -->
+  <rect x="980" y="158" width="46" height="24" rx="2" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+  <text x="1003" y="175" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#b91c1c">BAT+</text>
+  <rect x="980" y="204" width="46" height="24" rx="2" fill="#e4e8ee" stroke="#171a20" stroke-width="1.2"/>
+  <text x="1003" y="221" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#171a20">BAT-</text>
+
+  <text x="768" y="274" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="700" fill="#0f4c81">Ładowanie 2S do 8,40 V z 5 V USB-C</text>
+  <text x="768" y="296" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Lutuj BAT+ → BMS P+ i BAT- → BMS P-</text>
+  <text x="768" y="314" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">  PRZED wyłącznikiem głównym RS-101-7C.</text>
+  <text x="768" y="340" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#b91c1c">• BRAK Power Path: ładuj wyłącznie przy</text>
+  <text x="768" y="358" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#b91c1c">  wyłączniku ustawionym na OFF!</text>
+
+  <!-- CARD 4: PAM8403 -->
+  <rect x="24" y="404" width="344" height="292" rx="6" fill="#f6f7f9" stroke="#c2410c" stroke-width="1.8"/>
+  <circle cx="44" cy="426" r="11" fill="#c2410c"/>
+  <text x="44" y="431" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">4</text>
+  <text x="64" y="431" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#171a20">Wzmacniacz PAM8403 (BTL 2×3 W)</text>
+
+  <!-- PCB drawing PAM8403 -->
+  <rect x="82" y="452" width="228" height="106" rx="4" fill="#b91c1c" stroke="#171a20" stroke-width="1.5"/>
+  <!-- Potentiometer knob -->
+  <circle cx="110" cy="505" r="18" fill="#d4dae3" stroke="#171a20" stroke-width="1.5"/>
+  <text x="110" y="509" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#171a20">VOL</text>
+  <!-- Bottom input pins -->
+  <rect x="148" y="532" width="76" height="22" rx="2" fill="#fcfcfd"/>
+  <text x="186" y="547" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#171a20">L  G  R  +5V -</text>
+  <!-- Top/Right speaker outputs -->
+  <rect x="242" y="462" width="60" height="36" rx="2" fill="#fef3c7" stroke="#171a20" stroke-width="1"/>
+  <text x="272" y="484" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#171a20">L+ / L-</text>
+  <rect x="242" y="508" width="60" height="36" rx="2" fill="#fef3c7" stroke="#171a20" stroke-width="1"/>
+  <text x="272" y="530" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#171a20">R+ / R-</text>
+
+  <text x="40" y="584" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="700" fill="#c2410c">Zasilanie: 5,00 V | Głośniki: 2× 28 mm 8 Ω 1 W</text>
+  <text x="40" y="606" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Wejście L/G/R przewodem ekranowanym z AVE 43/39.</text>
+  <text x="40" y="626" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Oś potka pasuje w otwór Ø 7,24–7,5 mm w obudowie.</text>
+  <text x="40" y="654" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#b91c1c">• Mostek BTL: L- oraz R- NIGDY do masy GND!</text>
+
+  <!-- CARD 5: AT050TN22 V.1 + Sterownik + OSD -->
+  <rect x="388" y="404" width="344" height="292" rx="6" fill="#f6f7f9" stroke="#0f4c81" stroke-width="1.8"/>
+  <circle cx="408" cy="426" r="11" fill="#0f4c81"/>
+  <text x="408" y="431" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">5</text>
+  <text x="428" y="431" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#171a20">Ekran AT050TN22 V.1 + Sterownik + OSD</text>
+
+  <!-- LCD + Driver + OSD schematic -->
+  <rect x="406" y="452" width="122" height="96" rx="4" fill="#e4e8ee" stroke="#0f4c81" stroke-width="1.8"/>
+  <text x="467" y="492" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#171a20">Panel 5" 4:3</text>
+  <text x="467" y="510" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#4f5664">118 × 89 mm</text>
+  <text x="467" y="528" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#0f4c81">640×480</text>
+  <!-- Ribbon FFC -->
+  <rect x="528" y="488" width="22" height="24" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+  <!-- Driver PCB -->
+  <rect x="550" y="456" width="100" height="88" rx="4" fill="#156235" stroke="#171a20" stroke-width="1.5"/>
+  <text x="600" y="482" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#fcfcfd">Sterownik</text>
+  <text x="600" y="500" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#fcfcfd">VGA + AV</text>
+  <text x="600" y="518" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#fef3c7">6,8–8,4V / 5V</text>
+  <!-- OSD board -->
+  <rect x="664" y="464" width="50" height="72" rx="3" fill="#eceff3" stroke="#171a20" stroke-width="1.2"/>
+  <text x="689" y="488" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#171a20">OSD</text>
+  <circle cx="689" cy="504" r="4" fill="#4f5664"/><circle cx="689" cy="518" r="4" fill="#4f5664"/>
+
+  <text x="404" y="582" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="700" fill="#0f4c81">Natywne VGA RGBHV + kopia AV do Etapu A</text>
+  <text x="404" y="604" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#171a20">• Sprawdź stabilność przy 6,8–8,4 V</text>
+  <text x="404" y="621" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#171a20">  (lub zasil z przetwornicy 5,00 V).</text>
+  <text x="404" y="643" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#171a20">• Płytką OSD ustaw format 4:3, pozycję i jasność.</text>
+  <text x="404" y="665" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#4f5664">• Wariant 800×480 (81,20 zł): tylko Composite AV.</text>
+
+  <!-- CARD 6: RS-101-7C + AKC-05240 -->
+  <rect x="752" y="404" width="344" height="292" rx="6" fill="#f6f7f9" stroke="#171a20" stroke-width="1.8"/>
+  <circle cx="772" cy="426" r="11" fill="#171a20"/>
+  <text x="772" y="431" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">6</text>
+  <text x="792" y="431" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="15" font-weight="700" fill="#171a20">RS-101-7C + blaszki AKC-05240</text>
+
+  <!-- Rocker Switch RS-101-7C -->
+  <rect x="782" y="456" width="96" height="72" rx="4" fill="#171a20" stroke="#4f5664" stroke-width="1.5"/>
+  <text x="830" y="484" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">ON / OFF</text>
+  <text x="830" y="504" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#d4dae3">19 × 13 mm</text>
+  <rect x="802" y="528" width="12" height="18" fill="#d4dae3" stroke="#4f5664" stroke-width="1"/>
+  <rect x="846" y="528" width="12" height="18" fill="#d4dae3" stroke="#4f5664" stroke-width="1"/>
+  <text x="830" y="560" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#171a20">6 A (2 piny)</text>
+
+  <!-- Battery Contacts extracted from AKC-05240 -->
+  <rect x="910" y="456" width="156" height="90" rx="4" fill="#eceff3" stroke="#4f5664" stroke-width="1.5"/>
+  <text x="988" y="476" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#171a20">Wyjęte blaszki</text>
+  <path d="M936 492 V526 H954 M936 508 H952" stroke="#171a20" stroke-width="3" fill="none"/>
+  <path d="M1006 492 V526 M1006 508 L1024 500 L1012 512 L1026 520" stroke="#171a20" stroke-width="2.5" fill="none"/>
+  <text x="988" y="538" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#4f5664">z koszyków AKC-05240</text>
+
+  <text x="768" y="584" font-family="'IBM Plex Mono', monospace" font-size="12.5" font-weight="700" fill="#171a20">Otwór RS-101-7C: 19×13 mm poza strefą LCD</text>
+  <text x="768" y="606" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Wyłącznik przerywa TYLKO linię dodatnią</text>
+  <text x="768" y="624" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">  BMS P+ → MP1584EN IN+ (za ładowarką).</text>
+  <text x="768" y="648" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Wyrzuć plastik koszyka — lutuj grube kable</text>
+  <text x="768" y="666" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">  wprost do metalowych blaszek stykowych.</text>
+</svg>

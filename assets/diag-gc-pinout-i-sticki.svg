@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 780" width="1120" height="780" role="img" aria-labelledby="title-gc-pinout desc-gc-pinout">
+  <title id="title-gc-pinout">Pełny pinout układu CNT-DOL, podłączenie przycisków, gałek ALPS oraz mostkowanie L Pot / R Pot</title>
+  <desc id="desc-gc-pinout">Schemat wyprowadzeń 44-nóżkowego układu CNT-DOL z zaznaczoną linią cięcia PCB i rezonatorem Y1, schemat aktywnych stanem niskim przycisków, 3-pinowych potencjometrów osi ALPS oraz zasada zwierania L Pot i R Pot do GND.</desc>
+  <defs>
+    <marker id="arr-bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+    </marker>
+    <marker id="arr-gr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#156235"/>
+    </marker>
+    <marker id="arr-rd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#fcfcfd"/>
+  <rect x="8" y="8" width="1104" height="764" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="24" y="38" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="20" font-weight="700" fill="#171a20">6.2 Pinout układu CNT-DOL (DOL-003), gałki ALPS oraz piny L Pot / R Pot</text>
+  <text x="24" y="59" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" fill="#4f5664">Polski schemat wszystkich 4 krawędzi CNT-DOL wraz ze strefą cięcia PCB, zasadą działania switchy i podłączeniem potencjometrów</text>
+
+  <!-- LEFT PANEL: CNT-DOL PINOUT + CUT LINE -->
+  <rect x="24" y="74" width="536" height="474" rx="6" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="74" width="536" height="30" rx="6" fill="#0f4c81"/>
+  <rect x="24" y="96" width="536" height="8" fill="#0f4c81"/>
+  <text x="38" y="94" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fcfcfd">1. Wyprowadzenia CNT-DOL (0535UP006 D9U67) i linia cięcia PCB</text>
+
+  <!-- Green dashed keep boundary -->
+  <rect x="40" y="142" width="504" height="320" rx="10" fill="#ecfdf3" fill-opacity="0.55" stroke="#156235" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="292" y="480" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#156235">Linia cięcia PCB dawcy: ZACHOWAJ CNT-DOL + kwarc Y1 + kondensatory RC</text>
+  <text x="292" y="496" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#4f5664">(Wylutuj suwaki L/R, silniczek wibracji oraz stickboxy ALPS; odetnij puste krawędzie PCB)</text>
+
+  <!-- Chip Package -->
+  <rect x="184" y="246" width="184" height="164" rx="6" fill="#171a20"/>
+  <circle cx="202" cy="264" r="7" fill="#94a3b8"/>
+  <text x="276" y="318" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="14" font-weight="700" fill="#fcfcfd">CNT-DOL</text>
+  <text x="276" y="336" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#cbd5e1">0535UP006 D9U67</text>
+  <text x="276" y="354" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#94a3b8">44 piny (11 na krawędź)</text>
+
+  <!-- Y1 Resonator near chip -->
+  <rect x="56" y="160" width="68" height="38" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+  <text x="90" y="176" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#92400e">Y1 + RC</text>
+  <text x="90" y="191" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#b91c1c">ZOSTAWIĆ!</text>
+
+  <!-- TOP EDGE PINS (11 pins: x = 196..356 step 16) -->
+  <!-- 1: L Tact, 2: NC, 3: NC, 4: 3.3V, 5: NC, 6: GND, 7: Data In, 8: GND, 9: X, 10: GND, 11: Y -->
+  <g font-family="'IBM Plex Mono', monospace" font-size="9" font-weight="600">
+    <rect x="193" y="224" width="6" height="22" fill="#0f4c81"/><text x="196" y="218" text-anchor="start" transform="rotate(-55 196 218)" fill="#0f4c81">L Tact</text>
+    <rect x="209" y="224" width="6" height="22" fill="#cbd5e1"/>
+    <rect x="225" y="224" width="6" height="22" fill="#cbd5e1"/>
+    <rect x="241" y="224" width="6" height="22" fill="#b91c1c"/><text x="244" y="218" text-anchor="start" transform="rotate(-55 244 218)" fill="#b91c1c">3.3V</text>
+    <rect x="257" y="224" width="6" height="22" fill="#cbd5e1"/>
+    <rect x="273" y="224" width="6" height="22" fill="#171a20"/><text x="276" y="218" text-anchor="start" transform="rotate(-55 276 218)" fill="#171a20">GND</text>
+    <rect x="289" y="224" width="6" height="22" fill="#7c3aed"/><text x="292" y="218" text-anchor="start" transform="rotate(-55 292 218)" fill="#6d28d9">Data In</text>
+    <rect x="305" y="224" width="6" height="22" fill="#171a20"/><text x="308" y="218" text-anchor="start" transform="rotate(-55 308 218)" fill="#171a20">GND</text>
+    <rect x="321" y="224" width="6" height="22" fill="#0f4c81"/><text x="324" y="218" text-anchor="start" transform="rotate(-55 324 218)" fill="#0f4c81">X</text>
+    <rect x="337" y="224" width="6" height="22" fill="#171a20"/><text x="340" y="218" text-anchor="start" transform="rotate(-55 340 218)" fill="#171a20">GND</text>
+    <rect x="353" y="224" width="6" height="22" fill="#0f4c81"/><text x="356" y="218" text-anchor="start" transform="rotate(-55 356 218)" fill="#0f4c81">Y</text>
+  </g>
+  <text x="292" y="128" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#171a20">Góra: L Tact | 3.3V | Data In | X | Y</text>
+
+  <!-- RIGHT EDGE PINS (11 pins: y = 258..398 step 14) -->
+  <!-- 1: NC, 2: NC, 3: NC, 4: R Tact, 5: GND, 6: Z, 7: R1/R2, 8: 3.3V, 9: R6, 10: A, 11: B -->
+  <g font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600">
+    <rect x="368" y="255" width="22" height="6" fill="#cbd5e1"/>
+    <rect x="368" y="269" width="22" height="6" fill="#cbd5e1"/>
+    <rect x="368" y="283" width="22" height="6" fill="#cbd5e1"/>
+    <rect x="368" y="297" width="22" height="6" fill="#0f4c81"/><text x="396" y="303" fill="#0f4c81">R Tact</text>
+    <rect x="368" y="311" width="22" height="6" fill="#171a20"/><text x="396" y="317" fill="#171a20">GND</text>
+    <rect x="368" y="325" width="22" height="6" fill="#0f4c81"/><text x="396" y="331" fill="#0f4c81">Z</text>
+    <rect x="368" y="339" width="22" height="6" fill="#b45309"/><text x="396" y="345" fill="#b45309">R1/R2 Rumble (wolne)</text>
+    <rect x="368" y="353" width="22" height="6" fill="#b91c1c"/><text x="396" y="359" fill="#b91c1c">3.3V</text>
+    <rect x="368" y="367" width="22" height="6" fill="#b45309"/><text x="396" y="373" fill="#b45309">R6 Rumble (wolne)</text>
+    <rect x="368" y="381" width="22" height="6" fill="#0f4c81"/><text x="396" y="387" fill="#0f4c81">A</text>
+    <rect x="368" y="395" width="22" height="6" fill="#0f4c81"/><text x="396" y="401" fill="#0f4c81">B</text>
+  </g>
+
+  <!-- LEFT EDGE PINS (11 pins: y = 258..398 step 14) -->
+  <!-- 1: D-Left, 2: D-Up, 3: GND, 4: D-Right, 5: 3.3V, 6: D-Down, 7: NC, 8: Start, 9: 3.3V, 10: NC, 11: NC -->
+  <g font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600" text-anchor="end">
+    <rect x="162" y="255" width="22" height="6" fill="#0f4c81"/><text x="156" y="261" fill="#0f4c81">D-Pad Lewo</text>
+    <rect x="162" y="269" width="22" height="6" fill="#0f4c81"/><text x="156" y="275" fill="#0f4c81">D-Pad Góra</text>
+    <rect x="162" y="283" width="22" height="6" fill="#171a20"/><text x="156" y="289" fill="#171a20">GND</text>
+    <rect x="162" y="297" width="22" height="6" fill="#0f4c81"/><text x="156" y="303" fill="#0f4c81">D-Pad Prawo</text>
+    <rect x="162" y="311" width="22" height="6" fill="#b91c1c"/><text x="156" y="317" fill="#b91c1c">3.3V</text>
+    <rect x="162" y="325" width="22" height="6" fill="#0f4c81"/><text x="156" y="331" fill="#0f4c81">D-Pad Dół</text>
+    <rect x="162" y="339" width="22" height="6" fill="#cbd5e1"/>
+    <rect x="162" y="353" width="22" height="6" fill="#0f4c81"/><text x="156" y="359" fill="#0f4c81">Start</text>
+    <rect x="162" y="367" width="22" height="6" fill="#b91c1c"/><text x="156" y="373" fill="#b91c1c">3.3V</text>
+    <rect x="162" y="381" width="22" height="6" fill="#cbd5e1"/>
+    <rect x="162" y="395" width="22" height="6" fill="#cbd5e1"/>
+  </g>
+
+  <!-- BOTTOM EDGE PINS (11 pins: x = 196..356 step 16) -->
+  <!-- 1: 3.3V, 2: GND, 3: L Pot, 4: AX, 5: AY, 6: CX, 7: CY, 8: GND, 9: GND, 10: GND, 11: R Pot -->
+  <g font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600">
+    <rect x="193" y="410" width="6" height="22" fill="#b91c1c"/>
+    <rect x="209" y="410" width="6" height="22" fill="#171a20"/>
+    <rect x="225" y="410" width="6" height="22" fill="#b45309"/>
+    <rect x="241" y="410" width="6" height="22" fill="#156235"/>
+    <rect x="257" y="410" width="6" height="22" fill="#156235"/>
+    <rect x="273" y="410" width="6" height="22" fill="#156235"/>
+    <rect x="289" y="410" width="6" height="22" fill="#156235"/>
+    <rect x="305" y="410" width="6" height="22" fill="#171a20"/>
+    <rect x="321" y="410" width="6" height="22" fill="#171a20"/>
+    <rect x="337" y="410" width="6" height="22" fill="#171a20"/>
+    <rect x="353" y="410" width="6" height="22" fill="#b45309"/>
+  </g>
+  <!-- Leader lines from bottom pins to clean horizontal labels -->
+  <line x1="196" y1="432" x2="148" y2="443" stroke="#b91c1c" stroke-width="1"/>
+  <line x1="212" y1="432" x2="184" y2="443" stroke="#171a20" stroke-width="1"/>
+  <line x1="228" y1="432" x2="218" y2="443" stroke="#b45309" stroke-width="1"/>
+  <line x1="356" y1="432" x2="394" y2="443" stroke="#b45309" stroke-width="1"/>
+  <text x="145" y="454" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600" fill="#b91c1c">3.3V</text>
+  <text x="182" y="454" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600" fill="#171a20">GND</text>
+  <text x="216" y="454" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="700" fill="#b45309">L Pot</text>
+  <text x="276" y="454" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="700" fill="#156235">AX AY CX CY</text>
+  <text x="336" y="454" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="600" fill="#171a20">3×GND</text>
+  <text x="394" y="454" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="700" fill="#b45309">R Pot</text>
+
+  <!-- Note box inside bottom of Left Panel -->
+  <rect x="38" y="508" width="508" height="32" rx="4" fill="#fcfcfd" stroke="#cbd5e1"/>
+  <text x="50" y="528" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">Wskazówka: łatwiej skrobać soldermaskę przy padach niż lutować wprost do nóżek QFP.</text>
+
+  <!-- RIGHT-TOP PANEL: BUTTONS ACTIVE-LOW + CLONE WARNING -->
+  <rect x="576" y="74" width="520" height="224" rx="6" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="576" y="74" width="520" height="30" rx="6" fill="#0f4c81"/>
+  <rect x="576" y="96" width="520" height="8" fill="#0f4c81"/>
+  <text x="590" y="94" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#fcfcfd">2. Przyciski (A, B, X, Y, Z, Start, D-Pad, L/R Tact): do GND</text>
+
+  <!-- Button schematic -->
+  <rect x="590" y="116" width="492" height="106" rx="5" fill="#fcfcfd" stroke="#cbd5e1"/>
+  <rect x="606" y="138" width="118" height="62" rx="4" fill="#171a20"/>
+  <text x="665" y="164" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">CNT-DOL</text>
+  <text x="665" y="182" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#94a3b8">Pin sygnałowy</text>
+
+  <line x1="724" y1="168" x2="796" y2="168" stroke="#0f4c81" stroke-width="2.5" marker-end="url(#arr-bl)"/>
+  <text x="760" y="158" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#0f4c81">np. A / B</text>
+
+  <!-- Tact switch symbol -->
+  <circle cx="804" cy="168" r="4" fill="#0f4c81"/>
+  <line x1="806" y1="165" x2="844" y2="148" stroke="#171a20" stroke-width="2.5"/>
+  <circle cx="848" cy="168" r="4" fill="#171a20"/>
+  <text x="826" y="192" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#171a20">Switch Tact</text>
+  <text x="826" y="206" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#4f5664">(lub gumka)</text>
+
+  <line x1="852" y1="168" x2="928" y2="168" stroke="#171a20" stroke-width="2.5"/>
+  <!-- GND Symbol -->
+  <line x1="928" y1="154" x2="928" y2="182" stroke="#171a20" stroke-width="2.5"/>
+  <line x1="936" y1="159" x2="936" y2="177" stroke="#171a20" stroke-width="2"/>
+  <line x1="944" y1="164" x2="944" y2="172" stroke="#171a20" stroke-width="1.5"/>
+  <text x="954" y="172" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#171a20">Wspólne GND</text>
+
+  <!-- Warning inside Right-Top -->
+  <rect x="590" y="230" width="492" height="58" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+  <text x="602" y="250" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">UWAGA na klony / Bigben przed lutowaniem!</text>
+  <text x="602" y="267" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">Sprawdź multimetrem (ciągłość), czy 1 noga przycisku łączy się ze wspólnym GND.</text>
+  <text x="602" y="282" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#4f5664">Jeśli płytka ma skanowaną matrycę wiersz–kolumna, NIE zwieraj do GND!</text>
+
+  <!-- RIGHT-MIDDLE PANEL: ALPS JOYSTICKS (AX, AY, CX, CY) -->
+  <rect x="576" y="310" width="520" height="238" rx="6" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="576" y="310" width="520" height="30" rx="6" fill="#156235"/>
+  <rect x="576" y="332" width="520" height="8" fill="#156235"/>
+  <text x="590" y="330" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fcfcfd">3. Gałki ALPS: podłączenie potencjometrów X/Y (AX, AY, CX, CY)</text>
+
+  <!-- Potentiometer Schematic -->
+  <rect x="590" y="350" width="492" height="130" rx="5" fill="#fcfcfd" stroke="#cbd5e1"/>
+  <!-- Potentiometer block -->
+  <rect x="602" y="358" width="164" height="114" rx="5" fill="#ecfdf3" stroke="#156235" stroke-width="1.5"/>
+  <text x="684" y="376" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#156235">Potencjometr ALPS</text>
+  <text x="684" y="391" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#4f5664">(osobno dla X i dla Y)</text>
+  <line x1="612" y1="399" x2="756" y2="399" stroke="#bbf7d0" stroke-width="1.2"/>
+  <circle cx="766" cy="415" r="5" fill="#b91c1c"/>
+  <circle cx="766" cy="438" r="5" fill="#156235"/>
+  <circle cx="766" cy="461" r="5" fill="#171a20"/>
+  <text x="754" y="419" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#b91c1c">Pin 1 (zewn.)</text>
+  <text x="754" y="442" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#156235">Pin 2 (środek)</text>
+  <text x="754" y="465" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#171a20">Pin 3 (zewn.)</text>
+
+  <!-- Wires from Potentiometer to CNT-DOL -->
+  <line x1="771" y1="415" x2="872" y2="415" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arr-rd)"/>
+  <text x="822" y="409" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#b91c1c">+3.30 V</text>
+
+  <line x1="771" y1="438" x2="872" y2="438" stroke="#156235" stroke-width="2.4" marker-end="url(#arr-gr)"/>
+  <text x="822" y="432" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#156235">Wiper (suwak)</text>
+
+  <line x1="771" y1="461" x2="872" y2="461" stroke="#171a20" stroke-width="2.2"/>
+  <text x="822" y="455" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#171a20">GND</text>
+
+  <!-- Destination labels -->
+  <rect x="878" y="366" width="194" height="100" rx="4" fill="#eef4fb" stroke="#0f4c81"/>
+  <text x="975" y="386" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f4c81">Do pinów CNT-DOL:</text>
+  <text x="888" y="408" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#171a20">• Lewa gałka: AX, AY</text>
+  <text x="888" y="427" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#171a20">• C-Stick:    CX, CY</text>
+  <text x="888" y="451" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="9.5" fill="#4f5664">4 łapki narożne = tylko mocowanie!</text>
+
+  <rect x="590" y="488" width="492" height="48" rx="5" fill="#eef4fb" stroke="#0f4c81" stroke-width="1"/>
+  <text x="602" y="508" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f4c81">Jak odwrócić kierunek osi (np. gdy gałka działa „do góry nogami”)?</text>
+  <text x="602" y="525" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">Zamień skrajne piny (3.3V ↔ GND) na potencjometrze — środek (Wiper) zostaje.</text>
+
+  <!-- BOTTOM FULL-WIDTH PANEL: L POT / R POT ANALOG SLIDERS FIX -->
+  <rect x="24" y="560" width="1072" height="172" rx="6" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="560" width="1072" height="30" rx="6" fill="#b91c1c"/>
+  <rect x="24" y="582" width="1072" height="8" fill="#b91c1c"/>
+  <text x="38" y="580" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fcfcfd">4. KRYTYCZNE: Piny L Pot oraz R Pot po wylutowaniu suwaków analogowych L / R</text>
+
+  <!-- Sub-box A: Mistake -->
+  <rect x="38" y="602" width="320" height="116" rx="5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.4"/>
+  <text x="198" y="622" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">BŁĄD: Piny L Pot / R Pot wiszą luźno</text>
+  <text x="50" y="644" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Napięcie pływa między 0 V a 3,3 V.</text>
+  <text x="50" y="663" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• CNT-DOL widzi losowe, ciągłe</text>
+  <text x="50" y="679" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">  wciśnięcia spustów L / R w grach!</text>
+  <text x="50" y="701" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#4f5664">• Podanie 3,3 V = spust wciśnięty na 100%!</text>
+
+  <!-- Sub-box B: Standard G-Wii Fix -->
+  <rect x="372" y="602" width="388" height="116" rx="5" fill="#ecfdf3" stroke="#156235" stroke-width="1.6"/>
+  <text x="566" y="622" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#156235">POPRAWNIE (G-Wii Tact L/R): Mostek do GND</text>
+  <!-- Mini wiring diagram -->
+  <rect x="388" y="636" width="126" height="38" rx="4" fill="#171a20"/>
+  <text x="451" y="653" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#fcfcfd">L Pot / R Pot</text>
+  <text x="451" y="667" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#cbd5e1">(pad suwaka Wiper)</text>
+  <line x1="514" y1="655" x2="604" y2="655" stroke="#171a20" stroke-width="2.5"/>
+  <rect x="536" y="644" width="46" height="20" rx="3" fill="#fcfcfd" stroke="#156235"/>
+  <text x="559" y="658" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" font-weight="700" fill="#156235">0–10kΩ</text>
+  <rect x="606" y="636" width="138" height="38" rx="4" fill="#fcfcfd" stroke="#171a20"/>
+  <text x="675" y="653" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#171a20">GND (spoczynek 0 V)</text>
+  <text x="675" y="667" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="9.5" fill="#156235">brak fałszywych L/R</text>
+  <text x="388" y="694" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">Zmostkuj pad Wiper wylutowanego suwaka L i R do GND</text>
+  <text x="388" y="709" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#4f5664">(bezpośrednio lub przez 10 kΩ) → pełny klik daje L/R Tact.</text>
+
+  <!-- Sub-box C: Optional Dual-Tact -->
+  <rect x="774" y="602" width="308" height="116" rx="5" fill="#eef4fb" stroke="#0f4c81" stroke-width="1.3"/>
+  <text x="928" y="622" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f4c81">OPCJA: Dual-Tact / pół-wciśnięcie</text>
+  <text x="786" y="643" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">Dla gier wymagających miękkiego L/R</text>
+  <text x="786" y="658" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">(np. Super Mario Sunshine):</text>
+  <text x="786" y="676" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#0f4c81">• Spoczynek: L/R Pot przez 10 kΩ do GND.</text>
+  <text x="786" y="692" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#0f4c81">• Dodatkowy tact: podaje 3.3V przez dzielnik</text>
+  <text x="786" y="707" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#4f5664">  (np. ~1,6 V) dla lekkiego wciśnięcia.</text>
+
+  <!-- Legend Strip -->
+  <rect x="24" y="742" width="1072" height="24" rx="4" fill="#eceff3" stroke="#cbd5e1"/>
+  <text x="38" y="758" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#171a20">Kolory pinów:</text>
+  <text x="144" y="758" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#b91c1c">■ 3.30 V</text>
+  <text x="234" y="758" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#171a20">■ GND (masa)</text>
+  <text x="352" y="758" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#0f4c81">■ Przyciski (do GND)</text>
+  <text x="518" y="758" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#156235">■ Osie ALPS (AX/AY/CX/CY)</text>
+  <text x="734" y="758" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#6d28d9">■ Data In → RA1 pin 1</text>
+  <text x="920" y="758" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#b45309">■ L/R Pot → GND</text>
+</svg>

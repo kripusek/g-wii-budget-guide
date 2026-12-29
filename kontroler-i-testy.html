@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Krok 5: Kontroler GameCube i 3-etapowy test na stole — G-Wii Budget Guide</title>
+  <title>Krok 6: Kontroler GameCube i 3-etapowy test na stole — G-Wii Budget Guide</title>
   <meta name="description" content="Przygotowanie płytki dawcy pada GameCube (CNT-DOL), lutowanie 3 przewodów do RA1 na płycie Wii oraz obowiązkowe 3 etapy testów na stole przed zamknięciem obudowy G-Wii.">
   <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,9 +59,11 @@
       <header class="page-intro">
         <p class="page-kicker">Etap 6 z 8</p>
         <h1>6. Kontroler GameCube i 3-etapowy test na stole</h1>
-        <p>Zanim włożysz elektronikę do wydrukowanej obudowy, przygotujesz płytkę dawcy pada GameCube (<code>CNT-DOL</code>), podłączysz ją trzema przewodami do wewnętrznej szyny <code>RA1</code> na płycie Wii i przeprowadzisz obowiązkową, trójstopniową kontrolę działania całego zestawu na otwartym stole.</p>
+        <p>Ten rozdział przeprowadzi Cię od otwarcia obudowy pada dawcy GameCube, przez zrozumienie każdej części w środku (płytki <code>CNT-DOL</code>, tasiemki <code>C-Stick</code>, stickboxów <code>ALPS</code> i gumek), aż po podłączenie 3 przewodów do szyny <code>RA1</code> na płycie Wii i obowiązkowy 3-etapowy test na stole.</p>
         <nav class="toc-inline" aria-label="Spis sekcji na tej stronie">
-          <a href="#pad-gamecube">Dawca pada GameCube</a>
+          <a href="#pad-gamecube">Anatomia pada DOL-003</a>
+          <a href="#oem-vs-klon">OEM vs klon / Bigben</a>
+          <a href="#elektryka-cntdol">Elektryka i pinout CNT-DOL</a>
           <a href="#lutowanie-ra1">Lutowanie do RA1</a>
           <a href="#test-na-stole">3-etapowy test na stole</a>
         </nav>
@@ -70,29 +72,118 @@
       <section class="callout callout-tip" aria-labelledby="prereq-controls">
         <strong id="prereq-controls">Czego potrzebujesz przed startem</strong>
         <ul>
-          <li>Używany lub uszkodzony (mechanicznie/kablowo) oryginalny pad GameCube z układem <code>CNT-DOL</code> (plus przełączniki <code>tact</code> dla spustów <code>L</code>/<code>R</code>/<code>Z</code> i gałki ALPS)</li>
-          <li>Cienki przewód sygnałowy (<code>30–34 AWG</code>), przewody zasilające <code>3.3V</code> / <code>GND</code>, taśma Kapton</li>
-          <li>Tymczasowy kabel Composite (żółty sygnał + <code>GND</code>) do podpięcia telewizora w Etapie A, pendrive z RVLoaderem i grą testową oraz sparowany Wiimote</li>
+          <li>Używany lub uszkodzony (mechanicznie/kablowo) oryginalny pad GameCube <code>DOL-003</code> z układem <code>CNT-DOL</code> (plus przełączniki <code>tact</code> dla spustów <code>L/R/Z</code> oraz oba stickboxy <code>ALPS</code>)</li>
+          <li>Cienki przewód sygnałowy (<code>30–34 AWG</code> / kynar), przewody zasilające <code>3.3V</code> / <code>GND</code>, taśma Kapton, opcjonalnie dwa rezystory <span class="num">10 kΩ</span></li>
+          <li>Multimetr z funkcją testu ciągłości (brzęczyk), tymczasowy kabel Composite (żółty sygnał + <code>GND</code>) do Etapu A, pendrive z RVLoaderem i grą testową oraz sparowany Wiimote</li>
         </ul>
       </section>
 
       <section id="pad-gamecube" class="section" aria-labelledby="gcpad-heading">
         <div class="section-head">
-          <h2 id="gcpad-heading">5.1 Przygotowanie płytki dawcy pada GameCube (CNT-DOL)</h2>
+          <h2 id="gcpad-heading">6.1 Anatomia pada GameCube (DOL-003), OEM vs klon i pinout CNT-DOL</h2>
         </div>
 
-        <div class="callout callout-warn">
-          <strong>Oryginalny CNT-DOL kontra tanie zamienniki z „czarną kroplą”</strong>
-          Schemat lutowania <code>1stpartygc.png</code> dotyczy wyłącznie oryginalnego układu kontrolera <code>CNT-DOL 0535UP006 D9U67</code> (spotykanego w oryginalnych padach Nintendo). Najtańsze zamienniki z AliExpress mają często układ scalony zalany czarną kroplą żywicy (<em>glop-top</em>) i zupełnie inny rozkład ścieżek — w ich przypadku z zamiennika wykorzystaj tylko przyciski i gumki, a płytkę pozyskaj z używanego oryginału (albo dedykowanego zamiennika <code>GC+ 2.0</code>).
+        <p>Jeśli pierwszy raz rozkręcasz kontroler GameCube, sam schemat nóżek układu scalonego <code>CNT-DOL</code> nie mówi jeszcze, co właściwie znajduje się wewnątrz obudowy i które elementy trzeba zachować, a które wylutować. Poniższy schemat pokazuje całą budowę fizyczną oryginalnego pada <code>DOL-003</code> oraz sposób przeniesienia jego elementów do uchwytów 3D <code>G-Wii Rev 2</code>.</p>
+
+        <div class="diagram-grid">
+          <figure class="diagram diagram-wide">
+            <button type="button" class="diagram-trigger diagram-trigger--paper" data-title="Anatomia pada GameCube (DOL-003), porównanie OEM vs klon i uchwyty STL G-Wii Rev 2">
+              <img src="./assets/diag-gc-budowa-pada.svg" alt="Budowa wewnętrzna pada GameCube DOL-003: płytka CNT-DOL z rezonatorem Y1, osobna 6-żyłowa płytka C-Stick, stickboxy ALPS z 2x3 pinami osi i 4 łapkami obudowy, gumki węglowe, porównanie OEM kontra klon Bigben oraz mapowanie do części STL G-Wii Rev 2" width="1120" height="740" loading="lazy">
+            </button>
+            <figcaption>Przekrój wnętrza oryginalnego pada <code>DOL-003</code> (Część 1), porównanie OEM z zamiennikiem/Bigbenem (Część 2) oraz przypisanie części do koszyków 3D <code>G-Wii Rev 2</code> (Część 3).</figcaption>
+            <ul class="diagram-legend">
+              <li><strong>Wyspa <code>CNT-DOL + Y1</code> (zielona ramka):</strong> podczas przycinania PCB dawcy musisz zostawić układ <code>CNT-DOL</code> razem z rezonatorem kwarcowym <code>Y1</code> i sąsiednimi kondensatorami RC.</li>
+              <li><strong>Płytka <code>C-Stick</code> (6-żyłowa taśma):</strong> w padzie GC jest osobną małą płytką; wylutowujesz z niej sam moduł <code>ALPS</code> i wkręcasz w <code>joystickmount_G-Wii.STL</code>.</li>
+              <li><strong>Stickbox <code>ALPS</code> (zoom z prawej):</strong> ma tylko <code>2 × 3</code> piny sygnałowe (<code>3.3V | Wiper | GND</code> dla osi <code>X</code> i <code>Y</code>) oraz <code>4</code> metalowe łapki nośne bez sygnału.</li>
+              <li><strong>Ostrzeżenie <code>18650</code>:</strong> na lewym analogu obetnij wszystkie piny i łapki na płasko i zaklej spód Kaptonem, bo pod nim leży ogniwo <code>18650</code>!</li>
+            </ul>
+          </figure>
         </div>
 
         <div class="step-list">
           <article class="step-card">
             <div class="step-header">
               <span class="step-num">01</span>
-              <h3>Cięcie płytki dawcy i pełny pinout układu CNT-DOL</h3>
+              <h3>Anatomia fizyczna pada GameCube (DOL-003) — warstwa po warstwie</h3>
             </div>
-            <p>Rozbierz dawcę GameCube i wylutuj stare potencjometry spustów oraz silniczek wibracji. Przy przycinaniu PCB kontrolera zachowaj w całości okolice głównego układu <code>CNT-DOL</code> i jego rezonatora zegarowego — każdy przycisk zwierasz do <code>GND</code> (zgodnie z wyprowadzeniami poniżej), a obie gałki analogowe podpinasz bezpośrednio pod piny osi X/Y.</p>
+            <p>Po odkręceniu 6 śrubek <em>Tri-Wing</em> z tyłu obudowy oryginalnego kontrolera zobaczysz 5 głównych podzespołów:</p>
+            <ol>
+              <li><strong>Główna płytka PCB z układem <code>CNT-DOL</code> i kwarcem <code>Y1</code>:</strong> sercem pada jest 44-nóżkowy mikrokontroler <code>CNT-DOL 0535UP006 D9U67</code>. Tuż obok niego na laminacie siedzi pomarańczowo-brązowy lub metalowy <strong>rezonator kwarcowy <code>Y1</code></strong> (zegar taktujący) wraz z drobnymi kondensatorami odsprzęgającymi i elementami RC. Przy cięciu PCB tej strefy <strong>nie wolno naruszyć</strong>.</li>
+              <li><strong>Osobna 6-żyłowa płytka <code>C-Stick</code> (daughterboard):</strong> prawa żółta gałka nie siedzi na głównej płycie, lecz na małym oddzielnym PCB połączonym 6-żyłową tasiemką (przesyła <code>3.3V</code>, <code>GND</code> i napięcia osi <code>CX/CY</code>). W G-Wii wylutowujesz z niej sam stickbox <code>ALPS</code> i prowadzisz przewody wprost do zachowanej wyspy <code>CNT-DOL</code>.</li>
+              <li><strong>Dwa moduły analogowe <code>ALPS</code> (stickboxy):</strong> spójrz od spodu na moduł gałki — zobaczysz dwa prostopadłe potencjometry (<code>X</code> oraz <code>Y</code>), każdy z <strong>3 pinami</strong> (<code>3.3V</code> – <code>Wiper</code> – <code>GND</code>), oraz <strong>4 większe metalowe łapki narożne</strong> obudowy. Łapki służą wyłącznie do mechanicznego przylutowania korpusu do płyty (nie przenoszą żadnego sygnału osi!).</li>
+              <li><strong>Gumki silikonowe z pastylkami węglowymi (<code>A, B, X, Y, Start, D-Pad</code>):</strong> pod plastikowymi przyciskami leżą miękkie gumki z czarnymi przewodzącymi krążkami na spodzie. Gdy wciskasz guzik, pastylka zwiera dwa zazębione (grzebieniowe) pola na płytce — łącząc pin sygnałowy przycisku z masą <code>GND</code>.</li>
+              <li><strong>Spusty analogowe <code>L/R</code>, przycisk <code>Z</code> i silniczek wibracji:</strong> w tylnych łopatkach <code>L</code> i <code>R</code> pracują suwakowe potencjometry (<code>L Pot / R Pot</code>) zakończone na końcu skoku przyciskiem <code>tact</code>, nad prawym spustem jest mały mikroswitch <code>Z</code>, a na dole wisi silniczek wibracji (<code>Rumble</code>). W budżetowym G-Wii suwaki oraz silniczek wibracji wylutowujesz i pomijasz.</li>
+            </ol>
+          </article>
+        </div>
+
+        <div id="oem-vs-klon" class="compare-grid" aria-label="Porównanie oryginalnego pada DOL-003 i tanich zamienników">
+          <article class="compare-item">
+            <h3>Oryginał Nintendo <code>DOL-003</code> (układ <code>CNT-DOL</code>) <span class="tag tag-ok">Zalecany</span></h3>
+            <p>Rozpoznasz go po napisie <code>Nintendo GameCube</code> na obudowie i zielonej/brązowej płytce z wyraźnym kwadratowym układem <code>CNT-DOL</code> (44 nóżki) oraz rezonatorem <code>Y1</code>.</p>
+            <ul>
+              <li><strong>Logika i zasilanie:</strong> pewne <span class="num">3,30 V</span>, pełna zgodność ze szyną Wii <code>RA1</code>.</li>
+              <li><strong>Wspólna masa (<em>common GND</em>):</strong> każdy przycisk działa przez zwarcie do jednej wspólnej masy <code>GND</code>.</li>
+              <li><strong>Zgodność schematu:</strong> rysunek <code>1stpartygc.png</code> odpowiada tej płytce w <span class="num">100%</span>.</li>
+              <li><strong>Co odzyskujesz:</strong> przyciętą płytkę <code>CNT-DOL</code>, oba stickboxy <code>ALPS</code>, przyciski oraz gumki.</li>
+            </ul>
+          </article>
+          <article class="compare-item">
+            <h3>Zamiennik (Bigben / tani klon „czarna kropla”) <span class="tag tag-warn">Ostrożnie</span></h3>
+            <p>Zamiast scalaka <code>CNT-DOL</code> ma na środku czarną kroplę żywicy (<em>glop-top</em>). Schemat <code>1stpartygc.png</code> <strong>NIE dotyczy</strong> żadnego klona ani pada Bigben!</p>
+            <ul>
+              <li><strong>Pułapka matrycy skanowanej:</strong> wiele klonów łączy przyciski w matrycę wiersz–kolumna (brak wspólnego <code>GND</code>) albo pracuje na logice <span class="num">5 V</span>.</li>
+              <li><strong>Obowiązkowy test multimetrem:</strong> ustaw miernik na ciągłość (brzęczyk) i sprawdź, czy jedno z dwóch pól pod każdym przyciskiem łączy się ze wspólnym <code>GND</code>. Jeśli nie — nie używaj tej PCB!</li>
+              <li><strong>Co odzyskujesz bez ryzyka:</strong> plastikowe guziki, gumki silikonowe oraz (gdy rozstaw pinów się zgadza) same mechanizmy gałek <code>ALPS</code>.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="step-list">
+          <article class="step-card">
+            <div class="step-header">
+              <span class="step-num">02</span>
+              <h3>Co wylutować na PCB dawcy vs jak połączyć z koszykami 3D G-Wii Rev 2</h3>
+            </div>
+            <p>W obudowie <code>G-Wii Rev 2</code> przyciski leżą w zupełnie innych miejscach niż na oryginalnym padzie GameCube, dlatego nie używasz całej dużej płytki w jednym kawałku — łączysz wydrukowane koszyki 3D cienkimi przewodami z przyciętą „wyspą” <code>CNT-DOL</code>:</p>
+            <ol>
+              <li><strong>Co wylutowujesz z PCB dawcy <code>DOL-003</code>:</strong> silniczek wibracji (odcinasz/wylutowujesz na stałe), oba długie suwaki potencjometrów <code>L</code> i <code>R</code>, przycisk <code>Z</code> oraz oba stickboxy <code>ALPS</code> (lewy z płyty głównej i prawy z 6-żyłowej płytki <code>C-Stick</code>).</li>
+              <li><strong>Jak wycinasz wyspę <code>CNT-DOL</code>:</strong> wytnij nożycami do blachy lub Dremelem mały prostokąt wokół samego układu <code>CNT-DOL</code> tak, aby <strong>zachować w całości rezonator kwarcowy <code>Y1</code> oraz wszystkie przyległe kondensatory i rezystory RC</strong>. Przeszlifuj krawędzie laminatu, żeby nic nie zwierało warstw.</li>
+              <li><strong>Jak obsadzasz wydruki 3D (<code>stl/DO_WYDRUKU/2_MOUNTING_DRUGI_KOLOR/</code>):</strong>
+                <ul>
+                  <li><code>abxymount_G-Wii.STL</code> i <code>dpadmount_G-Wii.STL</code> — przyjmują gumki i guziki <code>A/B/X/Y/Start</code> oraz <code>D-Pad</code> (najprościej przyciąć same małe wysepki z polami grzebieniowymi ze starego PCB albo wkleić na płasko microswitche <code>tact</code>).</li>
+                  <li><code>2× joystickmount_G-Wii.STL</code> — przyjmują oba wylutowane stickboxy <code>ALPS</code> (lewy analog + <code>C-Stick</code>).</li>
+                  <li><code>tactmount_G-Wii.STL</code> + <code>2× shoulderbutton.STL</code> + <code>zbutton_G-Wii.STL</code> — listwa pod przełączniki chwilowe <code>tact</code> dla spustów <code>L</code>, <code>R</code> i <code>Z</code> zamiast suwaków.</li>
+                </ul>
+              </li>
+              <li><strong>Połączenie kynarem / drutem <code>30 AWG</code>:</strong> z każdego przycisku/switcha oraz z potencjometrów <code>ALPS</code> prowadzisz cienkie przewody bezpośrednio do odpowiednich padów na wyciętej wyspie <code>CNT-DOL</code> (łatwiej zdrapać zieloną soldermaskę ze ścieżki wychodzącej z układu niż lutować wprost do mikroskopijnej nóżki QFP).</li>
+            </ol>
+          </article>
+
+          <article id="elektryka-cntdol" class="step-card">
+            <div class="step-header">
+              <span class="step-num">03</span>
+              <h3>Elektryka krok po kroku: przyciski, potencjometry ALPS i mostek L/R Pot</h3>
+            </div>
+            <ol>
+              <li><strong>Przyciski cyfrowe (<em>active-low</em> do <code>GND</code>):</strong> wszystkie przyciski (<code>A, B, X, Y, Z, Start, D-Pad G/D/L/P, L Tact, R Tact</code>) łączysz identycznie: jedna noga przełącznika (albo jedna strona pola grzebieniowego) idzie do wspólnej masy <code>GND</code>, a druga do dedykowanego pinu układu <code>CNT-DOL</code>. Gdy zwierasz je wciśnięciem, układ wykrywa stan niski (naciśnięcie).</li>
+              <li><strong>Gałki analogowe <code>ALPS</code> (<code>AX, AY, CX, CY</code>):</strong> każdy z dwóch potencjometrów na stickboxie ma <strong>3 piny</strong>:
+                <ul>
+                  <li><strong>Skrajny pin 1:</strong> do linii <span class="num">3,30 V</span>.</li>
+                  <li><strong>Środkowy pin 2 (<em>Wiper</em>):</strong> bezpośrednio do wejścia osi na <code>CNT-DOL</code> (odpowiednio <code>Analog X Axis</code>, <code>Analog Y Axis</code>, <code>C Stick X Axis</code> lub <code>C Stick Y Axis</code>).</li>
+                  <li><strong>Skrajny pin 3:</strong> do masy <code>GND</code>.</li>
+                  <li><strong>Gdy oś działa odwrotnie (np. góra zamiast dołu):</strong> zamień miejscami tylko dwa skrajne przewody (<code>3.3V ↔ GND</code>) na tym jednym potencjometrze — środkowy przewód <em>Wiper</em> zostaje bez zmian.</li>
+                </ul>
+              </li>
+              <li><strong>Cięcie pinów lewego <code>ALPS</code> nad ogniwem <code>18650</code>:</strong> po przylutowaniu 6 przewodów osi do lewego stickboxa w <code>joystickmount_G-Wii.STL</code> obetnij wszystkie sterczące nóżki i 4 łapki montażowe na płasko i zaklej cały spód modułu kilkoma warstwami taśmy Kapton (prześwit nad lewą baterią to zaledwie <span class="num">1–2 mm</span>!).</li>
+            </ol>
+
+            <div class="callout callout-danger">
+              <strong>KRYTYCZNE: Piny <code>L Pot</code> i <code>R Pot</code> po wylutowaniu suwaków — zmostkuj do <code>GND</code>!</strong>
+              W oryginalnym padzie suwaki <code>L</code> i <code>R</code> są dzielnikami napięcia (<span class="num">0 V</span> w spoczynku → <span class="num">3,30 V</span> przy pełnym wciśnięciu). Gdy je wylutujesz i zostawisz pady <code>L Pot</code> oraz <code>R Pot</code> wiszące w powietrzu (albo podasz na nie <span class="num">3,3 V</span>), układ <code>CNT-DOL</code> będzie widział ciągłe lub losowe wciskanie spustów w grach (<em>phantom trigger presses</em>).<br>
+              <strong>Rozwiązanie standardowe G-Wii:</strong> połącz pad sygnałowy (<em>Wiper</em>) po wylutowanym suwaku <code>L Pot</code> oraz <code>R Pot</code> bezpośrednio z masą <code>GND</code> (albo przez rezystor <span class="num">10 kΩ</span> do <code>GND</code>), aby wymusić stan spoczynkowy <span class="num">0 V</span>. Wtedy pełne kliknięcie przycisku <code>L Tact</code> / <code>R Tact</code> działa bez zakłóceń.<br>
+              <strong>Opcja <em>Dual-Tact</em> (dla gier z pół-wciśnięciem, np. <em>Super Mario Sunshine</em>):</strong> zamiast zwierać na stałe, daj rezystor <span class="num">10 kΩ</span> z <code>L/R Pot</code> do <code>GND</code>, a dodatkowy miękki przycisk <code>tact</code> niech podaje przez dzielnik rezystorowy napięcie ok. <span class="num">1,6 V</span> na <code>L/R Pot</code>.
+            </div>
 
             <div tabindex="0" role="region" aria-labelledby="cntdol-table-title" class="table-wrapper">
               <table>
@@ -118,7 +209,7 @@
                   <tr>
                     <th scope="row">Dół</th>
                     <td data-label="Wyprowadzenia"><code>3.3V</code>, <code>GND</code>, <code>L Pot</code>, <code>Analog X Axis</code>, <code>Analog Y Axis</code>, <code>C Stick X Axis</code>, <code>C Stick Y Axis</code>, <code>GND (×3)</code>, <code>R Pot</code></td>
-                    <td data-label="Uwagi">Śledź dokładnie <code>L Pot</code> i <code>R Pot</code> — nie zostawiaj ich wiszących w powietrzu!</td>
+                    <td data-label="Uwagi"><code>L Pot</code> i <code>R Pot</code> zmostkuj do <code>GND</code> (lub <span class="num">10 kΩ</span> → <code>GND</code>) — nigdy nie zostawiaj w powietrzu!</td>
                   </tr>
                   <tr>
                     <th scope="row">Lewa</th>
@@ -128,41 +219,54 @@
                 </tbody>
               </table>
             </div>
-
-            <div class="callout callout-danger">
-              <strong>Pułapka wiszących pinów L Pot / R Pot po zastąpieniu suwaków przełącznikami tact!</strong>
-              W obudowie <code>G-Wii Rev 2</code> spusty <code>L</code> i <code>R</code> wykorzystują same przełączniki chwilowe na uchwycie <code>tactmount_G-Wii.STL</code> zamiast pełnych suwaków potencjometrycznych. Jeśli usuniesz potencjometry i zostawisz piny <code>L Pot</code> oraz <code>R Pot</code> niepodłączone (wiszące w powietrzu), układ <code>CNT-DOL</code> może odczytywać fałszywe, losowe wciśnięcia analogowe spustów (<em>phantom trigger presses</em>). Zabezpiecz oba piny przez podciągnięcie do poziomu spoczynkowego (<code>GND</code> przez układ dzielnika / bezpośrednio zgodnie z pozycją zerową suwaka) i sprawdź odczyt w Etapie C testu!
-            </div>
           </article>
         </div>
 
         <div class="diagram-grid">
+          <figure class="diagram diagram-wide">
+            <button type="button" class="diagram-trigger diagram-trigger--paper" data-title="Polski schemat pinoutu CNT-DOL, gałek ALPS oraz mostkowania L Pot / R Pot">
+              <img src="./assets/diag-gc-pinout-i-sticki.svg" alt="Polski schemat 44 nóżek układu CNT-DOL z linią cięcia PCB i kwarcem Y1, zasada przycisków zwieranych do GND, podłączenie 3-pinowych potencjometrów ALPS oraz mostkowanie L Pot i R Pot do GND" width="1120" height="780" loading="lazy">
+            </button>
+            <figcaption>Pełny schemat elektryczny pada: wyprowadzenia <code>CNT-DOL</code> z linią cięcia (panel 1), przyciski do <code>GND</code> + test klonów (panel 2), 3 piny osi <code>ALPS</code> (panel 3) oraz podciągnięcie <code>L Pot / R Pot</code> do <code>GND</code> (panel 4).</figcaption>
+            <ul class="diagram-legend">
+              <li><strong>Panel 1 (linia przerywana):</strong> wytnij wyspę tak, by <code>CNT-DOL</code> został razem z kwarcem <code>Y1</code> i elementami <code>RC</code>.</li>
+              <li><strong>Panel 2 (przyciski):</strong> każdy switch zwiera pin do wspólnego <code>GND</code> (w klonach najpierw sprawdź brak matrycy multimetrem).</li>
+              <li><strong>Panel 3 (<code>ALPS</code>):</strong> środek (<em>Wiper</em>) do <code>AX/AY/CX/CY</code>, skrajne do <code>3.3V</code> i <code>GND</code> (zamiana skrajnych odwraca oś).</li>
+              <li><strong>Panel 4 (<code>L/R Pot</code>):</strong> mostek do <code>GND</code> (lub <code>10 kΩ → GND</code>) daje czyste <span class="num">0 V</span>; wariant <em>dual-tact</em> daje ok. <span class="num">1,6 V</span> dla pół-wciśnięcia.</li>
+            </ul>
+          </figure>
           <figure class="diagram">
-            <button type="button" class="diagram-trigger" data-title="Pinout układu CNT-DOL na oryginalnej płytce kontrolera GameCube">
+            <button type="button" class="diagram-trigger" data-title="Oryginalna mapa nóżek układu CNT-DOL (1stpartygc.png — tylko OEM DOL-003)">
               <img src="./assets/1stpartygc.png" alt="Szczegółowy schemat wyprowadzeń układu CNT-DOL 0535UP006 D9U67: przyciski, osie analogowe, Data In, 3.3V, GND oraz L Pot i R Pot" width="800" height="500" loading="lazy">
             </button>
-            <figcaption>Rozkład wszystkich nóżek układu <code>CNT-DOL</code> w oryginalnym padzie GameCube.</figcaption>
+            <figcaption>Oryginalny rysunek referencyjny <code>CNT-DOL 0535UP006 D9U67</code> (dotyczy wyłącznie OEM <code>DOL-003</code> — szare kółko w lewym górnym rogu wyznacza orientację układu względem napisu <code>CNT-DOL</code>).</figcaption>
+            <ul class="diagram-legend">
+              <li><strong>Niebieski (<em>Button Press</em>):</strong> wejścia przycisków (<code>A, B, X, Y, Z, Start, D-Pad, L/R Tact</code>) — zwierane do <code>GND</code>.</li>
+              <li><strong>Ciemnoczerwony (<em>Voltage</em>):</strong> piny zasilania <span class="num">3,30 V</span> (na każdej krawędzi układu).</li>
+              <li><strong>Ciemnoszary (<em>Ground</em>):</strong> piny masy <code>GND</code> (w tym 3 piny obok osi na dole).</li>
+              <li><strong>Magenta (<em>Data Lines</em>):</strong> <code>Data In</code> (góra) oraz wejścia analogowe <code>L/R Pot</code> i <code>AX/AY/CX/CY</code> (dół); <strong>Pomarańczowy (<em>Rumble Lines</em>):</strong> <code>R1/R2, R6</code> (pomijamy).</li>
+            </ul>
           </figure>
         </div>
       </section>
 
       <section id="lutowanie-ra1" class="section" aria-labelledby="ra1-heading">
         <div class="section-head">
-          <h2 id="ra1-heading">5.2 Lutowanie kontrolera do Wii (wewnętrzny punkt RA1)</h2>
+          <h2 id="ra1-heading">6.2 Lutowanie kontrolera do Wii (wewnętrzny punkt RA1)</h2>
         </div>
 
         <div class="step-list">
           <article class="step-card">
             <div class="step-header">
-              <span class="step-num">02</span>
+              <span class="step-num">04</span>
               <h3>Dlaczego nie używamy TP27–TP30 oraz jak podłączyć 3 przewody do RA1</h3>
             </div>
-            <p>Diagram <code>gc_main.png</code> pokazuje punkty przy tylnych gniazdach GameCube (<code>TP27–TP30</code>), które w cięciu OMGWTF zostały całkowicie odcięte razem z gniazdami. Zamiast nich korzystamy z wewnętrznej drabinki rezystorowej <code>RA1</code> (obok <code>TP17</code>, <code>TP18</code>, <code>TP23</code> i <code>AVE-RVL</code> na spodzie płyty, widocznej w <code>gc_alt.png</code>).</p>
+            <p>Diagram <code>gc_main.png</code> pokazuje punkty przy tylnych gniazdach GameCube (<code>TP27–TP30</code>), które w cięciu OMGWTF zostały całkowicie odcięte razem z gniazdami. Zamiast nich korzystamy z wewnętrznej drabinki rezystorowej <code>RA1</code> (obok <code>TP17</code>, <code>TP18</code>, <code>TP23</code> i <code>AVE-RVL</code> na spodzie płyty, widocznej w <code>gc_alt.png</code>). Całą przygotowaną płytkę <code>CNT-DOL</code> łączysz z Wii zaledwie <strong>trzema przewodami</strong>:</p>
             <ol>
-              <li><strong><code>Data (Player 1)</code>:</strong> przylutuj cienki przewód <code>30–34 AWG</code> z pinu <code>Data In</code> płytki <code>CNT-DOL</code> do górnego pinu nr <code>1</code> drabinki <code>RA1</code>. Uwaga na kolejność górnych pinów <code>RA1</code> od lewej do prawej: <code>2</code> (Port 2), <strong><code>1</code> (Port 1)</strong>, <code>3</code> (Port 3), <code>4</code> (Port 4).</li>
-              <li><strong><code>3.3V</code>:</strong> zasilanie logiki kontrolera pobierz z dolnych pinów <code>RA1</code> (albo bezpośrednio ze stabilnej linii <span class="num">3,30 V</span> z <code>MP1584EN #4</code>).</li>
-              <li><strong><code>GND</code>:</strong> połącz masę płytki <code>CNT-DOL</code> z dużym pierścieniem masy obok <code>TP18</code> lub z główną masą płyty.</li>
-              <li><strong>Linia <code>5V</code> przy <code>DA4</code>:</strong> służy wyłącznie do silników wibracji (Rumble) w pełnowymiarowym padzie — w przenośnym G-Wii pozostawiamy ją niepodłączoną, co oszczędza miejsce i baterię.</li>
+              <li><strong><code>Data (Player 1)</code>:</strong> przylutuj cienki przewód <code>30–34 AWG</code> z pinu <code>Data In</code> płytki <code>CNT-DOL</code> do górnego pinu nr <code>1</code> drabinki <code>RA1</code>. Uwaga na kolejność górnych pinów <code>RA1</code> od lewej do prawej: <code>2</code> (Port 2), <strong><code>1</code> (Port 1)</strong>, <code>3</code> (Port 3), <code>4</code> (Port 4) — Gracz 1 to <strong>drugi pad od lewej</strong>!</li>
+              <li><strong><code>3.3V</code>:</strong> zasilanie logiki kontrolera pobierz z dolnej szyny <code>RA1</code> (albo bezpośrednio ze stabilnej linii <span class="num">3,30 V</span> z <code>MP1584EN #4</code>).</li>
+              <li><strong><code>GND</code>:</strong> połącz masę płytki <code>CNT-DOL</code> z dużym miedzianym pierścieniem masy obok <code>TP18</code> lub z główną masą płyty.</li>
+              <li><strong>Linia <code>5V</code> przy <code>DA4</code>:</strong> służy wyłącznie do silników wibracji (<em>Rumble</em>) w pełnowymiarowym padzie — w przenośnym G-Wii pozostawiamy ją niepodłączoną, co oszczędza miejsce i baterię.</li>
             </ol>
           </article>
         </div>
@@ -173,24 +277,49 @@
               <img src="./assets/gc_alt.png" alt="Schemat wewnętrznych punktów lutowniczych kontrolera GameCube na drabince RA1: górne piny 2, 1, 3, 4 (Data), dolne piny 3.3V oraz GND przy TP18" width="800" height="500" loading="lazy">
             </button>
             <figcaption>Wewnętrzny punkt dla portu nr 1 (pin <code>1</code> na <code>RA1</code>), <code>3.3V</code> oraz <code>GND</code> — zachowany po cięciu OMGWTF.</figcaption>
+            <ul class="diagram-legend">
+              <li><strong>Niebieski (<em>Data</em>) na górze <code>RA1</code>:</strong> kolejność padów od lewej to <code>2</code>, <strong><code>1</code> (Gracz 1)</strong>, <code>3</code>, <code>4</code>.</li>
+              <li><strong>Czerwony (<em>3.3v</em>) na dole <code>RA1</code>:</strong> wspólna szyna zasilania podciągająca linie danych do <span class="num">3,30 V</span>.</li>
+              <li><strong>Czarny pierścień <em>GND</em>:</strong> duży miedziany pad montażowy zaraz na prawo od <code>TP18</code>.</li>
+              <li><strong>Pomarańczowy (<em>5v rumble</em>) przy <code>DA4</code>:</strong> w G-Wii pozostaje wolny (brak silniczków wibracji).</li>
+            </ul>
           </figure>
           <figure class="diagram">
             <button type="button" class="diagram-trigger" data-title="Tylne punkty kontrolera GC (TP27–TP30) — odcięte w OMGWTF">
               <img src="./assets/gc_main.png" alt="Schemat tylnych gniazd GameCube i testpadów TP27 do TP30 odcinanych przy cięciu OMGWTF" width="800" height="500" loading="lazy">
             </button>
             <figcaption>Referencja tylnych portów (<code>TP27–TP30</code>) — ten obszar odpada przy cięciu OMGWTF, dlatego lutujesz do <code>RA1</code>.</figcaption>
+            <ul class="diagram-legend">
+              <li><strong><code>1..4</code> (<em>Data</em>):</strong> pady <code>TP27</code> (Port 1), <code>TP28</code> (Port 2), <code>TP29</code> (Port 3), <code>TP30</code> (Port 4) leżą poza linią cięcia OMGWTF.</li>
+              <li><strong>Kolory identyczne jak w <code>gc_alt.png</code>:</strong> niebieski = dane, czerwony = <code>3.3V</code>, pomarańczowy = <code>5V</code> wibracji, czarny = <code>GND</code>.</li>
+            </ul>
           </figure>
         </div>
       </section>
 
       <section id="test-na-stole" class="section" aria-labelledby="bench-heading">
         <div class="section-head">
-          <h2 id="bench-heading">5.3 Obowiązkowy 3-etapowy test na stole (PRZED montażem obudowy)</h2>
+          <h2 id="bench-heading">6.3 Obowiązkowy 3-etapowy test na stole (PRZED montażem obudowy)</h2>
         </div>
 
         <div class="callout callout-danger">
           <strong>Nigdy nie zamykaj obudowy bez przejścia wszystkich 3 etapów testu!</strong>
           Poprawienie zimnego lutu na <code>U10</code>, zamiana pary <code>USB D+/D-</code> albo odwrócenie przewodów na <code>RA1</code> po wklejeniu płyty i baterii do obudowy wymaga żmudnego demontażu. Przetestuj każdy podsystem osobno na otwartym stole w kolejności A → B → C.
+        </div>
+
+        <div class="diagram-grid">
+          <figure class="diagram diagram-wide">
+            <button type="button" class="diagram-trigger diagram-trigger--paper" data-title="Połączenie 3 przewodami CNT-DOL → RA1 oraz 3-etapowy test na stole (Etap A → B → C)">
+              <img src="./assets/diag-gc-podlaczenie-wii-i-test.svg" alt="Schemat podłączenia 3 przewodów Data In, 3.3V i GND między CNT-DOL a drabinką RA1 (pin 1 = 2. pad od lewej) oraz schemat blokowy 3-etapowego testu na stole: Etap A AV/U10, Etap B VGA/USB, Etap C Audio/BT/Kontroler GC" width="1120" height="720" loading="lazy">
+            </button>
+            <figcaption>Zbiorczy schemat podłączenia 3 przewodów kontrolera do <code>RA1</code> (lewy panel) oraz sekwencja 3-etapowego testu na stole przed włożeniem części do obudowy STL (prawy panel).</figcaption>
+            <ul class="diagram-legend">
+              <li><strong>Część 1 (3 przewody do <code>RA1</code>):</strong> <code>Data In → RA1 pin 1</code> (2. pad od lewej w rzędzie <code>2, 1, 3, 4</code>), <code>3.3V</code> oraz <code>GND</code> przy <code>TP18</code>.</li>
+              <li><strong>Etap A (AV + <code>U10</code>):</strong> tymczasowe <code>Composite</code> z pinu <code>51 / C91</code> (bez zworki <code>Mode</code>) potwierdza start <code>Priiloader / RVLoader</code>.</li>
+              <li><strong>Etap B (VGA + USB):</strong> zworka <code>Mode 8 → 3.3V 10</code>, obraz <span class="num">480p</span> na <code>AT050TN22</code> (ustaw <code>4:3</code> w OSD) i rozruch gry z USB.</li>
+              <li><strong>Etap C (Audio + BT + GC):</strong> test <code>PAM8403</code> (bez grzania BTL), parowanie Wiimote na pinie <code>12</code> i kontrola spoczynkowego zera na <code>L/R Pot</code>.</li>
+            </ul>
+          </figure>
         </div>
 
         <div class="step-list">
@@ -203,7 +332,7 @@
             <ol>
               <li>Podepnij na stole jedynie pakiet z BMS, wyłącznik <code>RS-101-7C</code>, 5 przetwornic <code>MP1584EN</code>, zrelokowany układ <code>U10</code>, prowizorycznie dociśnięty radiator z pracującym wentylatorem <span class="num">5 V</span> oraz tymczasowy kabel Composite (<code>pin 51</code> / <code>C91</code> + <code>GND</code>) do telewizora (nie zwieraj jeszcze <code>Mode</code> do <code>3.3V</code>).</li>
               <li>Włącz zasilanie i sprawdź multimetrem stabilność szyn (<code>1.00 V</code>, <code>1.15 V</code>, <code>1.80 V</code>, <code>3.30 V</code>, <code>5.00 V</code>) w trakcie rozruchu.</li>
-              <li>Konsola powinna w ciągu kilku sekund przejść przez Priiloader i uruchomić <strong>RVLoader</strong>. Jeśli widzisz tylko czarny ekran, nie przechodź dalej — sprawdź relokację <code>U10 → U5</code> w sekcji rozwiązywania problemów.</li>
+              <li>Konsola powinna w ciągu kilku sekund przejść przez Priiloader i uruchomić <strong>RVLoader</strong>. Ponieważ pamięć USB podłączysz dopiero w Etapie B, zobaczenie w Etapie A ekranu Priiloadera lub komunikatu RVLoadera o braku USB już potwierdza, że relokacja <code>U10</code> oraz wyjście wideo AV działają prawidłowo. Jeśli widzisz tylko czarny ekran, nie przechodź dalej — sprawdź relokację <code>U10 → U5</code> w sekcji rozwiązywania problemów.</li>
             </ol>
           </article>
 
@@ -228,7 +357,7 @@
             <ol>
               <li><strong>Audio:</strong> podłącz <code>PAM8403</code> z oboma głośnikami <span class="num">28 mm</span>. Posłuchaj, czy w menu i w grze dźwięk jest czysty, czy działa regulacja pokrętłem oraz czy po podniesieniu głośności wzmacniacz nie wyłącza się i nie grzeje (test braku zwarcia BTL do masy).</li>
               <li><strong>Bluetooth:</strong> włącz konsolę, naciśnij chwilowy przycisk <code>Sync</code> na pinie <code>12</code> modułu <code>WML-C43</code> i sparuj oryginalnego Wiimota — sprawdź płynność kursora i reakcję przycisków.</li>
-              <li><strong>Kontroler GameCube i test L Pot / R Pot:</strong> w narzędziu diagnostycznym / menu kontrolera sprawdź każdy przycisk (<code>A, B, X, Y, Z, L, R, Start</code>, krzyżak <code>D-Pad</code>) oraz pełny zakres obu gałek analogowych. <strong>Zwróć szczególną uwagę na wskaźniki analogowych spustów <code>L</code> i <code>R</code></strong>: po puszczeniu przycisków <code>tact</code> wartość analogowa musi wynosić dokładnie zero. Jeśli spusty same „drgają” lub pozostają częściowo wciśnięte, popraw podciągnięcie wiszących pinów <code>L Pot</code> i <code>R Pot</code> na płytce <code>CNT-DOL</code>.</li>
+              <li><strong>Kontroler GameCube i test L Pot / R Pot:</strong> w narzędziu diagnostycznym / menu kontrolera sprawdź każdy przycisk (<code>A, B, X, Y, Z, L, R, Start</code>, krzyżak <code>D-Pad</code>) oraz pełny zakres obu gałek analogowych (jeśli któraś oś jest odwrócona, zamień skrajne piny <code>3.3V ↔ GND</code> na jej potencjometrze). <strong>Zwróć szczególną uwagę na wskaźniki analogowych spustów <code>L</code> i <code>R</code></strong>: po puszczeniu przycisków <code>tact</code> wartość analogowa musi wynosić dokładnie zero. Jeśli spusty same „drgają” lub pozostają częściowo wciśnięte, popraw mostkowanie pinów <code>L Pot</code> i <code>R Pot</code> do <code>GND</code> na płytce <code>CNT-DOL</code>.</li>
             </ol>
           </article>
         </div>
@@ -278,9 +407,10 @@
   <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-bar">
       <span id="lightbox-title" class="lightbox-title">Podgląd schematu</span>
-      <form method="dialog">
-        <button type="submit" class="btn">Zamknij (Esc)</button>
-      </form>
+      <div class="lightbox-actions">
+        <button id="lightbox-zoom" type="button" class="btn" aria-pressed="false">Powiększ 1:1</button>
+        <form method="dialog"><button type="submit" class="btn">Zamknij (Esc)</button></form>
+      </div>
     </div>
     <div class="lightbox-body">
       <img id="lightbox-img" alt="">

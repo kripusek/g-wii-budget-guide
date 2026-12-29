@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" role="img" aria-labelledby="title-diag-tree desc-diag-tree">
+  <title id="title-diag-tree">Drzewo szybkiej diagnozy usterek G-Wii: od 0 V na BMS po samoczynne spusty L/R</title>
+  <desc id="desc-diag-tree">Sekwencyjny schemat diagnostyczny krok po kroku: sprawdzanie wybudzenia BMS 2S, zwarć 0-1 omów po cięciu OMGWTF, czarnego ekranu Composite AV i relokacji U10, obrazu VGA, linii danych USB, modułu Bluetooth WML-C43, wzmacniacza PAM8403 oraz pinów L Pot i R Pot.</desc>
+  <defs>
+    <marker id="arr-nav" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+    </marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#156235"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#fcfcfd"/>
+  <rect x="8" y="8" width="1104" height="644" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="24" y="38" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="20" font-weight="700" fill="#171a20">8. Drzewo szybkiej diagnozy: od zasilania do kontrolera</text>
+  <text x="24" y="59" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" fill="#4f5664">Idź dokładnie w tej kolejności — nie szukaj błędu w VGA ani USB, dopóki zasilanie, zwarcia i rozruch AV (U10) nie działają</text>
+
+  <!-- ROW 1: KROK 1 -> KROK 2 -> KROK 3 -> KROK 4 -->
+  <!-- Node 1: 0 V BMS -->
+  <rect x="24" y="80" width="248" height="232" rx="6" fill="#f6f7f9" stroke="#0f4c81" stroke-width="1.6"/>
+  <rect x="24" y="80" width="248" height="28" rx="6" fill="#0f4c81"/>
+  <rect x="24" y="100" width="248" height="8" fill="#0f4c81"/>
+  <text x="36" y="99" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">1. 0 V na wyjściu BMS 2S?</text>
+  <text x="36" y="128" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">Objaw: Brak 7,4–8,4 V na P+/P-</text>
+  <text x="36" y="148" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Sprawdź napięcia na ogniwach:</text>
+  <text x="36" y="164" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#171a20">  B-=0 V, BM=~3,7 V, B+=~7,4 V.</text>
+  <text x="36" y="182" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Upewnij się, że masa idzie z P-</text>
+  <text x="36" y="198" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">  (nigdy prosto z B- pakietu!).</text>
+  <rect x="34" y="212" width="228" height="54" rx="4" fill="#ecfdf3" stroke="#156235"/>
+  <text x="44" y="230" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#156235">Naprawa:</text>
+  <text x="44" y="246" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">Podepnij ładowarkę USB-C do P+/P-</text>
+  <text x="44" y="260" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">na 1–2 s, by wybudzić BMS.</text>
+  <text x="148" y="298" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#0f4c81">Napięcie pakietu OK → Krok 2</text>
+
+  <line x1="272" y1="196" x2="294" y2="196" stroke="#0f4c81" stroke-width="2.4" marker-end="url(#arr-nav)"/>
+
+  <!-- Node 2: Zwarcie 0-1 Ohm -->
+  <rect x="298" y="80" width="248" height="232" rx="6" fill="#f6f7f9" stroke="#b91c1c" stroke-width="1.6"/>
+  <rect x="298" y="80" width="248" height="28" rx="6" fill="#b91c1c"/>
+  <rect x="298" y="100" width="248" height="8" fill="#b91c1c"/>
+  <text x="310" y="99" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">2. Zwarcie 0–1 Ω do GND?</text>
+  <text x="310" y="128" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">Objaw: Piszczy brzęczyk na szynie</text>
+  <text x="310" y="148" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Zmierzone przed podaniem prądu:</text>
+  <text x="310" y="164" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#156235">  1.0V/1.15V: 10–40 Ω = NORMA.</text>
+  <text x="310" y="182" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#b91c1c">  0–1 Ω = ZWARCIE warstw!</text>
+  <rect x="308" y="212" width="228" height="54" rx="4" fill="#fef3c7" stroke="#b45309"/>
+  <text x="318" y="230" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#92400e">Naprawa:</text>
+  <text x="318" y="246" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">Szlifuj krawędzie OMGWTF papierem</text>
+  <text x="318" y="260" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">400 → 800 → 1200 i umyj w IPA.</text>
+  <text x="422" y="298" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#0f4c81">Brak zwarć 0–1 Ω → Krok 3</text>
+
+  <line x1="546" y1="196" x2="568" y2="196" stroke="#0f4c81" stroke-width="2.4" marker-end="url(#arr-nav)"/>
+
+  <!-- Node 3: Czarny AV (U10) -->
+  <rect x="572" y="80" width="248" height="232" rx="6" fill="#f6f7f9" stroke="#0f4c81" stroke-width="1.6"/>
+  <rect x="572" y="80" width="248" height="28" rx="6" fill="#0f4c81"/>
+  <rect x="572" y="100" width="248" height="8" fill="#0f4c81"/>
+  <text x="584" y="99" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">3. Czarny ekran AV (U10)?</text>
+  <text x="584" y="128" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">Objaw: Brak obrazu na TV (Pin 51)</text>
+  <text x="584" y="148" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Sprawdź 5 szyn MP1584EN (+U4!).</text>
+  <text x="584" y="164" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Usuń C1, C2, C6; przetnij ścieżkę</text>
+  <text x="584" y="180" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">  pod górnym prawym padem U5.</text>
+  <rect x="582" y="212" width="228" height="54" rx="4" fill="#ecfdf3" stroke="#156235"/>
+  <text x="592" y="230" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#156235">Naprawa:</text>
+  <text x="592" y="246" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">Sprawdź napięcie wyjściowe U10</text>
+  <text x="592" y="260" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">i przewód do przelotki resetu GPU.</text>
+  <text x="696" y="298" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#0f4c81">RVLoader startuje po AV → Krok 4</text>
+
+  <line x1="820" y1="196" x2="842" y2="196" stroke="#0f4c81" stroke-width="2.4" marker-end="url(#arr-nav)"/>
+
+  <!-- Node 4: Czarny VGA -->
+  <rect x="846" y="80" width="250" height="232" rx="6" fill="#f6f7f9" stroke="#0f4c81" stroke-width="1.6"/>
+  <rect x="846" y="80" width="250" height="28" rx="6" fill="#0f4c81"/>
+  <rect x="846" y="100" width="250" height="8" fill="#0f4c81"/>
+  <text x="858" y="99" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">4. Czarny ekran VGA?</text>
+  <text x="858" y="128" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">Objaw: AV działa, AT050TN22 czarny</text>
+  <text x="858" y="148" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Zworka Mode (8) → 3.3V (10)?</text>
+  <text x="858" y="164" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Czy wybrano „Enable VGA”?</text>
+  <text x="858" y="180" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• BootMii/Priiloader = brak VGA!</text>
+  <rect x="856" y="212" width="230" height="54" rx="4" fill="#ecfdf3" stroke="#156235"/>
+  <text x="866" y="230" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#156235">Naprawa:</text>
+  <text x="866" y="246" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">Sprawdź H-Sync(33)/V-Sync(34)</text>
+  <text x="866" y="260" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">lub podaj 5,00 V na sterownik LCD.</text>
+  <text x="971" y="298" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#0f4c81">Obraz VGA 480p OK → Krok 5</text>
+
+  <!-- Connector Arrow Row 1 -> Row 2 -->
+  <path d="M 971 312 L 971 334 L 148 334 L 148 352" fill="none" stroke="#0f4c81" stroke-width="2.4" marker-end="url(#arr-nav)"/>
+
+  <!-- ROW 2: KROK 5 -> KROK 6 -> KROK 7 -> KROK 8 (Audio/Temp) -->
+  <!-- Node 5: Brak USB -->
+  <rect x="24" y="356" width="248" height="248" rx="6" fill="#f6f7f9" stroke="#156235" stroke-width="1.6"/>
+  <rect x="24" y="356" width="248" height="28" rx="6" fill="#156235"/>
+  <rect x="24" y="376" width="248" height="8" fill="#156235"/>
+  <text x="36" y="375" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">5. Brak pamięci USB?</text>
+  <text x="36" y="404" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">Objaw: RVLoader nie widzi gier</text>
+  <text x="36" y="424" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Sprawdź 5,00 V na porcie USB-A.</text>
+  <text x="36" y="440" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Przelotki 2/3 lub 6/7 przy DA9.</text>
+  <text x="36" y="456" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Format FAT32 / klaster 32 KB.</text>
+  <rect x="34" y="476" width="228" height="72" rx="4" fill="#ecfdf3" stroke="#156235"/>
+  <text x="44" y="494" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#156235">Naprawa:</text>
+  <text x="44" y="510" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">1. Zamień miejscami D+ i D-.</text>
+  <text x="44" y="526" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">2. Skróć i ciasno skręć parę</text>
+  <text x="44" y="540" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">   różnicową D+ / D-.</text>
+  <text x="148" y="586" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#156235">USB startuje gry → Krok 6</text>
+
+  <line x1="272" y1="480" x2="294" y2="480" stroke="#156235" stroke-width="2.4" marker-end="url(#arr-ok)"/>
+
+  <!-- Node 6: Brak BT -->
+  <rect x="298" y="356" width="248" height="248" rx="6" fill="#f6f7f9" stroke="#0f4c81" stroke-width="1.6"/>
+  <rect x="298" y="356" width="248" height="28" rx="6" fill="#0f4c81"/>
+  <rect x="298" y="376" width="248" height="8" fill="#0f4c81"/>
+  <text x="310" y="375" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">6. Brak Bluetooth (Wiimote)?</text>
+  <text x="310" y="404" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">Objaw: Wiimote nie paruje / zwis</text>
+  <text x="310" y="424" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Czy wszystkie 6, 7 i 13 mają 3.3V?</text>
+  <text x="310" y="440" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Czy odznaczono „No BT”?</text>
+  <text x="310" y="456" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Czy 10/11 nie są zamienione?</text>
+  <rect x="308" y="476" width="228" height="72" rx="4" fill="#eef4fb" stroke="#0f4c81"/>
+  <text x="318" y="494" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f4c81">Naprawa:</text>
+  <text x="318" y="510" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">Podepnij 3.3V do padów 6, 7 i 13</text>
+  <text x="318" y="526" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">na dolnej krawędzi WML-C43;</text>
+  <text x="318" y="540" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">odsuń moduł od metalu LCD.</text>
+  <text x="422" y="586" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#0f4c81">BT paruje → Krok 7</text>
+
+  <line x1="546" y1="480" x2="568" y2="480" stroke="#0f4c81" stroke-width="2.4" marker-end="url(#arr-nav)"/>
+
+  <!-- Node 7: Samoczynne L/R -->
+  <rect x="572" y="356" width="248" height="248" rx="6" fill="#f6f7f9" stroke="#b45309" stroke-width="1.6"/>
+  <rect x="572" y="356" width="248" height="28" rx="6" fill="#b45309"/>
+  <rect x="572" y="376" width="248" height="8" fill="#b45309"/>
+  <text x="584" y="375" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">7. Samoczynne spusty L/R?</text>
+  <text x="584" y="404" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">Objaw: L/R drgają lub są wciśnięte</text>
+  <text x="584" y="424" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Piny L Pot / R Pot wiszą luźno</text>
+  <text x="584" y="440" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">  po usunięciu suwaków L/R.</text>
+  <text x="584" y="456" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Lub klon GC bez wspólnego GND.</text>
+  <rect x="582" y="476" width="228" height="72" rx="4" fill="#fef3c7" stroke="#b45309"/>
+  <text x="592" y="494" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#92400e">Naprawa:</text>
+  <text x="592" y="510" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">Zmostkuj L Pot i R Pot do GND</text>
+  <text x="592" y="526" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">(lub 10 kΩ → GND). Sprawdź kwarc Y1</text>
+  <text x="592" y="540" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">oraz zamianę 3.3V↔GND w ALPS.</text>
+  <text x="696" y="586" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#156235">Pad GC 100% OK → Krok 8</text>
+
+  <line x1="820" y1="480" x2="842" y2="480" stroke="#156235" stroke-width="2.4" marker-end="url(#arr-ok)"/>
+
+  <!-- Node 8: Audio PAM8403 & Thermal Shutdown -->
+  <rect x="846" y="356" width="250" height="248" rx="6" fill="#f6f7f9" stroke="#c2410c" stroke-width="1.6"/>
+  <rect x="846" y="356" width="250" height="28" rx="6" fill="#c2410c"/>
+  <rect x="846" y="376" width="250" height="8" fill="#c2410c"/>
+  <text x="858" y="375" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#fcfcfd">8. Szum Audio / reset w grze?</text>
+  <text x="858" y="404" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">Objaw: Wyłącza PAM8403 / reset Wii</text>
+  <text x="858" y="424" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• L-/R- zwarte do GND (BTL!)</text>
+  <text x="858" y="440" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Kable audio obok cewek MP1584</text>
+  <text x="858" y="456" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Brak termopadu 1,0–1,5 mm!</text>
+  <rect x="856" y="476" width="230" height="72" rx="4" fill="#fef2f2" stroke="#b91c1c"/>
+  <text x="866" y="494" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#b91c1c">Naprawa:</text>
+  <text x="866" y="510" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">Odizoluj L-/R- od GND; daj ekran</text>
+  <text x="866" y="526" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">audio; dołóż termopad na niższy IHS</text>
+  <text x="866" y="540" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#171a20">i nawiew na 1.00 V / 1.15 V.</text>
+  <text x="971" y="586" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700" fill="#156235">GOTOWE DO ZAMKNIĘCIA!</text>
+
+  <!-- Footer legend -->
+  <rect x="24" y="618" width="1072" height="24" rx="4" fill="#eceff3" stroke="#cbd5e1"/>
+  <text x="38" y="634" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#171a20">Wskazówka:</text>
+  <text x="124" y="634" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" fill="#171a20">Przy pomiarze oporności wyłącz zasilanie i rozładuj kondensatory; szczegóły pinów znajdziesz w schematach kroków 3–7.</text>
+</svg>

@@ -24,231 +24,231 @@
     {
       page: "0. Przegląd",
       url: "./index.html#przeglad",
-      title: "0. Przegląd projektu budżetowego G-Wii Rev 2",
-      desc: "Założenia projektu, architektura sprzętowa i główne podzespoły przenośnego Wii.",
-      keywords: "przeglad wstep g-wii rev 2 budzetowy switch rvl-001 przenosne wii konsola"
+      title: "0.1 Przegląd i architektura systemu G-Wii Rev 2",
+      desc: "Założenia projektu, schemat blokowy zasilania 2S2P → MP1584EN → Wii OMGWTF → peryferia.",
+      keywords: "przeglad wstep architektura systemu schemat blokowy g-wii rev 2 budzetowy switch rvl-001 przenosne wii konsola"
     },
     {
       page: "0. Przegląd",
       url: "./index.html#mapa-budowy",
-      title: "0. Mapa etapów budowy (postęp 0–9)",
+      title: "0.2 Mapa etapów budowy (postęp 0–9)",
       desc: "Interaktywna lista etapów od listy zakupów i softmoda po montaż obudowy.",
       keywords: "mapa budowy etapy postep postepy checklist roadmap"
     },
     {
       page: "0. Przegląd",
       url: "./index.html#sprawdz-wii",
-      title: "0. Sprawdzarka numeru seryjnego Wii (4 vs 6 warstw)",
+      title: "0.3 Sprawdzarka numeru seryjnego Wii (4 vs 6 warstw)",
       desc: "Weryfikacja rewizji płyty przed zakupem na podstawie naklejki (LEH, LEF, KEH, LU).",
       keywords: "numer seryjny sprawdzarka leh515597521 lef116868105 keh 4-warstwowa 6-warstwowa rvl-cpu-40 rvl-cpu-50 rvl-cpu-60 rvl-101 rvk-cpu"
     },
     {
       page: "0. Przegląd",
       url: "./index.html#specyfikacja",
-      title: "0. Specyfikacja techniczna i przekrój wnętrza",
-      desc: "Podsumowanie parametrów ekranu, zasilania, audio, pamięci i obudowy CAD.",
-      keywords: "specyfikacja cad wnetrze g-wii_front g-wii_internal parametry obudowa"
+      title: "0.4 Specyfikacja techniczna i polski przekrój wnętrza",
+      desc: "Podsumowanie parametrów ekranu, zasilania, audio, pamięci oraz przekrój CAD G-Wii Rev 2 (216,15×94 mm).",
+      keywords: "specyfikacja cad wnetrze przekroj pl strefy g-wii_front g-wii_internal parametry obudowa 216.15 94"
     },
     {
       page: "1. Lista zakupów",
       url: "./bom.html#zakupy",
-      title: "1. Lista zakupów (BOM) i wariant ekranu VGA / AV",
-      desc: "Przełącznik ekranu AT050TN22 V.1 VGA (147,26 zł) vs AV (81,20 zł) i kalkulator kosztów.",
-      keywords: "bom lista zakupow ceny ekran wyswietlacz at050tn22 v.1 800x480 vga av przetwornica przetwornice przetwornic mp1584en lm2596 bms 2s 20a hailege pam8403 rs-101-7c kapton 18650 lg 2900 glosniki ogniwa"
+      title: "1.1 Lista zakupów (BOM), rozpoznawanie modułów i wariant ekranu",
+      desc: "Przełącznik ekranu AT050TN22 V.1 VGA (147,26 zł) vs AV (81,20 zł), kalkulator kosztów i schemat modułów.",
+      keywords: "bom lista zakupow ceny rozpoznawanie modulow ekran wyswietlacz at050tn22 v.1 800x480 vga av przetwornica przetwornice przetwornic mp1584en lm2596 bms 2s 20a hailege pam8403 rs-101-7c kapton 18650 lg 2900 glosniki ogniwa"
     },
     {
       page: "1. Lista zakupów",
       url: "./bom.html#narzedzia",
-      title: "1. Wymagane narzędzia, przewody i materiały",
+      title: "1.2 Wymagane narzędzia, przewody i materiały",
       desc: "Dremel z tarczą diamentową, papier 400/800/1200, multimetr, lutownica, 30–34 AWG, termopad.",
       keywords: "narzedzia dremel tarcza diamentowa papier scierny 400 800 1200 maska multimetr lutownica topnik 30 awg 34 awg termopad kapton przewody"
     },
     {
       page: "1. Lista zakupów",
       url: "./bom.html#druk-3d",
-      title: "1. Pliki STL i wymiary wydruku 3D (PETG / ABS / ASA)",
+      title: "1.3 Pliki STL i wymiary wydruku 3D (PETG / ABS / ASA)",
       desc: "Wszystkie 11 części G-Wii Rev 2 z folderu stl/DO_WYDRUKU oraz wymagania materiału.",
       keywords: "druk 3d stl obudowa obudowy petg abs asa pla top_g-wii_rev2 bottom_g-wii_rev2 abxymount dpadmount joystickmount lcdholder tactmount usbmount shoulderbutton zbutton onoffbutton"
     },
     {
       page: "2. Softmod",
       url: "./softmod.html#wymagania",
-      title: "2. Softmod — wymagania wstępne przed rozbiórką konsoli",
+      title: "2.1 Softmod — wymagania wstępne przed rozbiórką konsoli",
       desc: "Test Wii na telewizorze, kontrola płyty pod baterią CR2032 i przygotowanie nośnika.",
       keywords: "softmod wymagania telewizor cr2032 sd microsd pendrive usb przed rozbiorka konsola"
     },
     {
       page: "2. Softmod",
       url: "./softmod.html#hbc-priiloader",
-      title: "2. Homebrew Channel, BootMii (IOS) i Priiloader",
+      title: "2.2 Homebrew Channel, BootMii (IOS) i Priiloader",
       desc: "Instalacja HBC i obowiązkowy Priiloader jako ochrona i autoboot na płytach RVL-CPU-50.",
-      keywords: "homebrew channel hbc bootmii ios boot2 priiloader autoboot brick recovery"
+      keywords: "homebrew channel hbc bootmii ios boot2 priiloader autoboot brick recovery nand backup"
     },
     {
       page: "2. Softmod",
       url: "./softmod.html#rvloader",
-      title: "2. Instalacja RVLoader — patche No Wi-Fi, BT i Enable VGA",
-      desc: "Krytyczna konfiguracja: zaznacz No Wi-Fi i Enable VGA, NIE zaznaczaj No BT!",
-      keywords: "rvloader no wi-fi no bt enable vga patch bluetooth wiimote kompozyt"
+      title: "2.3 Instalacja RVLoader — ścieżka AV vs VGA i patche",
+      desc: "Konfiguracja: zaznacz No Wi-Fi i Enable VGA, NIE zaznaczaj No BT! Dlaczego BootMii/Priiloader idą po AV.",
+      keywords: "rvloader no wi-fi no bt enable vga patch bluetooth wiimote kompozyt av vga sciezka"
     },
     {
       page: "2. Softmod",
       url: "./softmod.html#test-przed-rozbiorka",
-      title: "2. Test rozruchu gier i autobootu na TV",
+      title: "2.4 Test rozruchu gier i autobootu na TV",
       desc: "Weryfikacja działania gier z USB/microSD zanim przetniesz płytę główną.",
       keywords: "test przed rozbiorka gry usb microsd weryfikacja tv"
     },
     {
       page: "3. Cięcie płyty",
       url: "./przygotowanie-i-ciecie.html#demontaz",
-      title: "3. Bezpieczny demontaż konsoli Wii",
+      title: "3.1 Bezpieczny demontaż konsoli Wii",
       desc: "Wyjęcie napędu DVD, ekranów, karty Wi-Fi oraz zachowanie modułu BT, radiatora i śrubek M2.",
       keywords: "demontaz rozbiorka dvd wi-fi radiator wentylator srubki m2 bluetooth wml-c43"
     },
     {
       page: "3. Cięcie płyty",
       url: "./przygotowanie-i-ciecie.html#relokacja-u10",
-      title: "3. Relokacja U10 na miejsce U5 (przewodnik 9-krokowy)",
+      title: "3.2 Relokacja U10 na miejsce U5 (przewodnik 9-krokowy)",
       desc: "Usunięcie U5/C1/C2/C6, przecięcie ścieżki przy górnym prawym padzie U5 i przelotka do GPU.",
       keywords: "u10 u5 relokacja c1 c2 c6 c130 fil6 c32 c204 c143 l4 u8 mx reset gpu via"
     },
     {
       page: "3. Cięcie płyty",
       url: "./przygotowanie-i-ciecie.html#ciecie-omgwtf",
-      title: "3. Cięcie płyty według obrysu OMGWTF i szlifowanie krawędzi",
-      desc: "Linie cięcia przód/tył (trim_OMG), osłona przeciwpyłowa i szlifowanie papierem 400→800→1200.",
-      keywords: "ciecie omgwtf trim_omg trim_omg_back u1 u2 u3 u4 u6 u14 nand szlifowanie 400 800 1200 pyl"
+      title: "3.3 Cięcie płyty według obrysu OMGWTF i szlifowanie krawędzi",
+      desc: "Linie cięcia przód/tył (trim_OMG), strefy odcinane vs zachowane i szlifowanie papierem 400→800→1200.",
+      keywords: "ciecie omgwtf trim_omg trim_omg_back u1 u2 u3 u4 u6 u14 nand szlifowanie 400 800 1200 pyl strefa odcinana zachowana"
     },
     {
       page: "3. Cięcie płyty",
       url: "./przygotowanie-i-ciecie.html#pomiary-rezystancji",
-      title: "3. Obowiązkowe pomiary rezystancji do GND po cięciu",
-      desc: "Wartości normy 10–40 Ω dla szyn 1.00V/1.15V oraz wykrywanie twardych zwarć 0–1 Ω.",
-      keywords: "rezystancja zwarcie gnd multimetr 10-40 ohm 1.0v 1.15v 1.8v 3.3v pomiar po cieciu"
+      title: "3.4 Obowiązkowe pomiary rezystancji do GND po cięciu",
+      desc: "4 punkty pomiaru (C143, C17/C335, U4/C180, C189): norma 10–40 Ω vs twarde zwarcie 0–1 Ω.",
+      keywords: "rezystancja zwarcie gnd multimetr 10-40 ohm 1.0v 1.15v 1.8v 3.3v pomiar po cieciu c143 c17 c335 c180 c189"
     },
     {
       page: "4. Zasilanie",
       url: "./zasilanie.html#kalibracja-mp1584",
-      title: "4. Kalibracja i zabezpieczenie 5 przetwornic MP1584EN",
-      desc: "Ustawienie 1.00V, 1.15V, 1.80V, 3.30V, 5.00V przed lutowaniem, mod ze stałym rezystorem i kondensatory.",
-      keywords: "przetwornice przetwornic przetwornica mp1584en kalibracja 1.00v 1.15v 1.80v 3.30v 5.00v potencjometr rezystor r1 r2 kondensator low-esr lm2596"
+      title: "4.1 Kalibracja i zabezpieczenie 5 przetwornic MP1584EN",
+      desc: "Ustawienie 1.00V, 1.15V, 1.80V, 3.30V, 5.00V przed lutowaniem, mod ze stałym rezystorem i kondensatory low-ESR.",
+      keywords: "przetwornice przetwornic przetwornica mp1584en kalibracja 1.00v 1.15v 1.80v 3.30v 5.00v potencjometr rezystor r1 r2 kondensator low-esr lm2596 schemat zasilania"
     },
     {
       page: "4. Zasilanie",
       url: "./zasilanie.html#pakiet-2s2p",
-      title: "4. Budowa pakietu 2S2P (4× 18650) w obudowie G-Wii",
+      title: "4.2 Budowa pakietu 2S2P (4× 18650) w obudowie G-Wii",
       desc: "Wyrównanie ogniw <= 0.05 V, blaszki z koszyków zamiast sprężynek i prowadzenie kabli między zatokami.",
       keywords: "2s2p 18650 bateria akumulator ogniwa lg 2900 mah blaszki koszyk akc-05240 wyrownanie 0.05v bm b- b+"
     },
     {
       page: "4. Zasilanie",
       url: "./zasilanie.html#bms-ladowanie",
-      title: "4. Topologia BMS 2S 20A, ładowarka Hailege USB-C i wyłącznik RS-101-7C",
-      desc: "Kolejność lutowania B- → BM → B+, wybudzanie BMS, brak Power Path i miejsce wyłącznika przed MP1584EN.",
-      keywords: "bms 2s 20a hailege usb-c power path rs-101-7c p+ p- bat+ bat- wybudzenie ladowanie ladowarka"
+      title: "4.3 Topologia BMS 2S 20A, ładowarka Hailege USB-C i wyłącznik RS-101-7C",
+      desc: "Kolejność lutowania B- → BM → B+, masa wyłącznie przez BMS P-, wybudzanie BMS i brak Power Path.",
+      keywords: "bms 2s 20a hailege usb-c power path rs-101-7c p+ p- bms p- bat+ bat- wybudzenie ladowanie ladowarka schemat zasilania"
     },
     {
       page: "4. Zasilanie",
       url: "./zasilanie.html#lutowanie-szyn",
-      title: "4. Punkty lutownicze szyn zasilania na płycie OMGWTF",
-      desc: "Pady C143 (1.00V), C17/C335 (1.15V), U4/C180 (1.80V), U4/C189 (3.30V) oraz linia 5.00V.",
-      keywords: "szyny zasilania voltage_rails voltage_5v c143 c17 c335 u4 c180 c189 f3 f4 c134 gnd"
+      title: "4.4 Punkty lutownicze szyn zasilania na płycie OMGWTF",
+      desc: "Pady C143 (1.00V), C17/C335 (1.15V), U4/C180 (1.80V — wylutuj U4!), U4/C189 (3.30V) oraz linia 5.00V.",
+      keywords: "szyny zasilania voltage_rails voltage_5v c143 c17 c335 u4 wylutuj c180 c189 f3 f4 c134 gnd"
     },
     {
       page: "5. Obraz, Audio, USB, BT",
       url: "./wideo-audio-usb-bt.html#obraz-vga",
-      title: "5. Obraz VGA i Composite (AT050TN22 V.1 + AVE-RVL U6)",
-      desc: "Piny 54 (R), 57 (G), 59 (B), 33 (H-Sync), 34 (V-Sync), Mode→3.3V, Composite pin 51 / C91.",
-      keywords: "vga obraz ekran wyswietlacz ave-rvl u6 54 57 59 33 34 mode 51 c91 c84 c64 c69 c90 fil15 at050tn22 osd"
+      title: "5.1 Obraz VGA i Composite (AT050TN22 V.1 + AVE-RVL U6)",
+      desc: "Piny 54 (R), 57 (G), 59 (B), 33 (H-Sync), 34 (V-Sync), Mode→3.3V, Composite pin 51 / C91 oraz piny D-Sub15.",
+      keywords: "vga rgbhv obraz ekran wyswietlacz ave-rvl u6 54 57 59 33 34 mode 51 c91 c84 c64 c69 c90 fil15 at050tn22 osd d-sub15"
     },
     {
       page: "5. Obraz, Audio, USB, BT",
       url: "./wideo-audio-usb-bt.html#audio-pam8403",
-      title: "5. Audio stereo PAM8403 i zasada BTL",
+      title: "5.2 Audio stereo PAM8403 i zasada BTL",
       desc: "Pobór dźwięku z AVE-RVL (piny 43/39) vs port AV (wymaga 5V na U7); zakaz łączenia minusa głośnika z GND.",
       keywords: "audio pam8403 btl glosniki glosnikow 28mm 8 ohm 43 39 c70 c71 c54 u7 ampam d1 fil27 potencjometr"
     },
     {
       page: "5. Obraz, Audio, USB, BT",
       url: "./wideo-audio-usb-bt.html#usb-dane",
-      title: "5. Relokacja USB — przelotki 2, 3, 6, 7 przy DA9 / DA7",
+      title: "5.3 Relokacja USB — przelotki 2, 3, 6, 7 przy DA9 / DA7",
       desc: "Dlaczego CM1/CM2 są na linii cięcia oraz jak prowadzić skrętkę D+/D- wewnątrz OMGWTF.",
       keywords: "usb da9 da7 cm1 cm2 2 3 6 7 tp49 d+ d- skretka pendrive"
     },
     {
       page: "5. Obraz, Audio, USB, BT",
       url: "./wideo-audio-usb-bt.html#bluetooth-relokacja",
-      title: "5. Relokacja modułu Bluetooth WML-C43",
-      desc: "Mostek Sense 3.3V na pinach 6, 7 i 13, linie Data 1/2 (10/11) przy GPU oraz przycisk Sync (pin 12).",
-      keywords: "bluetooth wml-c43 sense 6 7 13 data 1 data 2 10 11 sync 12 r71 r191 c189 wiimote"
+      title: "5.4 Relokacja modułu Bluetooth WML-C43 i pady testowe",
+      desc: "Mostek Sense 3.3V na pinach 6, 7 i 13, linie Data 1/2 (10/11) przy GPU, Sync (12) i dolne pady testowe PCB.",
+      keywords: "bluetooth wml-c43 sense 6 7 13 data 1 data 2 10 11 sync 12 r71 r191 c189 wiimote pady testowe"
     },
     {
       page: "6. Kontroler i testy",
       url: "./kontroler-i-testy.html#pad-gamecube",
-      title: "6. Przygotowanie dawcy pada GameCube (PCB CNT-DOL)",
-      desc: "Rozkład pinów układu CNT-DOL (A/B/X/Y, D-Pad, analogi ALPS, L/R Pot vs tact) i ostrzeżenie przed klonami.",
-      keywords: "pad gamecube kontroler cnt-dol 1stpartygc alps l pot r pot d-pad analog c stick glop-top klon"
+      title: "6.1 Anatomia pada GC (DOL-003), OEM vs klon/Bigben i pinout CNT-DOL",
+      desc: "Budowa wnętrza (płytka główna, tasiemka C-Stick, stickboxy ALPS, gumki, L/R Pot), porównanie OEM vs glop-top i zachowanie Y1.",
+      keywords: "anatomia pada gc pad gamecube kontroler dol-003 cnt-dol 1stpartygc bigben klon glop-top matryca skanowana wspolna masa rezonator y1 alps stickbox potencjometr wiper tact dual-tact l pot r pot c-stick d-pad analog galka gałka gałce galki grzybki"
     },
     {
       page: "6. Kontroler i testy",
       url: "./kontroler-i-testy.html#lutowanie-ra1",
-      title: "6. Podłączenie 3 przewodów GC do rezystora RA1 (pin 1)",
+      title: "6.2 Podłączenie 3 przewodów GC do rezystora RA1 (pin 1)",
       desc: "Zasilanie 3.3V, GND przy TP18 i linia danych P1 na RA1 (zamiast odciętych TP27–TP30).",
       keywords: "ra1 pin 1 tp17 tp18 tp23 tp27 gc_alt gc_main 3-wire dane kontrolera"
     },
     {
       page: "6. Kontroler i testy",
       url: "./kontroler-i-testy.html#test-na-stole",
-      title: "6. Obowiązkowy 3-etapowy test na stole przed montażem",
+      title: "6.3 Obowiązkowy 3-etapowy test na stole przed montażem",
       desc: "Etap A (AV + start RVLoader), Etap B (VGA + USB), Etap C (Audio + BT + pad GC i triggery L/R).",
       keywords: "test na stole bench test etap a etap b etap c composite vga usb audio bt kontroler"
     },
     {
       page: "7. Montaż obudowy",
       url: "./montaz-obudowy.html#modyfikacje-obudowy",
-      title: "7. Obróbka wydruku G-Wii Rev 2 przed montażem",
-      desc: "Udrażnianie otworów głośników, wycięcie 19×13 mm pod RS-101-7C poza strefą LCD i gniazdo potka 7.24 mm.",
-      keywords: "modyfikacje obudowy obudowa otwory glosnikow 19x13 rs-101-7c x=49 x=167 7.24 mm potencjometr usb-a"
+      title: "7.1 Obróbka wydruku G-Wii Rev 2 i mapa 11 plików STL",
+      desc: "Udrażnianie otworów głośników, strefa zakazu cięcia X=49..167 pod RS-101-7C (19×13 mm) i otwór potka 7.24 mm.",
+      keywords: "modyfikacje obudowy obudowa otwory glosnikow 19x13 rs-101-7c x=49 x=167 7.24 mm potencjometr usb-a mapa stl 11 plikow"
     },
     {
       page: "7. Montaż obudowy",
       url: "./montaz-obudowy.html#montaz-przodu",
-      title: "7. Montaż przedniej połówki (ekran, przyciski, analogi nad 18650)",
-      desc: "Mocowanie abxymount, dpadmount, joystickmount, przycięcie pinów lewego ALPS i 4× lcdholder.",
-      keywords: "montaz przodu obudowa top_g-wii_rev2 abxymount dpadmount joystickmount lcdholder alps piny 18650"
+      title: "7.2 Montaż przedniej połówki (ekran, przyciski, analogi nad 18650)",
+      desc: "Mocowanie abxymount, dpadmount, joystickmount, przycięcie pinów lewego ALPS nad 18650 + Kapton i 4× lcdholder.",
+      keywords: "montaz przodu obudowa top_g-wii_rev2 abxymount dpadmount joystickmount lcdholder alps piny 18650 stickbox kapton galka gałka gałce galki analog"
     },
     {
       page: "7. Montaż obudowy",
       url: "./montaz-obudowy.html#montaz-tylu",
-      title: "7. Montaż tylnej połówki (baterie, termopad, chłodzenie, triggery)",
+      title: "7.3 Montaż tylnej połówki (baterie, termopad, chłodzenie, triggery)",
       desc: "Ogniwa w rękojeściach i górnej zatoce, termopad 1.0–1.5 mm na niższym układzie, wentylator i tactmount.",
       keywords: "montaz tylu obudowa bottom_g-wii_rev2 termopad 1.0 1.5 mm radiator wentylator tactmount shoulderbutton zbutton"
     },
     {
       page: "7. Montaż obudowy",
       url: "./montaz-obudowy.html#zamykanie",
-      title: "7. Układanie przewodów Kaptonem i skręcanie obudowy",
+      title: "7.4 Układanie przewodów Kaptonem i skręcanie obudowy",
       desc: "Zabezpieczenie wiązek opaskami 80×2,5 mm z dala od słupków M2 i kontrola końcowa.",
       keywords: "zamykanie obudowa kapton opaski m2 kontrola koncowa przewody"
     },
     {
       page: "8. Problemy, FAQ i filmy",
       url: "./rozwiazywanie-problemow.html#diagnostyka",
-      title: "8. Matryca diagnostyczna usterek (Objaw → Przyczyna → Naprawa)",
-      desc: "Brak obrazu, zwarcie po cięciu, blokada BMS 0 V, brak VGA, brak USB, problem z BT i przydźwięk PAM8403.",
-      keywords: "diagnostyka problemy usterki czarny ekran zwarcie bms 0v brak vga brak usb bluetooth nie paruje pam8403 buczenie przegrzewanie przetwornice"
+      title: "8.1 Matryca diagnostyczna i szybkie drzewo diagnozy usterek",
+      desc: "Brak obrazu, zwarcie po cięciu, blokada BMS 0 V, brak VGA, brak USB, problem z BT, przydźwięk PAM8403 i L/R Pot.",
+      keywords: "diagnostyka drzewo diagnozy problemy usterki czarny ekran zwarcie bms 0v brak vga brak usb bluetooth nie paruje pam8403 buczenie przegrzewanie przetwornice l pot r pot"
     },
     {
       page: "8. Problemy, FAQ i filmy",
       url: "./rozwiazywanie-problemow.html#faq",
-      title: "8. Częste pytania (FAQ) — bateria, RVL-101, ładowanie",
+      title: "8.2 Częste pytania (FAQ) — bateria, RVL-101, ładowanie",
       desc: "Odpowiedzi na najczęstsze wątpliwości przy budowie pierwszego budżetowego G-Wii.",
-      keywords: "faq pytania rvl-101 czas pracy ladowanie mx rtc bateria cr2032 ekran at050tn22"
+      keywords: "faq pytania rvl-101 czas pracy ladowanie mx rtc bateria cr2032 ekran at050tn22 power path"
     },
     {
       page: "8. Problemy, FAQ i filmy",
       url: "./rozwiazywanie-problemow.html#filmy",
-      title: "8. Zweryfikowane filmy referencyjne na YouTube",
+      title: "8.3 Zweryfikowane filmy referencyjne na YouTube",
       desc: "Materiały wideo GmanModz, Dubesinhower oraz Mañolo dotyczące obudowy G-Wii, cięcia i montażu.",
       keywords: "filmy youtube gmanmodz dubesinhower manolo poradnik wideo referencje"
     }
@@ -768,8 +768,23 @@
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxTitle = document.getElementById("lightbox-title");
   const lightboxCloseBtn = document.getElementById("lightbox-close");
+  const lightboxZoomBtn = document.getElementById("lightbox-zoom");
   const lightboxBody = lightbox ? lightbox.querySelector(".lightbox-body") : null;
   let lastTrigger = null;
+
+  function setLightboxZoom(zoomed) {
+    if (lightboxBody) {
+      lightboxBody.classList.toggle("is-zoomed", zoomed);
+      if (!zoomed) {
+        lightboxBody.scrollTop = 0;
+        lightboxBody.scrollLeft = 0;
+      }
+    }
+    if (lightboxZoomBtn) {
+      lightboxZoomBtn.setAttribute("aria-pressed", zoomed ? "true" : "false");
+      lightboxZoomBtn.textContent = zoomed ? "Dopasuj do okna" : "Powiększ 1:1";
+    }
+  }
 
   document.querySelectorAll(".diagram-trigger").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -779,12 +794,24 @@
       lightboxImg.src = img.src;
       lightboxImg.alt = img.alt;
       lightboxTitle.textContent = btn.dataset.title || img.alt;
-      if (lightboxBody) lightboxBody.scrollTop = 0;
+      if (lightboxBody) {
+        lightboxBody.classList.toggle("is-paper", btn.classList.contains("diagram-trigger--paper"));
+        lightboxBody.scrollTop = 0;
+        lightboxBody.scrollLeft = 0;
+      }
+      setLightboxZoom(false);
       lightbox.showModal();
     });
   });
 
   if (lightbox) {
+    if (lightboxZoomBtn) {
+      lightboxZoomBtn.addEventListener("click", () => {
+        const isZoomed = lightboxBody ? lightboxBody.classList.contains("is-zoomed") : false;
+        setLightboxZoom(!isZoomed);
+      });
+    }
+
     if (lightboxCloseBtn) {
       lightboxCloseBtn.addEventListener("click", () => {
         lightbox.close();
@@ -805,6 +832,10 @@
     });
 
     lightbox.addEventListener("close", () => {
+      setLightboxZoom(false);
+      if (lightboxBody) {
+        lightboxBody.classList.remove("is-paper");
+      }
       if (lastTrigger && typeof lastTrigger.focus === "function") {
         lastTrigger.focus();
       }

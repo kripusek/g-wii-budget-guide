@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Przegląd projektu i Sprawdzarka Wii | G-Wii Budget Guide</title>
+  <title>Krok 0: Przegląd projektu i Sprawdzarka Wii | G-Wii Budget Guide</title>
   <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,14 +55,14 @@
 
     <main id="main-content" tabindex="-1" class="doc-main" data-page-step="overview">
       <div class="page-intro">
-        <p class="page-kicker">Poradnik sprzętowy krok po kroku</p>
-        <h1>Budżetowy G-Wii Rev 2 — przenośne Nintendo Wii bez drogich płytek z USA</h1>
+        <p class="page-kicker">Etap 0 z 8</p>
+        <h1>0. Budżetowy G-Wii Rev 2 — przenośne Nintendo Wii bez drogich płytek z USA</h1>
         <p>Kompletny przewodnik budowy przenośnej konsoli Wii w obudowie <code>G-Wii Rev 2</code> z użyciem tanich, łatwo dostępnych modułów z Polski i AliExpress zamiast kosztownych płytek <code>RVL-PMS</code>, <code>GC+ 2.0</code> i <code>U-Amp</code>.</p>
       </div>
 
       <section id="przeglad" class="section" aria-labelledby="przeglad-heading">
         <div class="section-head">
-          <h2 id="przeglad-heading">Przegląd projektu i idea budżetowa</h2>
+          <h2 id="przeglad-heading">0.1 Przegląd projektu i architektura systemu</h2>
         </div>
         <p>Zamiast zamawiać dedykowane płytki PCB ze Stanów Zjednoczonych, ten projekt zastępuje cały tor zasilania pięcioma przetwornicami step-down <code>MP1584EN</code>, układ ładowania i ochrony opiera o <code>BMS 2S 20A</code> oraz ładowarkę <code>Hailege 2S USB-C</code>, dźwięk powierza wzmacniaczowi <code>PAM8403</code>, a sterowanie czerpie z oryginalnej płytki dawcy GameCube (<code>CNT-DOL</code>).</p>
         <p>Docelowa konfiguracja wykorzystuje czarne Nintendo Wii <code>RVL-001</code> (numer seryjny <code>LEH515597521</code>, 4-warstwowa płyta <code>RVL-CPU-50</code>), matrycę <span class="num">5"</span> <code>AT050TN22 V.1</code> (<span class="num">640×480</span>, proporcje 4:3, sygnał VGA + AV), pakiet <span class="num">4× 18650</span> w układzie <code>2S2P</code> oraz wydruk 3D <code>G-Wii Rev 2</code> z PETG.</p>
@@ -75,24 +75,48 @@
         <p><a href="./bom.html" class="btn btn-primary">Rozpocznij budowę → Lista zakupów (BOM)</a></p>
 
         <div class="diagram-grid">
+          <figure class="diagram diagram-wide">
+            <button type="button" class="diagram-trigger diagram-trigger--paper" data-title="Architektura systemu budżetowego G-Wii Rev 2">
+              <img src="./assets/diag-architektura-systemu.svg" alt="Schemat blokowy architektury budżetowego G-Wii Rev 2 pokazujący sekcję zasilania 2S2P, przyciętą płytę Wii RVL-CPU-50 oraz peryferia VGA, audio, USB, BT i pad GC" width="1120" height="640" loading="lazy">
+            </button>
+            <figcaption>Schemat blokowy całego systemu <code>G-Wii Rev 2</code>: od pakietu <code>4× 18650 (2S2P)</code> przez <code>5× MP1584EN</code> i płytę Wii (<code>OMGWTF</code>) po ekran, audio, USB, Bluetooth i kontroler.</figcaption>
+            <ul class="diagram-legend">
+              <li><strong>Blok 1 (Pakiet 2S2P):</strong> 4 ogniwa <code>18650</code> (2 w uchwytach + 2 w górnej zatoce), wyprowadzenia <code>B-</code> (<span class="num">0 V</span>), <code>BM</code> (<span class="num">~3,7 V</span>) i <code>B+</code> (<span class="num">~7,4 V</span>).</li>
+              <li><strong>Blok 2 (BMS + USB-C):</strong> <code>BMS 2S 20A</code> lutowany w kolejności <code>B- → BM → B+</code> oraz ładowarka <code>Hailege 2S USB-C</code> podpięta do <code>P+/P-</code> przed wyłącznikiem (brak <em>Power Path</em>).</li>
+              <li><strong>Blok 3 (RS-101-7C → 5× MP1584EN):</strong> główny wyłącznik na <code>P+</code> zasila pięć przetwornic: <span class="num">1,00 V</span> (GPU), <span class="num">1,15 V</span> (CPU), <span class="num">1,80 V</span> (NAND), <span class="num">3,30 V</span> (logika) i <span class="num">5,00 V</span> (peryferia).</li>
+              <li><strong>Blok 4 (Wii RVL-CPU-50):</strong> płyta 4-warstwowa po cięciu <code>OMGWTF</code> i relokacji <code>U10 → U5</code>, z wyprowadzeniami <code>AVE-RVL</code>, przelotkami USB <code>DA9/DA7</code> i punktem pada <code>RA1</code>.</li>
+              <li><strong>Bloki 5–6 (Obraz i Audio):</strong> matryca <span class="num">5"</span> <code>AT050TN22 V.1</code> (<span class="num">640×480</span> VGA + test AV) oraz wzmacniacz <code>PAM8403</code> w trybie BTL (<code>L-/R-</code> nigdy nie idą do <code>GND</code>).</li>
+              <li><strong>Bloki 7–8 (USB, Wentylator, Pad i BT):</strong> pendrive/microSD <code>FAT32</code>, wentylator chłodzący radiator i przetwornice, płytka pada <code>CNT-DOL</code> oraz zachowany moduł Bluetooth <code>WML-C43</code>.</li>
+            </ul>
+          </figure>
           <figure class="diagram">
             <button type="button" class="diagram-trigger" data-title="Render obudowy G-Wii Rev 2 — widok z przodu">
               <img src="./assets/g-wii_front.png" alt="Render 3D przedniej części obudowy G-Wii Rev 2 z ekranem 4:3 i układem przycisków GameCube" width="800" height="500" fetchpriority="high">
             </button>
             <figcaption>Obudowa <code>G-Wii Rev 2</code> (<span class="num">216,15 × 94,00 mm</span>) z natywnym oknem 4:3 pod ekran 5".</figcaption>
+            <ul class="diagram-legend">
+              <li><strong>Lewa strona frontu:</strong> wnęka lewej gałki analogowej (nad ogniwem <code>18650</code>), krzyżak <code>D-Pad</code> oraz otwory lewego głośnika.</li>
+              <li><strong>Środek i góra:</strong> okno <span class="num">104,00 × 78,00 mm</span> pod matrycę <code>AT050TN22</code>, spusty <code>L/R/Z</code> oraz wycięcia na złącza na górnej krawędzi.</li>
+              <li><strong>Prawa strona frontu:</strong> przyciski <code>A/B/X/Y</code> i <code>Start</code>, prawa gałka <code>C-Stick</code> oraz otwory prawego głośnika.</li>
+            </ul>
           </figure>
           <figure class="diagram">
             <button type="button" class="diagram-trigger" data-title="Rozmieszczenie podzespołów wewnątrz G-Wii Rev 2">
               <img src="./assets/g-wii_internal.png" alt="Przekrój CAD wnętrza obudowy G-Wii pokazujący położenie przyciętej płyty Wii, ogniw 18650, radiatora i przycisków" width="800" height="500" loading="lazy">
             </button>
             <figcaption>Wnętrze obudowy: dwie pary ogniw <code>18650</code> (uchwyty + górna zatoka) i przycięta płyta Wii z radiatorem.</figcaption>
+            <ul class="diagram-legend">
+              <li><strong>Zielone cylindry:</strong> dwa ogniwa <code>18650</code> w bocznych uchwytach oraz dwa ogniwa poziomo w górnej zatoce za ekranem.</li>
+              <li><strong>Dół pośrodku:</strong> przycięta płyta Wii z aluminiowym radiatorem, obok otwór <span class="num">7,24–7,5 mm</span> na potencjometr głośności i gniazdo USB.</li>
+              <li><strong>Boczne zatoki PCB:</strong> koszyki przycisków pod frontem (<code>abxymount</code>, <code>dpadmount</code>, <code>joystickmount</code>) oraz przełączniki <code>tact</code> na górnej listwie.</li>
+            </ul>
           </figure>
         </div>
       </section>
 
       <section id="mapa-budowy" class="section" aria-labelledby="mapa-heading">
         <div class="section-head">
-          <h2 id="mapa-heading">Mapa etapów budowy</h2>
+          <h2 id="mapa-heading">0.2 Mapa etapów budowy</h2>
         </div>
         <p>Kolejność prac jest nieprzypadkowa: najpierw sprawdzasz i softmodujesz konsolę na telewizorze, dopiero potem ją rozbierasz, kalibrujesz zasilanie i testujesz układ w trzech etapach na stole przed zamknięciem obudowy.</p>
 
@@ -166,7 +190,7 @@
 
       <section id="sprawdz-wii" class="section" aria-labelledby="serial-heading">
         <div class="section-head">
-          <h2 id="serial-heading">Sprawdzarka numeru seryjnego Wii (4-warstwowa vs 6-warstwowa)</h2>
+          <h2 id="serial-heading">0.3 Sprawdzarka numeru seryjnego Wii (4-warstwowa vs 6-warstwowa)</h2>
         </div>
         <div class="serial-card">
           <p>Do cięcia OMGWTF potrzebujesz płyty <strong>4-warstwowej</strong> (<code>RVL-CPU-40</code>, <code>RVL-CPU-50</code>, <code>RVL-CPU-60</code> albo <code>RVK-CPU-01/02</code> z konsol <code>RVL-101</code>). Starsze płyty 6-warstwowe pobierają blisko dwukrotnie więcej prądu, mocniej się grzeją i słabiej znoszą tak głębokie przycięcie.</p>
@@ -186,7 +210,7 @@
 
       <section id="specyfikacja" class="section" aria-labelledby="specyfikacja-heading">
         <div class="section-head">
-          <h2 id="specyfikacja-heading">Docelowa specyfikacja sprzętowa projektu</h2>
+          <h2 id="specyfikacja-heading">0.4 Docelowa specyfikacja sprzętowa i polski przekrój wnętrza</h2>
         </div>
         <div tabindex="0" role="region" aria-labelledby="specyfikacja-heading" class="table-wrapper">
           <table>
@@ -242,6 +266,23 @@
             </tbody>
           </table>
         </div>
+
+        <div class="diagram-grid">
+          <figure class="diagram diagram-wide">
+            <button type="button" class="diagram-trigger diagram-trigger--paper" data-title="Przekrój i strefy obudowy G-Wii Rev 2 opisany po polsku">
+              <img src="./assets/diag-g-wii-przekroj-pl.svg" alt="Polski rzut przedniej i tylnej połówki obudowy G-Wii Rev 2 z wymiarami 216,15 na 94 mm, strefami ogniw 18650, płytą Wii, wyłącznikiem RS-101-7C i punktami krytycznymi" width="1120" height="620" loading="lazy">
+            </button>
+            <figcaption>Przekrój obudowy <code>G-Wii Rev 2</code> (<span class="num">216,15 × 94,00 mm</span>): rozmieszczenie stref w połówce przedniej (<code>top</code>) i tylnej (<code>bottom</code>).</figcaption>
+            <ul class="diagram-legend">
+              <li><strong>1. Połówka przednia (<code>top_G-Wii_rev2.STL</code>):</strong> okno ekranu <span class="num">104,00 × 78,00 mm</span> (<code>4× lcdholder</code>), <code>D-Pad</code>, <code>ABXY + Start</code>, <code>C-Stick</code> oraz głośniki <code>L/P</code>.</li>
+              <li><strong>Uwaga pod lewym <code>ALPS</code>:</strong> wystające piny lewego analoga znajdują się bezpośrednio nad ogniwem <code>18650 #1</code> — obetnij je na płasko i zaklej spód Kaptonem.</li>
+              <li><strong>2. Połówka tylna (<code>bottom_G-Wii_rev2.STL</code>):</strong> dwa ogniwa <code>18650</code> w uchwytach oraz dwa poziomo w górnej zatoce, pomiędzy nimi płyta Wii z radiatorem i <code>5× MP1584EN</code> w nawiewie.</li>
+              <li><strong>Górna krawędź i strefa zakazu:</strong> wyłącznik <code>RS-101-7C</code> montuj poza strefą kieszeni LCD (<span class="num">X=49..167 mm</span>); obok gniazdo USB-A/USB-C, otwór <span class="num">Ø 7,24–7,5 mm</span> na potencjometr i spusty <code>L/R/Z</code>.</li>
+              <li><strong>Materiał i druk:</strong> komplet <span class="num">11</span> plików STL drukuj z <strong>PETG</strong> lub <strong>ABS/ASA</strong> (zakaz PLA — mięknie przy <span class="num">~55–60 °C</span>).</li>
+              <li><strong>Termopad i antena BT:</strong> zastosuj termopad <span class="num">1,0–1,5 mm</span> na niższym układzie IHS oraz przyklej antenę <code>WML-C43</code> z dala od metalowej obudowy LCD.</li>
+            </ul>
+          </figure>
+        </div>
       </section>
 
       <div class="step-complete-bar">
@@ -284,9 +325,10 @@
   <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-bar">
       <span id="lightbox-title" class="lightbox-title">Podgląd schematu</span>
-      <form method="dialog">
-        <button type="submit" class="btn">Zamknij (Esc)</button>
-      </form>
+      <div class="lightbox-actions">
+        <button id="lightbox-zoom" type="button" class="btn" aria-pressed="false">Powiększ 1:1</button>
+        <form method="dialog"><button type="submit" class="btn">Zamknij (Esc)</button></form>
+      </div>
     </div>
     <div class="lightbox-body">
       <img id="lightbox-img" alt="">

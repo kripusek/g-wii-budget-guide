@@ -1228,6 +1228,10 @@ tr.is-hidden,
   margin-top: 16px;
 }
 
+.diagram-wide {
+  grid-column: 1 / -1;
+}
+
 figure.diagram {
   margin: 0;
   background: var(--bg-subtle);
@@ -1247,6 +1251,11 @@ figure.diagram {
   width: 100%;
 }
 
+.diagram-trigger--paper {
+  background: var(--bg-surface);
+  padding: 12px;
+}
+
 .diagram-trigger img {
   display: block;
   width: 100%;
@@ -1255,8 +1264,17 @@ figure.diagram {
   transition: transform 150ms ease-out;
 }
 
+.diagram-trigger--paper img {
+  height: auto;
+  max-height: 540px;
+}
+
 .diagram-trigger:hover img {
   transform: scale(1.02);
+}
+
+.diagram-trigger--paper:hover img {
+  transform: none;
 }
 
 .diagram-trigger:focus-visible {
@@ -1269,6 +1287,61 @@ figure.diagram figcaption {
   font-size: 0.8125rem;
   color: var(--ink-muted);
   border-top: 1px solid var(--rule-hairline);
+}
+
+.diagram-legend {
+  margin: 0;
+  padding: 10px 14px;
+  list-style: none;
+  border-top: 1px solid var(--rule-hairline);
+  background: var(--bg-surface);
+  font-size: 0.8125rem;
+  color: var(--ink-primary);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 6px 14px;
+}
+
+.diagram-legend li {
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Comparison Grid (e.g. OEM DOL-003 vs Clone/Bigben) */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.compare-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule-hairline);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.compare-item h3,
+.compare-item h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.compare-item p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+}
+
+.compare-item ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+}
+
+.compare-item li {
+  margin-bottom: 4px;
 }
 
 /* Native Details */
@@ -1311,9 +1384,10 @@ dialog.lightbox :focus-visible {
 
 .lightbox-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
   padding: 10px 16px;
   background: #171a20;
   color: var(--lightbox-ink);
@@ -1323,6 +1397,18 @@ dialog.lightbox :focus-visible {
 .lightbox-title {
   font-size: 0.9375rem;
   font-weight: 600;
+}
+
+.lightbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lightbox-actions form {
+  margin: 0;
+  display: inline-flex;
 }
 
 .lightbox-bar .btn {
@@ -1335,6 +1421,12 @@ dialog.lightbox :focus-visible {
   background: #374151;
 }
 
+.lightbox-bar .btn[aria-pressed="true"] {
+  background: #0f4c81;
+  color: #f8fafc;
+  border-color: #5ea1e6;
+}
+
 .lightbox-body {
   padding: 12px;
   text-align: center;
@@ -1342,11 +1434,26 @@ dialog.lightbox :focus-visible {
   max-height: calc(92vh - 60px);
 }
 
+.lightbox-body.is-paper {
+  background: #f6f7f9;
+  color: #171a20;
+}
+
 .lightbox-body img {
   max-width: 100%;
   height: auto;
   display: block;
   margin: 0 auto;
+}
+
+.lightbox-body.is-zoomed {
+  text-align: left;
+}
+
+.lightbox-body.is-zoomed img {
+  max-width: none;
+  width: auto;
+  max-height: none;
 }
 
 /* Step Completion & Prev/Next Pager */

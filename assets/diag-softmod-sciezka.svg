@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-labelledby="soft-title soft-desc">
+  <title id="soft-title">Ścieżka Softmod i porównanie sygnału AV vs VGA</title>
+  <desc id="soft-desc">Schemat przepływu przygotowania programowego Wii przed rozbiórką: SD FAT32, HBC, BootMii IOS, kopia NAND, Priiloader Autoboot, RVLoader na USB FAT32 oraz wyjaśnienie różnicy między Composite AV a VGA 480p.</desc>
+  <defs>
+    <marker id="arr-s-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f4c81"/>
+    </marker>
+    <marker id="arr-s-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#156235"/>
+    </marker>
+  </defs>
+
+  <!-- Opaque Technical Paper Background -->
+  <rect width="100%" height="100%" fill="#fcfcfd"/>
+  <rect x="8" y="8" width="1104" height="604" rx="8" fill="#fcfcfd" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="20" width="1072" height="56" rx="6" fill="#f6f7f9" stroke="#d4dae3" stroke-width="1.5"/>
+  <text x="42" y="45" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="20" font-weight="700" fill="#171a20">Softmod, RVLoader i przełączanie AV → VGA (przed rozbiórką)</text>
+  <text x="42" y="65" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" fill="#4f5664">Cały etap wykonujesz na kompletnym Wii przy TV — po cięciu OMGWTF tracisz napęd DVD, slot SD i Wi-Fi</text>
+
+  <!-- TOP FLOW: 5 STEPS -->
+  <text x="28" y="102" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#4f5664">KOLEJNOŚĆ PRZYGOTOWANIA PROGRAMOWEGO NA TV:</text>
+
+  <!-- Step 1 -->
+  <rect x="24" y="114" width="194" height="156" rx="6" fill="#f6f7f9" stroke="#0f4c81" stroke-width="1.8"/>
+  <circle cx="44" cy="136" r="11" fill="#0f4c81"/>
+  <text x="44" y="141" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">1</text>
+  <text x="62" y="141" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#171a20">SD FAT32 + TV</text>
+  <text x="36" y="166" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Test Wii na TV (AV)</text>
+  <text x="36" y="186" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• System 4.3E + CR2032</text>
+  <text x="36" y="206" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Exploit: str2hax /</text>
+  <text x="36" y="224" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">  LetterBomb (≤32 GB)</text>
+  <text x="36" y="252" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#0f4c81">→ HackMii Installer</text>
+
+  <line x1="218" y1="192" x2="240" y2="192" stroke="#0f4c81" stroke-width="2.5" marker-end="url(#arr-s-blue)"/>
+
+  <!-- Step 2 -->
+  <rect x="244" y="114" width="194" height="156" rx="6" fill="#f6f7f9" stroke="#0f4c81" stroke-width="1.8"/>
+  <circle cx="264" cy="136" r="11" fill="#0f4c81"/>
+  <text x="264" y="141" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">2</text>
+  <text x="282" y="141" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#171a20">HBC + BootMii</text>
+  <text x="256" y="166" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Zainstaluj HBC</text>
+  <text x="256" y="186" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Zainstaluj BootMii</text>
+  <text x="256" y="204" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#b45309" font-weight="600">  (jako IOS na CPU-50)</text>
+  <text x="256" y="226" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Zrób kopię NAND:</text>
+  <text x="256" y="246" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#156235">nand.bin + keys.bin → PC</text>
+
+  <line x1="438" y1="192" x2="460" y2="192" stroke="#0f4c81" stroke-width="2.5" marker-end="url(#arr-s-blue)"/>
+
+  <!-- Step 3 -->
+  <rect x="464" y="114" width="194" height="156" rx="6" fill="#f6f7f9" stroke="#0f4c81" stroke-width="1.8"/>
+  <circle cx="484" cy="136" r="11" fill="#0f4c81"/>
+  <text x="484" y="141" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">3</text>
+  <text x="502" y="141" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#171a20">Priiloader</text>
+  <text x="476" y="166" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Ochrona przed brickiem</text>
+  <text x="476" y="186" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Wejście: trzymaj RESET</text>
+  <text x="476" y="206" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Ustaw po kroku 4:</text>
+  <text x="476" y="226" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#0f4c81">Autoboot: Installed File</text>
+  <text x="476" y="246" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#0f4c81">Return to: Autoboot</text>
+
+  <line x1="658" y1="192" x2="680" y2="192" stroke="#0f4c81" stroke-width="2.5" marker-end="url(#arr-s-blue)"/>
+
+  <!-- Step 4: RVLoader (Wider, Highlighted) -->
+  <rect x="684" y="106" width="246" height="172" rx="6" fill="#eef4fb" stroke="#0f4c81" stroke-width="2.2"/>
+  <circle cx="704" cy="128" r="11" fill="#0f4c81"/>
+  <text x="704" y="133" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">4</text>
+  <text x="722" y="133" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#171a20">USB FAT32 → RVLoader</text>
+  <text x="696" y="156" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#4f5664">Nośnik: USB FAT32 (klaster 32 KB)</text>
+  <rect x="696" y="166" width="222" height="26" rx="3" fill="#ecfdf3" stroke="#156235" stroke-width="1.2"/>
+  <text x="704" y="183" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#156235">[✓] No Wi-Fi (OBOWIĄZKOWE!)</text>
+  <rect x="696" y="198" width="222" height="26" rx="3" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+  <text x="704" y="215" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#b91c1c">[✗] No BT (NIE ZAZNACZAJ!)</text>
+  <rect x="696" y="230" width="222" height="26" rx="3" fill="#ecfdf3" stroke="#156235" stroke-width="1.2"/>
+  <text x="704" y="247" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#156235">[✓] Enable VGA (dla AT050TN22)</text>
+  <text x="696" y="270" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#4f5664">+ zainstaluj Priiloader forwarder</text>
+
+  <line x1="930" y1="192" x2="950" y2="192" stroke="#156235" stroke-width="2.5" marker-end="url(#arr-s-green)"/>
+
+  <!-- Step 5 -->
+  <rect x="954" y="114" width="142" height="156" rx="6" fill="#ecfdf3" stroke="#156235" stroke-width="1.8"/>
+  <circle cx="974" cy="136" r="11" fill="#156235"/>
+  <text x="974" y="141" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="700" fill="#fcfcfd">5</text>
+  <text x="992" y="141" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#171a20">Test na TV</text>
+  <text x="964" y="166" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#171a20">• Power → bez</text>
+  <text x="964" y="182" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#171a20">  przycisków →</text>
+  <text x="964" y="198" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#156235">  RVLoader</text>
+  <text x="964" y="220" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#171a20">• Odpal 1 grę Wii</text>
+  <text x="964" y="236" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#171a20">  i 1 grę GC</text>
+  <text x="964" y="256" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="700" fill="#156235">→ Dopiero tnij!</text>
+
+  <!-- BOTTOM SECTION: AV vs VGA -->
+  <text x="28" y="308" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#4f5664">DLACZEGO BOOTMII I PRIILOADER WYMAGAJĄ AV, A RVLOADER PRZEŁĄCZA NA VGA:</text>
+
+  <!-- Left comparison: Composite AV -->
+  <rect x="24" y="322" width="522" height="196" rx="6" fill="#f6f7f9" stroke="#b45309" stroke-width="2"/>
+  <text x="42" y="348" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="16" font-weight="700" fill="#b45309">Tryb A: Composite AV (Etap A testu na stole)</text>
+  <text x="42" y="370" font-family="'IBM Plex Mono', monospace" font-size="12.5" fill="#171a20">AVE-RVL pin 51 / C91 + GND | Zworka Mode (8→10) ROZWARTA</text>
+
+  <rect x="42" y="386" width="144" height="58" rx="4" fill="#ecfdf3" stroke="#156235" stroke-width="1.5"/>
+  <text x="114" y="410" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#156235">BootMii</text>
+  <text x="114" y="430" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#171a20">Obraz AV OK ✓</text>
+
+  <rect x="206" y="386" width="144" height="58" rx="4" fill="#ecfdf3" stroke="#156235" stroke-width="1.5"/>
+  <text x="278" y="410" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#156235">Priiloader / Menu</text>
+  <text x="278" y="430" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#171a20">Obraz AV OK ✓</text>
+
+  <rect x="370" y="386" width="158" height="58" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="449" y="410" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#a14d08">RVLoader (z VGA)</text>
+  <text x="449" y="430" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#171a20">Przełącza na VGA</text>
+
+  <text x="42" y="472" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Pierwsze uruchomienie na stole wykonujesz na kablu Composite do TV.</text>
+  <text x="42" y="492" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Gdyby U10 zawiódł lub Priiloader zgłosił błąd — zobaczysz go tylko po AV!</text>
+
+  <!-- Right comparison: VGA RGBHV -->
+  <rect x="574" y="322" width="522" height="196" rx="6" fill="#eef4fb" stroke="#0f4c81" stroke-width="2"/>
+  <text x="592" y="348" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="16" font-weight="700" fill="#0f4c81">Tryb B: Natywne VGA 480p (Etap B — AT050TN22 V.1)</text>
+  <text x="592" y="370" font-family="'IBM Plex Mono', monospace" font-size="12.5" fill="#171a20">AVE-RVL 54/57/59/33/34 + Mode (8→10 3.3V) ZWARTA + Enable VGA</text>
+
+  <rect x="592" y="386" width="144" height="58" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="664" y="410" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">BootMii</text>
+  <text x="664" y="430" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#b91c1c">Czarny (brak VGA)</text>
+
+  <rect x="756" y="386" width="144" height="58" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="828" y="410" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">Priiloader / Menu</text>
+  <text x="828" y="430" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#b91c1c">Czarny (brak VGA)</text>
+
+  <rect x="920" y="386" width="158" height="58" rx="4" fill="#ecfdf3" stroke="#156235" stroke-width="1.8"/>
+  <text x="999" y="410" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#156235">RVLoader + Gry</text>
+  <text x="999" y="430" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#156235">Ostry obraz VGA ✓</text>
+
+  <text x="592" y="472" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">• Krótki czarny ekran (2–4 s) zaraz po włączeniu zasilania jest normalny —</text>
+  <text x="592" y="492" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12.5" fill="#171a20">  ekran AT050TN22 zaskakuje w chwili załadowania RVLoadera z patchem VGA.</text>
+
+  <!-- Bottom note for AV-only variant -->
+  <rect x="24" y="534" width="1072" height="62" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="42" y="558" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#a14d08">Uwaga dla wariantu z najtańszym ekranem 5" 800×480 AV (81,20 zł):</text>
+  <text x="42" y="580" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" fill="#171a20">Jeśli używasz ekranu AV-only zamiast AT050TN22 V.1, zostaw opcję Enable VGA ODZNACZONĄ w instalatorze RVLoader i nie zwieraj pinu Mode (8) do 3.3V (10).</text>
+</svg>

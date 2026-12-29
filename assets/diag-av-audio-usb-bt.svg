@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 780" width="1120" height="780" role="img" aria-labelledby="title-av-usb-bt desc-av-usb-bt">
+  <title id="title-av-usb-bt">Schemat połączeń zewnętrznych: Wideo VGA/AV, Audio PAM8403, USB oraz Bluetooth WML-C43</title>
+  <desc id="desc-av-usb-bt">Czterostrefowy schemat techniczny pokazujący wyprowadzenia VGA z AVE-RVL do ekranu AT050TN22, tor audio PAM8403 BTL, linie danych USB z DA9/DA7 oraz podłączenie modułu Bluetooth WML-C43 z zaznaczeniem dolnych padów testowych.</desc>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f4c81"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#156235"/>
+    </marker>
+    <marker id="arr-gnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#171a20"/>
+    </marker>
+  </defs>
+
+  <!-- Background & Outer Frame -->
+  <rect width="100%" height="100%" fill="#fcfcfd"/>
+  <rect x="8" y="8" width="1104" height="764" rx="8" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="24" y="38" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="20" font-weight="700" fill="#171a20">5. Schemat połączeń zewnętrznych: Wideo VGA/AV, Audio PAM8403, USB i Bluetooth</text>
+  <text x="24" y="60" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" fill="#4f5664">Wszystkie wyprowadzenia sygnałowe z przyciętej płyty Wii (OMGWTF) — zachowaj krótkie przewody 30–34 AWG i taśmę Kapton jako odciążenie</text>
+
+  <!-- ZONE 1: VIDEO VGA / AV (Top-Left) -->
+  <rect x="24" y="78" width="528" height="364" rx="6" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="78" width="528" height="32" rx="6" fill="#0f4c81"/>
+  <rect x="24" y="102" width="528" height="8" fill="#0f4c81"/>
+  <text x="38" y="100" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#fcfcfd">STREFA 1: Wideo VGA / Composite AV (AVE-RVL U6 → AT050TN22 V.1)</text>
+
+  <!-- AVE-RVL Box -->
+  <rect x="38" y="124" width="174" height="214" rx="5" fill="#fcfcfd" stroke="#64748b" stroke-width="1.5"/>
+  <text x="125" y="143" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#171a20">Wii: AVE-RVL (U6)</text>
+  <line x1="46" y1="150" x2="204" y2="150" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- AVE-RVL Pin Rows -->
+  <text x="48" y="168" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#b91c1c">Pin 54 / C84</text>
+  <text x="198" y="168" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#171a20">R</text>
+  <text x="48" y="190" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#156235">Pin 57 / C64</text>
+  <text x="198" y="190" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#171a20">G</text>
+  <text x="48" y="212" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#0f4c81">Pin 59 / C69</text>
+  <text x="198" y="212" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#171a20">B</text>
+  <text x="48" y="234" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#0f4c81">Pin 33 (U6)</text>
+  <text x="198" y="234" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#171a20">H</text>
+  <text x="48" y="256" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#0f4c81">Pin 34 (U6)</text>
+  <text x="198" y="256" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#171a20">V</text>
+  <text x="48" y="278" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#171a20">Masa płyty</text>
+  <text x="198" y="278" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#171a20">GND</text>
+  <text x="48" y="302" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#b45309">Pin 51 / C91</text>
+  <text x="198" y="302" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#b45309">AV</text>
+  <rect x="43" y="311" width="164" height="21" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+  <text x="125" y="325" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#92400e">Zworka Mode(8) → 3.3V(10)</text>
+
+  <!-- Wires from AVE-RVL to Driver -->
+  <line x1="212" y1="164" x2="326" y2="164" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <text x="270" y="159" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#b91c1c">VGA Red</text>
+
+  <line x1="212" y1="186" x2="326" y2="186" stroke="#156235" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <text x="270" y="181" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#156235">VGA Green</text>
+
+  <line x1="212" y1="208" x2="326" y2="208" stroke="#0f4c81" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="270" y="203" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#0f4c81">VGA Blue</text>
+
+  <line x1="212" y1="230" x2="326" y2="230" stroke="#0f4c81" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="270" y="225" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#0f4c81">H-Sync</text>
+
+  <line x1="212" y1="252" x2="326" y2="252" stroke="#0f4c81" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <text x="270" y="247" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#0f4c81">V-Sync</text>
+
+  <line x1="212" y1="274" x2="326" y2="274" stroke="#171a20" stroke-width="2.2" marker-end="url(#arr-gnd)"/>
+  <text x="270" y="269" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#171a20">Masa wideo</text>
+
+  <line x1="212" y1="298" x2="326" y2="298" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="270" y="293" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#b45309">Etap A / AV</text>
+
+  <!-- Driver AT050TN22 Box -->
+  <rect x="330" y="124" width="208" height="214" rx="5" fill="#fcfcfd" stroke="#0f4c81" stroke-width="1.5"/>
+  <text x="434" y="143" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#171a20">Sterownik AT050TN22 V.1</text>
+  <text x="434" y="157" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#4f5664">D-Sub 15 / złącze VGA (640×480)</text>
+  <line x1="338" y1="162" x2="530" y2="162" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="340" y="176" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#b91c1c">Pin 1 : R (Red)</text>
+  <text x="340" y="196" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#156235">Pin 2 : G (Green)</text>
+  <text x="340" y="216" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#0f4c81">Pin 3 : B (Blue)</text>
+  <text x="340" y="236" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#0f4c81">Pin 13: H-Sync</text>
+  <text x="340" y="256" font-family="'IBM Plex Mono', monospace" font-size="11.5" font-weight="600" fill="#0f4c81">Pin 14: V-Sync</text>
+  <text x="340" y="277" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#171a20">Piny 5,6,7,8,10: GND</text>
+  <text x="340" y="299" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#b45309">Wejście AV1/AV2 (opcja)</text>
+
+  <!-- OSD & Power sub-box inside Zone 1 -->
+  <rect x="340" y="309" width="188" height="21" rx="3" fill="#eef4fb" stroke="#0f4c81" stroke-width="1"/>
+  <text x="434" y="323" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f4c81">Panel OSD: ustaw 4:3 i pozycję</text>
+
+  <!-- Bottom note Zone 1 -->
+  <rect x="38" y="348" width="500" height="84" rx="5" fill="#fcfcfd" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="50" y="366" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#c2410c">Zasilanie ekranu i tryb BootMii/Priiloader:</text>
+  <text x="50" y="384" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Testuj sterownik na 2S (6,8–8,4 V); jeśli gaśnie &lt;7 V, podaj 5,00 V z MP1584 #5.</text>
+  <text x="50" y="402" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Mode (8→10) + „Enable VGA” dają VGA 480p (Priiloader działa tylko po AV).</text>
+  <text x="50" y="420" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#4f5664">• Ekran 800×480 AV: lutuj tylko Pin 51 (Composite) + GND, bez zworki 8→10.</text>
+
+  <!-- ZONE 2: AUDIO PAM8403 (Top-Right) -->
+  <rect x="568" y="78" width="528" height="364" rx="6" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="568" y="78" width="528" height="32" rx="6" fill="#c2410c"/>
+  <rect x="568" y="102" width="528" height="8" fill="#c2410c"/>
+  <text x="582" y="100" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#fcfcfd">STREFA 2: Audio stereo (AVE-RVL → PAM8403 BTL → Głośniki 28 mm)</text>
+
+  <!-- Audio Source Box -->
+  <rect x="582" y="124" width="142" height="148" rx="5" fill="#fcfcfd" stroke="#64748b" stroke-width="1.5"/>
+  <text x="653" y="143" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#171a20">Źródło liniowe Wii</text>
+  <line x1="590" y1="150" x2="716" y2="150" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="592" y="172" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#0f4c81">AVE Pin 43 → L</text>
+  <text x="592" y="196" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#0f4c81">AVE Pin 39 → R</text>
+  <text x="592" y="220" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#171a20">GND sygnałowa</text>
+  <text x="592" y="242" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#156235">Czysty sygnał przez C54</text>
+  <text x="592" y="258" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#4f5664">(bez 5V na U7 / FIL27)</text>
+
+  <!-- Shielded Cable Graphic -->
+  <rect x="744" y="162" width="70" height="66" rx="4" fill="#eceff3" stroke="#64748b" stroke-dasharray="4,2"/>
+  <line x1="724" y1="168" x2="828" y2="168" stroke="#0f4c81" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="724" y1="192" x2="828" y2="192" stroke="#0f4c81" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="724" y1="216" x2="828" y2="216" stroke="#171a20" stroke-width="2" marker-end="url(#arr-gnd)"/>
+  <text x="779" y="154" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" font-weight="600" fill="#171a20">Kabel ekranowany</text>
+  <text x="779" y="243" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="9.5" fill="#4f5664">Oplot do GND z 1 str.</text>
+
+  <!-- PAM8403 Box -->
+  <rect x="834" y="124" width="134" height="176" rx="5" fill="#fcfcfd" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="901" y="143" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#171a20">PAM8403</text>
+  <text x="901" y="157" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#4f5664">Klasa D (mostek BTL)</text>
+  <line x1="842" y1="163" x2="960" y2="163" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="842" y="176" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#0f4c81">IN: L / R</text>
+  <text x="842" y="218" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#171a20">IN: G (GND)</text>
+  <text x="960" y="182" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#156235">L+ / L-</text>
+  <text x="960" y="244" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#156235">R+ / R-</text>
+  <line x1="842" y1="262" x2="960" y2="262" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="901" y="278" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#c2410c">+5.00 V (MP1584 #5)</text>
+  <text x="901" y="294" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="9.5" fill="#4f5664">Potencjometr: otwór 7,5 mm</text>
+
+  <!-- Speakers -->
+  <line x1="968" y1="176" x2="990" y2="176" stroke="#156235" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="968" y1="190" x2="990" y2="190" stroke="#4f5664" stroke-width="2" stroke-dasharray="3,2"/>
+  <rect x="994" y="144" width="90" height="62" rx="5" fill="#fcfcfd" stroke="#156235" stroke-width="1.5"/>
+  <text x="1039" y="167" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#171a20">Głośnik L</text>
+  <text x="1039" y="184" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#4f5664">28 mm 8 Ω 1 W</text>
+  <text x="1039" y="199" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#156235">L+ oraz L-</text>
+
+  <line x1="968" y1="238" x2="990" y2="238" stroke="#156235" stroke-width="2" marker-end="url(#arr-green)"/>
+  <line x1="968" y1="252" x2="990" y2="252" stroke="#4f5664" stroke-width="2" stroke-dasharray="3,2"/>
+  <rect x="994" y="218" width="90" height="62" rx="5" fill="#fcfcfd" stroke="#156235" stroke-width="1.5"/>
+  <text x="1039" y="241" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#171a20">Głośnik R</text>
+  <text x="1039" y="258" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="9.5" fill="#4f5664">28 mm 8 Ω 1 W</text>
+  <text x="1039" y="273" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#156235">R+ oraz R-</text>
+
+  <!-- PAM8403 BTL Warning -->
+  <rect x="582" y="314" width="500" height="58" rx="5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="594" y="335" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#b91c1c">ZAKAZ BTL: Przewodów L- oraz R- NIGDY nie łącz z masą GND!</text>
+  <text x="594" y="354" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">Zwarcie L-/R- do GND przegrzewa układ PAM8403, wyłącza dźwięk lub pali końcówkę.</text>
+
+  <rect x="582" y="380" width="500" height="50" rx="5" fill="#fcfcfd" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="594" y="399" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">• Kable audio prowadź z dala od cewek MP1584EN (brak pisku w głośnikach).</text>
+  <text x="594" y="418" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#4f5664">• Pobór po U7 (AV 1/2 przy C95/C63) wymaga podania 5,00 V na FIL27 / D1.</text>
+
+  <!-- ZONE 3: USB DATA (Bottom-Left) -->
+  <rect x="24" y="458" width="528" height="270" rx="6" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="24" y="458" width="528" height="32" rx="6" fill="#156235"/>
+  <rect x="24" y="482" width="528" height="8" fill="#156235"/>
+  <text x="38" y="480" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="14" font-weight="700" fill="#fcfcfd">STREFA 3: Dane USB (przelotki przy DA9 / DA7 → Gniazdo USB-A)</text>
+
+  <!-- Wii USB Vias Box -->
+  <rect x="38" y="500" width="198" height="154" rx="5" fill="#fcfcfd" stroke="#64748b" stroke-width="1.5"/>
+  <text x="137" y="519" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#171a20">Spód płyty Wii (OMGWTF)</text>
+  <line x1="46" y1="526" x2="228" y2="526" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="48" y="544" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#0f4c81">Kanał CM2 (lewo DA9):</text>
+  <text x="48" y="561" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#171a20">  Via 2 (D-) / Via 3 (D+)</text>
+  <text x="48" y="585" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#156235">Kanał CM1 (nad DA9/TP49):</text>
+  <text x="48" y="602" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#171a20">  Via 6 (D-) / Via 7 (D+)</text>
+  <text x="48" y="627" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" font-weight="600" fill="#b45309">Uwaga: CM1/CM2 są odcięte —</text>
+  <text x="48" y="642" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" font-weight="600" fill="#b45309">lutuj wprost do DA9 / via!</text>
+
+  <!-- Twisted Pair Graphic -->
+  <path d="M 236 560 Q 258 544 280 560 T 324 560 L 352 560" fill="none" stroke="#0f4c81" stroke-width="2.3" marker-end="url(#arr-blue)"/>
+  <path d="M 236 574 Q 258 590 280 574 T 324 574 L 352 574" fill="none" stroke="#156235" stroke-width="2.3" marker-end="url(#arr-green)"/>
+  <text x="296" y="538" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" font-weight="600" fill="#171a20">Ciasna skrętka</text>
+  <text x="296" y="600" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#4f5664">krótka, równa długość</text>
+
+  <!-- Power to USB -->
+  <line x1="242" y1="620" x2="352" y2="620" stroke="#c2410c" stroke-width="2.2" marker-end="url(#arr-orange)"/>
+  <text x="296" y="614" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600" fill="#c2410c">+5.00 V (MP1584 #5)</text>
+  <line x1="242" y1="640" x2="352" y2="640" stroke="#171a20" stroke-width="2.2" marker-end="url(#arr-gnd)"/>
+  <text x="296" y="635" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#171a20">GND</text>
+
+  <!-- USB-A Socket Box -->
+  <rect x="358" y="500" width="180" height="154" rx="5" fill="#fcfcfd" stroke="#156235" stroke-width="1.5"/>
+  <text x="448" y="519" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#171a20">Gniazdo USB-A / Czytnik</text>
+  <line x1="366" y1="526" x2="530" y2="526" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="368" y="549" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#c2410c">Pin 1 (VBUS): +5.00 V</text>
+  <text x="368" y="571" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#0f4c81">Pin 2 (D-)  : Via 2 lub 6</text>
+  <text x="368" y="593" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#156235">Pin 3 (D+)  : Via 3 lub 7</text>
+  <text x="368" y="615" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="600" fill="#171a20">Pin 4 (GND) : Masa</text>
+  <text x="368" y="639" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" fill="#4f5664">Uchwyt: usbmount_G-Wii.STL</text>
+
+  <rect x="38" y="662" width="500" height="54" rx="5" fill="#fcfcfd" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="50" y="683" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#171a20">Wskazówka diagnostyczna USB:</text>
+  <text x="50" y="702" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#4f5664">Gdy RVLoader nie widzi USB (przy obecnych 5,00 V), zamień miejscami D+ i D-.</text>
+
+  <!-- ZONE 4: BLUETOOTH WML-C43 (Bottom-Right) -->
+  <rect x="568" y="458" width="528" height="270" rx="6" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="568" y="458" width="528" height="32" rx="6" fill="#0f4c81"/>
+  <rect x="568" y="482" width="528" height="8" fill="#0f4c81"/>
+  <text x="582" y="480" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#fcfcfd">STREFA 4: Bluetooth WML-C43 (złącze + dolne pady testowe)</text>
+
+  <!-- Wii GPU U1 Points -->
+  <rect x="582" y="500" width="186" height="154" rx="5" fill="#fcfcfd" stroke="#64748b" stroke-width="1.5"/>
+  <text x="675" y="519" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#171a20">Płyta Wii (róg GPU U1)</text>
+  <line x1="590" y1="526" x2="760" y2="526" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="592" y="546" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#b91c1c">3.3V: C189 / R71 / R191</text>
+  <text x="592" y="568" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#0f4c81">10 (Data 1): prawa ścieżka</text>
+  <text x="592" y="590" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#156235">11 (Data 2): lewa ścieżka</text>
+  <text x="592" y="612" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#171a20">GND: przelotka przy GPU</text>
+  <text x="592" y="636" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10.5" fill="#b45309">Zabezpiecz luty taśmą Kapton!</text>
+
+  <!-- Wires Wii -> BT -->
+  <line x1="768" y1="542" x2="806" y2="542" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arr-red)"/>
+  <line x1="768" y1="564" x2="806" y2="564" stroke="#0f4c81" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+  <line x1="768" y1="586" x2="806" y2="586" stroke="#156235" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <line x1="768" y1="608" x2="806" y2="608" stroke="#171a20" stroke-width="2.2" marker-end="url(#arr-gnd)"/>
+
+  <!-- WML-C43 Module with Bottom Test Pads -->
+  <rect x="812" y="500" width="270" height="154" rx="5" fill="#fcfcfd" stroke="#0f4c81" stroke-width="1.5"/>
+  <text x="947" y="517" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#171a20">Moduł WML-C43 (ekran od góry)</text>
+  <text x="822" y="535" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#b91c1c">Zasilanie: 6 + 7 + 13 → 3.3V</text>
+  <text x="822" y="551" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#0f4c81">10 → Data 1   11 → Data 2</text>
+  <text x="822" y="567" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#171a20">1, 8, 9, 16 → GND</text>
+  <text x="822" y="583" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="600" fill="#0f4c81">12 (Sync) → przycisk chwil. → 3.3V</text>
+
+  <!-- Visual representation of easy bottom edge pads on WML-C43 -->
+  <rect x="822" y="592" width="250" height="54" rx="4" fill="#ecfdf3" stroke="#156235" stroke-width="1.2"/>
+  <text x="947" y="606" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="10" font-weight="700" fill="#156235">Łatwiejsze pady na dolnej krawędzi PCB</text>
+  <text x="947" y="619" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="9.5" fill="#156235">(zamiast lutowania gniazda 0,5 mm):</text>
+  <!-- Pads 13, 12, 11, 10, 6, 7, 8 -->
+  <circle cx="836" cy="635" r="6" fill="#b91c1c"/><text x="836" y="638.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#fcfcfd">13</text>
+  <circle cx="865" cy="635" r="6" fill="#0f4c81"/><text x="865" y="638.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#fcfcfd">12</text>
+  <circle cx="894" cy="635" r="6" fill="#156235"/><text x="894" y="638.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#fcfcfd">11</text>
+  <circle cx="934" cy="635" r="6" fill="#0f4c81"/><text x="934" y="638.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#fcfcfd">10</text>
+  <circle cx="963" cy="635" r="6" fill="#b91c1c"/><text x="963" y="638.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#fcfcfd">6</text>
+  <circle cx="992" cy="635" r="6" fill="#b91c1c"/><text x="992" y="638.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#fcfcfd">7</text>
+  <circle cx="1021" cy="635" r="6" fill="#171a20"/><text x="1021" y="638.5" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="8.5" font-weight="700" fill="#fcfcfd">8</text>
+  <text x="1044" y="638.5" font-family="'IBM Plex Mono', monospace" font-size="9" fill="#4f5664">GND</text>
+
+  <!-- BT Critical Banner -->
+  <rect x="582" y="662" width="500" height="54" rx="5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="594" y="682" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#b91c1c">KRYTYCZNE: Piny 6, 7 i 13 (Sense) → 3.3V! W RVLoaderze odznacz „No BT”.</text>
+  <text x="594" y="701" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="11" fill="#171a20">Nie klej modułu do tylnej blachy ekranu LCD — ekranowanie tłumi sygnał Wiimote.</text>
+
+  <!-- Legend Footer -->
+  <rect x="24" y="738" width="1072" height="28" rx="4" fill="#eceff3" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="38" y="756" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="700" fill="#171a20">Legenda przewodów:</text>
+  <line x1="176" y1="752" x2="204" y2="752" stroke="#b91c1c" stroke-width="3"/><text x="210" y="756" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#171a20">+3.30 V / R</text>
+  <line x1="308" y1="752" x2="336" y2="752" stroke="#c2410c" stroke-width="3"/><text x="342" y="756" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#171a20">+5.00 V</text>
+  <line x1="416" y1="752" x2="444" y2="752" stroke="#171a20" stroke-width="3"/><text x="450" y="756" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#171a20">GND (masa)</text>
+  <line x1="548" y1="752" x2="576" y2="752" stroke="#0f4c81" stroke-width="3"/><text x="582" y="756" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#171a20">Dane / VGA / Audio</text>
+  <line x1="734" y1="752" x2="762" y2="752" stroke="#156235" stroke-width="3"/><text x="768" y="756" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#171a20">G / D+ / Głośniki</text>
+  <line x1="908" y1="752" x2="936" y2="752" stroke="#b45309" stroke-width="2.5" stroke-dasharray="4,2"/><text x="942" y="756" font-family="'IBM Plex Mono', monospace" font-size="11.5" fill="#171a20">Mode / Opcja AV</text>
+</svg>

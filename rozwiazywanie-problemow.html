@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rozwiązywanie problemów, FAQ i Filmy — G-Wii Budget Guide</title>
+  <title>Krok 8: Rozwiązywanie problemów, FAQ i filmy — G-Wii Budget Guide</title>
   <meta name="description" content="Matryca diagnostyczna najczęstszych usterek przy budowie przenośnego Wii G-Wii (U10, zwarcia po cięciu, MP1584EN, BMS 2S, VGA, USB, Bluetooth WML-C43, PAM8403, L/R Pot), FAQ oraz polecane filmy wideo.">
   <script>try{var t=localStorage.getItem("gwii-theme-v1");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,68 +71,84 @@
 
       <section id="diagnostyka" class="section" aria-labelledby="diag-heading">
         <div class="section-head">
-          <h2 id="diag-heading">1. Matryca diagnostyczna: objaw → przyczyna → rozwiązanie</h2>
+          <h2 id="diag-heading">8.1 Matryca diagnostyczna: objaw → przyczyna → rozwiązanie</h2>
+        </div>
+
+        <div class="diagram-grid">
+          <figure class="diagram diagram-wide">
+            <button type="button" class="diagram-trigger diagram-trigger--paper" data-title="Drzewo szybkiej diagnozy usterek G-Wii (kroki 1–8)">
+              <img src="./assets/diag-diagnostyka-szybka.svg" alt="Sekwencyjne drzewo szybkiej diagnozy usterek G-Wii: 1. 0 V na wyjściu BMS 2S, 2. Zwarcie 0-1 omów do GND, 3. Czarny ekran AV (U10), 4. Czarny ekran VGA, 5. Brak pamięci USB, 6. Brak Bluetooth WML-C43, 7. Samoczynne spusty L/R (L Pot / R Pot), 8. Szum Audio PAM8403 lub reset w grze" width="1120" height="660" loading="lazy">
+            </button>
+            <figcaption>Sekwencyjna ścieżka diagnostyki usterek — nie szukaj błędu w VGA, USB ani kontrolerze, dopóki zasilanie, zwarcia i rozruch AV (<code>U10</code>) nie przejdą pomyślnie.</figcaption>
+            <ul class="diagram-legend">
+              <li><strong>Kroki 1–2 (Zasilanie i zwarcia):</strong> wybudzenie <code>BMS 2S</code> ładowarką i masa wyłącznie przez <code>P-</code> (zobacz <a href="./zasilanie.html#bms-ladowanie">schemat zasilania</a>) oraz szlifowanie krawędzi przy zwarciu <span class="num">0–1 Ω</span> (<a href="./przygotowanie-i-ciecie.html#pomiary-rezystancji">schemat cięcia i pomiarów</a>).</li>
+              <li><strong>Kroki 3–4 (Obraz AV → VGA):</strong> najpierw start RVLoadera po <code>Composite AV</code> (<a href="./przygotowanie-i-ciecie.html#relokacja-u10">relokacja U10</a>), dopiero potem zworka <code>Mode 8 → 3.3V 10</code> i <code>VGA</code> (<a href="./wideo-audio-usb-bt.html#obraz-vga">schemat AV/VGA</a>).</li>
+              <li><strong>Kroki 5–6 (USB i Bluetooth):</strong> zamiana <code>D+ ↔ D-</code> na przelotkach <code>DA9/DA7</code> (<a href="./wideo-audio-usb-bt.html#usb-dane">schemat USB</a>) oraz komplet <code>6, 7, 13 → 3.3V</code> na <code>WML-C43</code> (<a href="./wideo-audio-usb-bt.html#bluetooth-relokacja">schemat BT</a>).</li>
+              <li><strong>Kroki 7–8 (Pad GC, Audio, Termika):</strong> mostek <code>L/R Pot → GND</code> (<a href="./kontroler-i-testy.html#elektryka-cntdol">schemat pinoutu GC</a>), izolacja <code>L-/R-</code> w <code>PAM8403</code> (<a href="./wideo-audio-usb-bt.html#audio-pam8403">audio BTL</a>) i termopad <span class="num">1,0–1,5 mm</span> (<a href="./montaz-obudowy.html#montaz-tylu">montaż radiatora</a>).</li>
+            </ul>
+          </figure>
         </div>
 
         <div tabindex="0" role="region" aria-labelledby="diag-heading" class="table-wrapper">
           <table>
+            <caption class="sr-only">Tabela diagnostyczna usterek i rozwiązań G-Wii</caption>
             <thead>
               <tr>
                 <th scope="col">Objaw</th>
                 <th scope="col">Najczęstsza przyczyna</th>
-                <th scope="col">Jak naprawić</th>
+                <th scope="col">Jak naprawić i gdzie sprawdzić schemat</th>
               </tr>
             </thead>
             <tbody>
               <tr class="diag-row" data-filterable>
                 <th scope="row">Czarny ekran po włączeniu (nawet na Composite AV)</th>
                 <td data-label="Przyczyna">Błąd relokacji <code>U10 → U5</code>, pozostawione <code>C1/C2/C6</code>, nieprzecięta ścieżka przy górnym prawym padzie <code>U5</code> albo brak połączenia do przelotki resetu GPU.</td>
-                <td data-label="Rozwiązanie">Sprawdź napięcia na wszystkich szynach (szczególnie <code>3.30 V</code> i wyjście opóźnionego <code>U10</code>), usuń <code>C1/C2/C6</code>, skontroluj cięcie ścieżki pod górnym prawym padem <code>U5</code> i przedzwoń cienki drucik do przelotki resetu GPU na spodzie płyty (zobacz <a href="./przygotowanie-i-ciecie.html#relokacja-u10">schemat U10</a>).</td>
+                <td data-label="Rozwiązanie">Sprawdź napięcia na wszystkich szynach (szczególnie <code>3.30 V</code> i wyjście opóźnionego <code>U10</code>), usuń <code>C1/C2/C6</code>, skontroluj cięcie ścieżki pod górnym prawym padem <code>U5</code> i przedzwoń cienki drucik do przelotki resetu GPU na spodzie płyty — zobacz <a href="./przygotowanie-i-ciecie.html#relokacja-u10">schemat U10 i cięcia OMGWTF</a>.</td>
               </tr>
               <tr class="diag-row" data-filterable>
                 <th scope="row">Zwarcie na linii zasilania po cięciu OMGWTF (<span class="num">0–1 Ω</span> do <code>GND</code>)</th>
                 <td data-label="Przyczyna">Zadzior miedzi między wewnętrznymi warstwami na krawędzi po cięciu tarczą diamentową.</td>
-                <td data-label="Rozwiązanie">Przeszlifuj krawędzie laminatu pod lekkim kątem papierem <span class="num">400 → 800 → 1200</span> i oczyść pył alkoholem IPA. Pamiętaj, że szyny <code>1.00 V</code> i <code>1.15 V</code> naturalnie mają niską rezystancję (ok. <span class="num">10–40 Ω</span>) — groźne jest wyłącznie twarde zwarcie <span class="num">0–1 Ω</span>.</td>
+                <td data-label="Rozwiązanie">Przeszlifuj krawędzie laminatu pod lekkim kątem papierem <span class="num">400 → 800 → 1200</span> i oczyść pył alkoholem IPA. Pamiętaj, że szyny <code>1.00 V</code> i <code>1.15 V</code> naturalnie mają niską rezystancję (ok. <span class="num">10–40 Ω</span>) — groźne jest wyłącznie twarde zwarcie <span class="num">0–1 Ω</span> (<a href="./przygotowanie-i-ciecie.html#pomiary-rezystancji">schemat 4 punktów pomiaru</a>).</td>
               </tr>
               <tr class="diag-row" data-filterable>
                 <th scope="row">Pływające lub zawyżone napięcie na wyjściu <code>MP1584EN</code></th>
                 <td data-label="Przyczyna">Drgający miniaturowy potencjometr na przetwornicy lub brak obciążenia/filtracji przy impulsowym poborze prądu.</td>
-                <td data-label="Rozwiązanie">Nigdy nie testuj pod napięciem na płycie Wii bez wcześniejszej kalibracji! Zmierz rezystancję potencjometru po ustawieniu i zastąp go stałym rezystorem wg <code>Vout = 0.8V × (1 + R1/R2)</code>, a na wyjściach <code>1.00V/1.15V/3.30V</code> dolutuj kondensator low-ESR <span class="num">100–470 µF</span>.</td>
+                <td data-label="Rozwiązanie">Nigdy nie testuj pod napięciem na płycie Wii bez wcześniejszej kalibracji! Zmierz rezystancję potencjometru po ustawieniu i zastąp go stałym rezystorem wg <code>Vout = 0.8V × (1 + R1/R2)</code>, a na wyjściach <code>1.00V/1.15V/3.30V</code> dolutuj kondensator low-ESR <span class="num">100–470 µF</span> (<a href="./zasilanie.html#kalibracja-mp1584">schemat zasilania i kalibracji</a>).</td>
               </tr>
               <tr class="diag-row" data-filterable>
                 <th scope="row"><span class="num">0 V</span> na wyjściu <code>BMS 2S 20A</code> po złożeniu pakietu <code>2S2P</code></th>
-                <td data-label="Przyczyna">BMS znajduje się w stanie uśpienia/blokady po podłączeniu ogniw albo pomylono kolejność <code>B- → BM → B+</code>.</td>
-                <td data-label="Rozwiązanie">Sprawdź miernikiem napięcia na padach <code>B-</code> (<span class="num">0 V</span>), <code>BM</code> (<span class="num">~3,7 V</span>) i <code>B+</code> (<span class="num">~7,4 V</span>), a następnie podepnij na <span class="num">1–2 s</span> ładowarkę <code>Hailege 2S USB-C</code> do <code>P+/P-</code>, aby wybudzić wyjście BMS.</td>
+                <td data-label="Przyczyna">BMS znajduje się w stanie uśpienia/blokady po podłączeniu ogniw, pomylono kolejność <code>B- → BM → B+</code> albo minus systemu podłączono wprost do <code>B-</code> z pominięciem <code>P-</code>.</td>
+                <td data-label="Rozwiązanie">Sprawdź miernikiem napięcia na padach <code>B-</code> (<span class="num">0 V</span>), <code>BM</code> (<span class="num">~3,7 V</span>) i <code>B+</code> (<span class="num">~7,4 V</span>), upewnij się że cała masa systemu idzie wyłącznie przez <code>BMS P-</code>, a następnie podepnij na <span class="num">1–2 s</span> ładowarkę <code>Hailege 2S USB-C</code> do <code>P+/P-</code>, aby wybudzić wyjście BMS (<a href="./zasilanie.html#bms-ladowanie">schemat BMS 2S</a>).</td>
               </tr>
               <tr class="diag-row" data-filterable>
                 <th scope="row">Brak obrazu VGA na <code>AT050TN22</code> (albo czarny ekran w BootMii/Priiloaderze)</th>
                 <td data-label="Przyczyna">Niezwarte <code>Mode</code> (<code>8</code>) do <code>3.3V</code> (<code>10</code>), brak patcha <code>Enable VGA</code> w RVLoaderze, albo próba wyświetlenia BootMii/Priiloadera przez VGA.</td>
-                <td data-label="Rozwiązanie">Sprawdź zworkę <code>8 → 10</code> przy <code>AVE-RVL</code> i kolejność linii <code>R/G/B/H-Sync/V-Sync</code>. Pamiętaj, że BootMii, Priiloader i fabryczne Menu Wii działają wyłącznie po <strong>Composite AV</strong> — obraz VGA pojawia się dopiero w RVLoaderze i grach.</td>
+                <td data-label="Rozwiązanie">Sprawdź zworkę <code>8 → 10</code> przy <code>AVE-RVL</code> i kolejność linii <code>R/G/B/H-Sync/V-Sync</code> na pinach D-Sub15 (<code>1, 2, 3, 13, 14</code>). Pamiętaj, że BootMii, Priiloader i fabryczne Menu Wii działają wyłącznie po <strong>Composite AV</strong> — obraz VGA pojawia się dopiero w RVLoaderze i grach (<a href="./wideo-audio-usb-bt.html#obraz-vga">schemat VGA/AV</a>).</td>
               </tr>
               <tr class="diag-row" data-filterable>
                 <th scope="row">RVLoader nie widzi pendrive'a lub czytnika microSD-USB</th>
                 <td data-label="Przyczyna">Za długie lub nieskręcone przewody <code>D+</code>/<code>D-</code>, zamienione <code>D+ ↔ D-</code> albo brak <span class="num">5,00 V</span> na porcie USB.</td>
-                <td data-label="Rozwiązanie">Skróć i ciasno skręć parę <code>2/3</code> lub <code>6/7</code> z okolic <code>DA9/DA7</code>, sprawdź zasilanie <span class="num">5,00 V</span> z <code>MP1584EN #5</code>, a jeśli port ma zasilanie — zamień miejscami przewody <code>D+</code> i <code>D-</code>.</td>
+                <td data-label="Rozwiązanie">Skróć i ciasno skręć parę <code>2/3</code> lub <code>6/7</code> z okolic <code>DA9/DA7</code>, sprawdź zasilanie <span class="num">5,00 V</span> z <code>MP1584EN #5</code>, a jeśli port ma zasilanie — zamień miejscami przewody <code>D+</code> i <code>D-</code> (<a href="./wideo-audio-usb-bt.html#usb-dane">schemat USB DA9/DA7</a>).</td>
               </tr>
               <tr class="diag-row" data-filterable>
                 <th scope="row">Wiimote nie paruje się lub konsola nie widzi modułu Bluetooth</th>
                 <td data-label="Przyczyna">Brak <code>3.3V</code> na pinach <code>6</code> lub <code>13</code> (<em>Sense</em>) modułu <code>WML-C43</code>, zamienione <code>Data 1/2</code> albo zaznaczony patch <code>No BT</code> w RVLoaderze.</td>
-                <td data-label="Rozwiązanie">Upewnij się, że <strong>wszystkie trzy</strong> piny <code>6, 7, 13</code> dostają <span class="num">3,30 V</span>, sprawdź ciągłość par <code>10/11</code> przy GPU oraz przeinstaluj RVLoader bez opcji <code>No BT</code> (zaznaczaj tylko <code>No Wi-Fi</code>).</td>
+                <td data-label="Rozwiązanie">Upewnij się, że <strong>wszystkie trzy</strong> piny <code>6, 7, 13</code> dostają <span class="num">3,30 V</span> (użyj wygodnych dolnych padów testowych na <code>WML-C43</code>), sprawdź ciągłość par <code>10/11</code> przy GPU oraz przeinstaluj RVLoader bez opcji <code>No BT</code> (<a href="./wideo-audio-usb-bt.html#bluetooth-relokacja">schemat Bluetooth</a>).</td>
               </tr>
               <tr class="diag-row" data-filterable>
                 <th scope="row">Brumienie/szum w głośnikach lub wyłączanie się wzmacniacza <code>PAM8403</code></th>
                 <td data-label="Przyczyna">Kable audio puszczone obok cewek <code>MP1584EN</code>, brak ekranowania, zwarcie minusa głośnika (<code>-</code>) do <code>GND</code> (BTL!) lub brak <span class="num">5 V</span> na <code>U7</code>.</td>
-                <td data-label="Rozwiązanie">Prowadź wejście <code>PAM8403</code> kablem ekranowanym (oplot do <code>GND</code> z jednej strony) z dala od przetwornic; odizoluj całkowicie wyjścia <code>L-/R-</code> od masy <code>GND</code>; przy poborze z <code>AVE-RVL</code> (piny <code>43/39</code>) nie potrzebujesz <code>5 V</code> na <code>U7</code>, natomiast przy punktach <code>AV 1/2</code> podaj <code>5 V</code> na pin <code>4</code> (<code>D1/FIL27</code>).</td>
+                <td data-label="Rozwiązanie">Prowadź wejście <code>PAM8403</code> kablem ekranowanym (oplot do <code>GND</code> z jednej strony) z dala od przetwornic; odizoluj całkowicie wyjścia <code>L-/R-</code> od masy <code>GND</code>; przy poborze z <code>AVE-RVL</code> (piny <code>43/39</code>) nie potrzebujesz <code>5 V</code> na <code>U7</code> (<a href="./wideo-audio-usb-bt.html#audio-pam8403">schemat audio PAM8403</a>).</td>
               </tr>
               <tr class="diag-row" data-filterable>
-                <th scope="row">Spusty analogowe <code>L</code> / <code>R</code> wciskają się same w grach GameCube</th>
-                <td data-label="Przyczyna">Wiszące w powietrzu piny <code>L Pot</code> lub <code>R Pot</code> na układzie <code>CNT-DOL</code> po zastąpieniu suwaków przełącznikami <code>tact</code>.</td>
-                <td data-label="Rozwiązanie">Podepnij piny <code>L Pot</code> i <code>R Pot</code> do poziomu spoczynkowego zgodnie z układem dzielnika (do <code>GND</code>, zamiast zostawiać puste pady) i zweryfikuj odczyt zerowy w teście kontrolera.</td>
+                <th scope="row">Spusty analogowe <code>L</code> / <code>R</code> wciskają się same (albo gałki działają odwrotnie)</th>
+                <td data-label="Przyczyna">Wiszące w powietrzu piny <code>L Pot</code> lub <code>R Pot</code> na układzie <code>CNT-DOL</code> po zastąpieniu suwaków przełącznikami <code>tact</code>, brak rezonatora <code>Y1</code> albo zamienione skrajne piny w <code>ALPS</code>.</td>
+                <td data-label="Rozwiązanie">Zmostkuj piny <code>L Pot</code> i <code>R Pot</code> do <code>GND</code> (lub przez <span class="num">10 kΩ</span> do <code>GND</code>), upewnij się że na wyciętej PCB zachowałeś kwarc <code>Y1</code>, a przy odwróconej osi <code>ALPS</code> zamień skrajne piny <code>3.3V ↔ GND</code> (<a href="./kontroler-i-testy.html#elektryka-cntdol">schemat pinoutu CNT-DOL i ALPS</a>).</td>
               </tr>
               <tr class="diag-row" data-filterable>
                 <th scope="row">Konsola zawiesza się lub resetuje po kilku minutach gry</th>
                 <td data-label="Przyczyna">Brak termopadu <span class="num">1,0–1,5 mm</span> na niższym IHS, przegrzewanie <code>MP1584EN</code> <code>1.00V/1.15V</code> albo duży spadek napięcia na sprężynkach baterii.</td>
-                <td data-label="Rozwiązanie">Dołóż termopad <span class="num">1,0–1,5 mm</span> na niższy układ (CPU/GPU), skieruj nawiew wentylatora <span class="num">5 V</span> na radiatory przetwornic <code>1.00V/1.15V</code> i przylutuj grube przewody bezpośrednio do metalowych blaszek bateryjnych.</td>
+                <td data-label="Rozwiązanie">Dołóż termopad <span class="num">1,0–1,5 mm</span> na niższy układ (CPU/GPU), skieruj nawiew wentylatora <span class="num">5 V</span> na radiatory przetwornic <code>1.00V/1.15V</code> i przylutuj grube przewody bezpośrednio do metalowych blaszek bateryjnych (<a href="./montaz-obudowy.html#montaz-tylu">przekrój radiatora i montaż</a>).</td>
               </tr>
             </tbody>
           </table>
@@ -141,7 +157,7 @@
 
       <section id="faq" class="section" aria-labelledby="faq-heading">
         <div class="section-head">
-          <h2 id="faq-heading">2. Najczęstsze pytania (FAQ)</h2>
+          <h2 id="faq-heading">8.2 Najczęstsze pytania (FAQ)</h2>
         </div>
 
         <div class="step-list">
@@ -181,7 +197,7 @@
 
       <section id="filmy" class="section" aria-labelledby="videos-heading">
         <div class="section-head">
-          <h2 id="videos-heading">3. Polecane filmy instruktażowe (YouTube)</h2>
+          <h2 id="videos-heading">8.3 Polecane filmy instruktażowe (YouTube)</h2>
         </div>
 
         <details open>
@@ -240,9 +256,10 @@
   <dialog id="diagram-lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-bar">
       <span id="lightbox-title" class="lightbox-title">Podgląd schematu</span>
-      <form method="dialog">
-        <button type="submit" class="btn">Zamknij (Esc)</button>
-      </form>
+      <div class="lightbox-actions">
+        <button id="lightbox-zoom" type="button" class="btn" aria-pressed="false">Powiększ 1:1</button>
+        <form method="dialog"><button type="submit" class="btn">Zamknij (Esc)</button></form>
+      </div>
     </div>
     <div class="lightbox-body">
       <img id="lightbox-img" alt="">
